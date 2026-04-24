@@ -10,14 +10,15 @@ export const getQueryParams = (url: URL): Record<string, string> => {
 
 export const appendQueryParametersToUrl = (
   url: URL,
-  parameters: { [key: string]: string }
+  parameters: { [key: string]: string | undefined }
 ) => {
   // We need to clone url in order not to manipulate the incoming object.
   const processedUrl = new URL(url);
   Object.keys(parameters).forEach((key) => {
     // Pass raw values: URLSearchParams encodes on its own, and layering
     // encodeURI on top double-encodes. See docs ADR-013.
-    processedUrl.searchParams.set(key, parameters[key]);
+    if (parameters[key] !== undefined)
+      processedUrl.searchParams.set(key, encodeURI(parameters[key]));
   });
 
   return processedUrl;
@@ -127,9 +128,10 @@ export const constructSeriesUrl = (url: URL, seriesId: string) => {
   return seriesUrl;
 };
 
-export const constructSearchUrl = (searchUrl: URL, q: string) =>
+export const constructSearchUrl = (searchUrl: URL, q: string, branchId?: string) =>
   appendQueryParametersToUrl(searchUrl, {
-    q
+    q,
+    branchId
   });
 
 export const constructFacetSearchUrl = (
@@ -156,6 +158,12 @@ export const constructGenreAndFormSearchUrl = (
   searchUrl: URL,
   genreAndForm: string
 ) => constructFacetSearchUrl(searchUrl, "genreAndForm", genreAndForm);
+
+export const constructAdvancedSearchUrl = (advancedSearchUrl: URL, q: string, branchId?: string) =>
+  appendQueryParametersToUrl(advancedSearchUrl, {
+    advancedSearchCql: q,
+    branchId
+  });
 
 // Type for facet state in URL (matches search-result-v2 format)
 type FacetUrlState = {
