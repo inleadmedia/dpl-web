@@ -296,6 +296,18 @@ export const argTypes = {
       defaultValue: { summary: "in series" }
     },
     control: { type: "text" }
+  },
+  wayfinderModalDescriptionText: {
+    table: {
+      defaultValue: "Description about EW"
+    },
+    control: { type: "text" }
+  },
+  wayfinderCloseModalLabelText: {
+    table: {
+      defaultValue: "Close modal EW"
+    },
+    control: { type: "text" }
   }
 };
 
