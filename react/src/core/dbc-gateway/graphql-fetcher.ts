@@ -9,10 +9,12 @@ import type { TypedDocumentString } from "./generated/graphql";
 // arguments, so the untyped form is what the generated hooks pass in.
 type QueryDocument = string | TypedDocumentString<unknown, unknown>;
 
+const forceLibraryToken = document.querySelector("[data-lms-user-api-enabled]")?.getAttribute("data-lms-user-api-enabled") === "true";
 export const fetcher = <TData, TVariables>(
   document: QueryDocument,
   variables?: TVariables,
-  urlOverride?: string
+  urlOverride?: string,
+  abortController?: AbortController
 ) => {
   const query = document.toString();
   return (context?: QueryFunctionContext): Promise<TData> => {
@@ -24,22 +26,18 @@ export const fetcher = <TData, TVariables>(
 
     // The whole concept of agency id, profile and and bearer token needs to be refined.
     // First version is with a library token.
-    const token = getToken(TOKEN_USER_KEY) || getToken(TOKEN_LIBRARY_KEY);
+    let token = getToken(TOKEN_LIBRARY_KEY);
+    if (forceLibraryToken !== true)
+      token = getToken(TOKEN_USER_KEY) || token;
 
-    const headers = {
-      "Content-Type": "application/json"
-    };
-    const authHeaders = token
-      ? ({ Authorization: `Bearer ${token}` } as object)
-      : {};
+    const authHeaders = token ? ({ Authorization: `Bearer ${token}` } as object) : {};
 
     return fetch(url, {
       method: "POST",
-      ...{
-        headers: {
-          ...headers,
-          ...authHeaders
-        }
+      signal: abortController?.signal,
+      headers: {
+        "Content-Type": "application/json",
+        ...authHeaders
       },
       body: JSON.stringify({ query, variables })
     })

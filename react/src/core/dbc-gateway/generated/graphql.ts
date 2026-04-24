@@ -5,6 +5,9 @@ import {
   UseQueryOptions,
   UseMutationOptions
 } from "@tanstack/react-query";
+// @ts-ignore-next-line
+import * as async from "async-es";
+import { useState, useEffect, useRef } from "react";
 import { fetcher } from "../graphql-fetcher";
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
@@ -926,6 +929,15 @@ export type FacetValue = {
   traceId: Scalars["String"]["output"];
 };
 
+/** A sorting value. */
+export type SearchSortingOption = {
+  __typename?: "SearchSortingOption";
+  /** A name of a sorting field */
+  name: Scalars["String"];
+  /** Use the value when applying sorting */
+  value: Scalars["String"];
+};
+
 export type FictionNonfiction = {
   __typename?: "FictionNonfiction";
   /** Binary code fiction/nonfiction used for filtering */
@@ -1260,6 +1272,8 @@ export type Manifestation = {
    * selection group, and librarian assessment.
    */
   materialSelection?: Maybe<MaterialSelection>;
+  /** Field for presenting bibliographic records in MARC format */
+  marc?: Maybe<MarcRecord>;
   /** The type of material of the manifestation based on bibliotek.dk types */
   materialTypes: Array<MaterialType>;
   /** Information on music shelving */
@@ -1478,6 +1492,22 @@ export type MaterialSelectionSelectionGroup = {
   searchValues: Array<Scalars["String"]["output"]>;
   /** The selection group enum value. */
   type: MaterialSelectionGroupEnum;
+};
+
+export type MarcRecord = {
+  __typename?: "MarcRecord";
+  /** The library agency */
+  agencyId: Scalars["String"]["output"];
+  /** The bibliographic record identifier */
+  bibliographicRecordId: Scalars["String"]["output"];
+  /** The MARC record collection content as marcXchange XML string */
+  content: Scalars["String"]["output"];
+  /** The serialization format of the MARC record content. Defaults to 'marcXchange' */
+  contentSerializationFormat: Scalars["String"]["output"];
+  /** Flag indicating whether or not the record is deleted */
+  deleted: Scalars["Boolean"]["output"];
+  /** The marc record identifier */
+  id: Scalars["String"]["output"];
 };
 
 export type MaterialType = {
@@ -2648,6 +2678,8 @@ export type SearchResponse = {
   __typename?: "SearchResponse";
   /** A list of alternative search queries */
   didYouMean: Array<DidYouMean>;
+  /** Alailable sorting options  */
+  sorting?: Array<SearchSortingOption> | null;
   /**
    * Make sure only to fetch this when needed
    * This may take seconds to complete
@@ -3152,6 +3184,8 @@ export type Work = {
   mainLanguages: Array<Language>;
   /** Details about the manifestations of this work */
   manifestations: Manifestations;
+  /** Field for presenting bibliographic records in MARC format */
+  marc?: Maybe<MarcRecord>;
   /** The type of material of the manifestation based on bibliotek.dk types */
   materialTypes: Array<MaterialType>;
   /** Relations to other manifestations */
@@ -4189,6 +4223,9 @@ export type ManifestationBasicDetailsFragment = {
       iso639Set1: string;
     }> | null;
   } | null;
+  cover: {
+    detail: string
+  };
 };
 
 export type GetManifestationViaMaterialByFaustQueryVariables = Exact<{
@@ -4233,6 +4270,9 @@ export type GetManifestationViaMaterialByFaustQuery = {
         iso639Set1: string;
       }> | null;
     } | null;
+    cover: {
+      detail: string
+    };
   } | null;
 };
 
@@ -4284,6 +4324,9 @@ export type GetManifestationViaBestRepresentationByFaustQuery = {
               iso639Set1: string;
             }> | null;
           } | null;
+          cover: {
+            detail: string
+          };
         };
       };
     };
@@ -6328,6 +6371,7 @@ export type SearchFacetQuery = {
   __typename?: "Query";
   search: {
     __typename?: "SearchResponse";
+    sorting?: Array<SearchSortingOption> | null;
     facets: Array<{
       __typename?: "FacetResult";
       name: string;
@@ -6349,10 +6393,13 @@ export type SearchWithPaginationQueryVariables = Exact<{
   limit: Scalars["PaginationLimitScalar"]["input"];
   filters?: InputMaybe<SearchFiltersInput>;
   includeOnlineMaterials?: Scalars["Boolean"]["input"];
+  sorting?: string;
 }>;
 
 export type SearchWithPaginationQuery = {
   __typename?: "Query";
+  withSearch?: boolean;
+  lazyTypesLoading?: boolean;
   search: {
     __typename?: "SearchResponse";
     hitcount: number;
@@ -8298,6 +8345,9 @@ export type SuggestionsFromQueryStringQuery = {
           bestRepresentation: {
             __typename?: "Manifestation";
             pid: string;
+            cover: {
+              detail: string
+            };
             languages?: {
               __typename?: "Languages";
               main?: Array<{
@@ -9019,6 +9069,7 @@ export type ManifestationsSimpleFieldsFragment = {
   genreAndForm: Array<string>;
   source: Array<string>;
   publisher: Array<string>;
+  classifications?: Array<Classification>;
   subjects: {
     __typename?: "SubjectContainer";
     all: Array<
@@ -9053,6 +9104,9 @@ export type ManifestationsSimpleFieldsFragment = {
     | { __typename: "Corporation"; display: string }
     | { __typename: "Person"; display: string }
   >;
+  cover?: {
+    detail: string;
+  };
   identifiers: Array<{
     __typename?: "Identifier";
     type: IdentifierTypeEnum;
@@ -10652,6 +10706,9 @@ export const ManifestationBasicDetailsFragmentDoc = new TypedDocumentString(
       display
     }
   }
+  cover {
+    detail
+  }
   creators {
     display
   }
@@ -10867,6 +10924,20 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
       }
     }
   }
+  abstract
+  subjects {
+    all {
+      display
+      type
+    }
+    dbcVerified {
+      display
+      type
+    }
+  }
+  classifications {
+    code
+  }
   contents {
     heading
     type
@@ -10927,6 +10998,7 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   }
   notes {
     display
+    type
   }
   languages {
     notes
@@ -10974,6 +11046,12 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   catalogueCodes {
     nationalBibliography
     otherCatalogues
+  }
+  cover {
+    detail
+  }
+  marc {
+    content
   }
 }
     fragment WithLanguages on Manifestation {
@@ -11166,6 +11244,12 @@ export const WorkSmallFragmentDoc = new TypedDocumentString(
     full
     original
     titlePlusLanguage
+    tvSeries {
+      title
+      season {
+        display
+      }
+    }
   }
   abstract
   creators {
@@ -11373,6 +11457,14 @@ export const WorkMediumFragmentDoc = new TypedDocumentString(
   `
     fragment WorkMedium on Work {
   ...WorkSmall
+  marc {
+    content
+  }
+  materialTypes {
+    materialTypeGeneral {
+      code
+    }
+  }
   series {
     members(limit: 1000) {
       numberInSeries
@@ -13324,11 +13416,14 @@ export const useSearchFacetQuery = <TData = SearchFacetQuery, TError = unknown>(
   });
 };
 
-export const SearchWithPaginationDocument = new TypedDocumentString(`
+function getSearchWithPaginationQuery(options: any) {
+  var withSorting = options?.withSorting;
+  return `
     query searchWithPagination($q: SearchQueryInput!, $offset: Int!, $limit: PaginationLimitScalar!, $filters: SearchFiltersInput, $includeOnlineMaterials: Boolean! = true) {
   search(
     q: $q
     filters: $filters
+    ${ withSorting ? "sorting: $sorting" : "" }
     includeOnlineMaterials: $includeOnlineMaterials
   ) {
     hitcount
@@ -13561,14 +13656,75 @@ export const useSearchWithPaginationQuery = <
     >["queryKey"];
   }
 ) => {
-  return useQuery<SearchWithPaginationQuery, TError, TData>({
-    queryKey: ["searchWithPagination", variables],
-    queryFn: fetcher<
-      SearchWithPaginationQuery,
-      SearchWithPaginationQueryVariables
-    >(SearchWithPaginationDocument, variables),
-    ...options
-  });
+  const [searchResult, setSearchResult] = useState({ data: null as any, error: null, status: "waiting", isLoading: true });
+  const abortController: any = useRef(null);
+
+  useEffect(() => {
+    if (options?.enabled === false)
+      return setSearchResult({ data: null, error: null, isLoading: false, status: "stopped" });
+
+    let _abortController = abortController.current;
+    if (_abortController && _abortController.abort)
+      _abortController.abort();
+
+    _abortController = abortController.current = new AbortController();
+    setSearchResult({ data: null, error: null, isLoading: true, status: "loading" });
+
+    fetcher(getSearchWithPaginationQuery(options), variables, _abortController)().then((searchResult: any) => {
+      if (options?.onSuccess)
+        options?.onSuccess(searchResult);
+
+      if ((options as any)?.lazyTypesLoading) {
+        (searchResult?.search?.works || []).forEach((materialData: any) => {
+          materialData.series = [];
+          materialData.isLazyLoading = true;
+
+          materialData.manifestations = materialData.manifestations || {
+            all: [],
+            bestRepresentation: {},
+            latest: {}
+          };
+        });
+
+        async.eachLimit((searchResult?.search?.works || []), 5, async function(work: any) {
+          try {
+            const materialData: any = await fetcher(SearchLazyWorkQuery, { id: work.workId }, _abortController)();
+            if (_abortController.signal.aborted)
+              return;
+
+            setSearchResult((_searchResult) => {
+              let targetMaterial = (_searchResult?.data?.search?.works || []).find((target: any) => {
+                return target.workId === work.workId;
+              });
+
+              if (targetMaterial) {
+                Object.assign(targetMaterial, materialData.work, { isLazyLoading: false });
+
+                return Object.assign({}, _searchResult, {
+                  data: {
+                    search: {
+                      hitcount: _searchResult?.data?.search?.hitcount,
+                      works: (_searchResult?.data?.search?.works || []).slice()
+                    }
+                  }
+                });
+              }
+
+              return _searchResult;
+            });
+          } catch (error) {
+            console.error("Can't fetch material manifestations!", work, error);
+          }
+        });
+      }
+
+      setSearchResult({ data: searchResult, error: null, isLoading: false, status: "success" });
+    }).catch((error: any) => {
+      setSearchResult({ data: null, error: error, isLoading: false, status: "error" });
+    });
+  }, [JSON.stringify(variables), JSON.stringify(options)]);
+
+  return searchResult;
 };
 
 export const ComplexSearchWithPaginationWorkAccessDocument =
@@ -14206,6 +14362,9 @@ export const SuggestionsFromQueryStringDocument = new TypedDocumentString(`
           }
           bestRepresentation {
             pid
+            cover {
+              detail
+            }
             ...WithLanguages
           }
         }
@@ -14341,6 +14500,7 @@ export const useGetBestRepresentationPidByIsbnQuery = <
   });
 };
 
+
 export const WorkRecommendationsDocument = new TypedDocumentString(`
     query WorkRecommendations($pid: String!, $limit: Int!) {
   recommend(pid: $pid, limit: $limit) {
@@ -14465,6 +14625,39 @@ export const useGetDigitalReservationRecommendationsQuery = <
     >(GetDigitalReservationRecommendationsDocument, variables),
     ...options
   });
+};
+
+const marcGetMarcByRecordIdDocument = `
+  query marcGetMarcByRecordId($recordId: String!) {
+    marc {
+      getMarcByRecordId(recordId: $recordId) {
+        id
+        agencyId
+        bibliographicRecordId
+        contentSerializationFormat
+        deleted
+        content
+      }
+    }
+  }
+`;
+
+export type MarcGetMarcByRecordIdArgs = {
+  recordId: Scalars["String"]["input"];
+};
+
+export const useGetMaterialMarc = <TData = MarcRecord, TError = unknown>(
+  variables: MarcGetMarcByRecordIdArgs,
+  options?: UseQueryOptions<MarcRecord, TError, TData>
+) => {
+  return useQuery<MarcRecord, TError, TData>(
+    ["marcGetMarcByRecordId", variables],
+    fetcher<MarcRecord, MarcGetMarcByRecordIdArgs>(
+      marcGetMarcByRecordIdDocument,
+      variables
+    ),
+    options
+  );
 };
 
 export const operationNames = {
