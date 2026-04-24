@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  SearchWithPaginationDocument,
-  SearchWithPaginationQuery,
-  SearchWithPaginationQueryVariables
+  SearchWithPaginationQuery
 } from "../../core/dbc-gateway/generated/graphql";
 import { fetcher } from "../../core/dbc-gateway/graphql-fetcher";
 import { GO_VIP_PROFILE_URL } from "./constants";
@@ -37,7 +35,7 @@ const useGetMaterialListSearch = ({
 
   const pageSize = 10;
 
-  const queryVariables: SearchWithPaginationQueryVariables = {
+  const queryVariables = {
     q: { all: searchInput },
     offset: (page - 1) * pageSize,
     limit: pageSize
