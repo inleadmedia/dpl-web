@@ -206,13 +206,14 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
   return (
     <section className="material-description" data-cy="material-description">
       <>
-        {!!work.abstract?.length && (
+        { (descriptionOverride || !!work.abstract?.length) && (
           <>
             <h2 className="material-description__heading">
               {t("descriptionHeadlineText")}
             </h2>
+
             {
-              descriptionOverride ===null
+              descriptionOverride === null
                 ? work.abstract.map((line, index) => (
                   <p key={index} className="material-description__content">
                     {line}
