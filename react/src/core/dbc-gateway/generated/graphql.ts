@@ -5,6 +5,7 @@ import {
   UseQueryOptions,
   UseMutationOptions
 } from "@tanstack/react-query";
+import lodash from "lodash";
 // @ts-ignore-next-line
 import * as async from "async-es";
 import { useState, useEffect, useRef } from "react";
@@ -4335,6 +4336,7 @@ export type GetManifestationViaBestRepresentationByFaustQuery = {
 
 export type GetMaterialQueryVariables = Exact<{
   wid: Scalars["String"]["input"];
+  withDefaultMarc?: boolean;
 }>;
 
 export type GetMaterialQuery = {
@@ -4992,6 +4994,7 @@ export type GetMaterialQuery = {
 
 export type GetMaterialGloballyQueryVariables = Exact<{
   wid: Scalars["String"]["input"];
+  withDefaultMarc?: boolean;
 }>;
 
 export type GetMaterialGloballyQuery = {
@@ -11068,9 +11071,6 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   cover {
     detail
   }
-  marc {
-    content
-  }
 }
     fragment WithLanguages on Manifestation {
   languages {
@@ -11475,9 +11475,6 @@ export const WorkMediumFragmentDoc = new TypedDocumentString(
   `
     fragment WorkMedium on Work {
   ...WorkSmall
-  marc {
-    content
-  }
   materialTypes {
     materialTypeGeneral {
       code
@@ -12684,6 +12681,28 @@ fragment WithLanguages on Manifestation {
   }
 }`);
 
+function addDefaultMarc(graphqlRequest: string, options: any) {
+  if (options?.withDefaultMarc) {
+    [
+      "fragment ManifestationsSimpleFields on Manifestation {",
+      "fragment WorkMedium on Work {"
+    ].forEach(target => {
+      if (graphqlRequest.indexOf(target) === -1)
+        return;
+
+      let _graphqlRequest = graphqlRequest.split(target);
+      _graphqlRequest.forEach((chunk, index) => {
+        if (index % 2 === 1)
+          _graphqlRequest[index] = "marc { content } " + _graphqlRequest[index];
+      });
+
+      graphqlRequest = _graphqlRequest.join(target);
+    });
+  }
+
+  return graphqlRequest;
+}
+
 export const useGetMaterialQuery = <TData = GetMaterialQuery, TError = unknown>(
   variables: GetMaterialQueryVariables,
   options?: Omit<
@@ -12696,9 +12715,9 @@ export const useGetMaterialQuery = <TData = GetMaterialQuery, TError = unknown>(
   return useQuery<GetMaterialQuery, TError, TData>({
     queryKey: ["getMaterial", variables],
     queryFn: fetcher<GetMaterialQuery, GetMaterialQueryVariables>(
-      GetMaterialDocument,
-      variables
-    ),
+      addDefaultMarc(GetMaterialDocument, variables || {}),
+      lodash.omit(variables || {}, ["withDefaultMarc"])
+    }),
     ...options
   });
 };
@@ -12981,14 +13000,14 @@ export const useGetMaterialGloballyQuery = <
     >["queryKey"];
   }
 ) => {
-  return useQuery<GetMaterialGloballyQuery, TError, TData>({
+  return useQuery<GetMaterialGloballyQuery, TError, TData>(
     queryKey: ["getMaterialGlobally", variables],
-    queryFn: fetcher<
-      GetMaterialGloballyQuery,
-      GetMaterialGloballyQueryVariables
-    >(GetMaterialGloballyDocument, variables),
-    ...options
-  });
+    queryFn: fetcher<GetMaterialGloballyQuery, GetMaterialGloballyQueryVariables>(
+      addDefaultMarc(GetMaterialGloballyDocument, variables || {}),
+      lodash.omit(variables || {}, ["withDefaultMarc"])
+    ),
+    options
+  );
 };
 
 export const GetRetrieverDocument = new TypedDocumentString(`
