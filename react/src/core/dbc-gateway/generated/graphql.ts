@@ -10887,10 +10887,21 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
     fragment ManifestationsSimpleFields on Manifestation {
   pid
   genreAndForm
+  genreForm {
+    display
+    language {
+      isoCode
+      display
+    }
+  }
   source
   subjects {
     all {
       display
+      language {
+        isoCode
+        display
+      }
     }
   }
   ...WithLanguages
@@ -10988,6 +10999,13 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   }
   audience {
     generalAudience
+    audienceGeneral {
+      display
+      language {
+        isoCode
+        display
+      }
+    }
     ages {
       display
     }
