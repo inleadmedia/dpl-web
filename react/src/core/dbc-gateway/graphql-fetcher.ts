@@ -13,8 +13,8 @@ const forceLibraryToken = document.querySelector("[data-lms-user-api-enabled]")?
 export const fetcher = <TData, TVariables>(
   document: QueryDocument,
   variables?: TVariables,
-  urlOverride?: string,
-  abortController?: AbortController
+  abortController?: AbortController,
+  urlOverride?: string
 ) => {
   const query = document.toString();
   return (context?: QueryFunctionContext): Promise<TData> => {
