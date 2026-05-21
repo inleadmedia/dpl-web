@@ -1,6 +1,7 @@
 --- a/lib/SparkPost/SparkPostResponse.php
 +++ b/lib/SparkPost/SparkPostResponse.php
 @@ -2,6 +2,7 @@
+<<<<<<< HEAD
 
  namespace SparkPost;
 
@@ -11,6 +12,18 @@
 @@ -39,84 +40,89 @@
      }
 
+=======
+ 
+ namespace SparkPost;
+ 
++use Psr\Http\Message\MessageInterface;
+ use Psr\Http\Message\ResponseInterface as ResponseInterface;
+ use Psr\Http\Message\StreamInterface as StreamInterface;
+ 
+@@ -39,84 +40,89 @@
+     }
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
      /**
 -     * Returns the body.
 +     * Gets the body in json format.
@@ -25,7 +38,11 @@
 -        $body_string = $body->__toString();
 +        return json_decode($this->getBody()->getContents(), true);
 +    }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -        $json = json_decode($body_string, true);
 -
 -        return $json;
@@ -38,7 +55,11 @@
 +    {
 +        return $this->response->getBody();
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
      /**
       * pass these down to the response given in the constructor.
       */
@@ -47,73 +68,121 @@
      {
          return $this->response->getProtocolVersion();
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function withProtocolVersion($version)
 +    public function withProtocolVersion($version): MessageInterface
      {
          return $this->response->withProtocolVersion($version);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function getHeaders()
 +    public function getHeaders(): array
      {
          return $this->response->getHeaders();
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function hasHeader($name)
 +    public function hasHeader($name): bool
      {
          return $this->response->hasHeader($name);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function getHeader($name)
 +    public function getHeader($name): array
      {
          return $this->response->getHeader($name);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function getHeaderLine($name)
 +    public function getHeaderLine($name): string
      {
          return $this->response->getHeaderLine($name);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function withHeader($name, $value)
 +    public function withHeader($name, $value): MessageInterface
      {
          return $this->response->withHeader($name, $value);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function withAddedHeader($name, $value)
 +    public function withAddedHeader($name, $value): MessageInterface
      {
          return $this->response->withAddedHeader($name, $value);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function withoutHeader($name)
 +    public function withoutHeader($name): MessageInterface
      {
          return $this->response->withoutHeader($name);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function withBody(StreamInterface $body)
 +    public function withBody(StreamInterface $body): MessageInterface
      {
          return $this->response->withBody($body);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function getStatusCode()
 +    public function getStatusCode(): int
      {
          return $this->response->getStatusCode();
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function withStatus($code, $reasonPhrase = '')
 +    public function withStatus($code, $reasonPhrase = ''): ResponseInterface
      {
          return $this->response->withStatus($code, $reasonPhrase);
      }
+<<<<<<< HEAD
 
+=======
+ 
+>>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
 -    public function getReasonPhrase()
 +    public function getReasonPhrase(): string
      {
