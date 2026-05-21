@@ -24,10 +24,10 @@
             "type": "package",
             "package": {
                 "name": "inleadmedia/dpl-react",
-                "version": "0.0.1-dev",
+                "version": "0.0.2-dev",
                 "type": "drupal-library",
                 "dist": {
-                    "url": "https://github.com/inleadmedia/dpl-web/releases/download/branch-eonext-242/dist-react.zip",
+                    "url": "https://github.com/inleadmedia/dpl-web/releases/download/branch-eonext-242-release/dist-react.zip",
                     "type": "zip"
                 },
                 "require": {
@@ -40,9 +40,9 @@
             "package": {
                 "name": "inleadmedia/dpl-design-system",
                 "type": "drupal-library",
-                "version": "0.0.1-dev",
+                "version": "0.0.2-dev",
                 "dist": {
-                    "url": "https://github.com/inleadmedia/dpl-web/releases/download/branch-eonext-242/dist-design-system.zip",
+                    "url": "https://github.com/inleadmedia/dpl-web/releases/download/branch-eonext-242-release/dist-design-system.zip",
                     "type": "zip"
                 }
             }
@@ -248,12 +248,17 @@
         "drupal/webform_mailerlite": "^1.0",
         "drush/drush": "^13",
 <<<<<<< HEAD
+<<<<<<< HEAD
         "inleadmedia/dpl-design-system": "0.0.2-dev",
         "inleadmedia/dpl-react": "0.0.2-dev",
 =======
         "inleadmedia/dpl-design-system": "0.0.1-dev",
         "inleadmedia/dpl-react": "0.0.0-dev",
 >>>>>>> 579fc52b63 (EONEXT-242: Update dpl react and dpl design system.)
+=======
+        "inleadmedia/dpl-design-system": "0.0.2-dev",
+        "inleadmedia/dpl-react": "0.0.2-dev",
+>>>>>>> ace7f1188e (EONEXT-242: React build fix. update react and dpl system)
         "mnsami/composer-custom-directory-installer": "^2.0",
         "myclabs/php-enum": "^1.8",
         "npm-asset/flatpickr": "^4.6.13",
