@@ -181,6 +181,7 @@ interface MaterialEntryTextProps {
   retrieverCopyrightText: string;
   retrieverModalCloseModalAriaLabelText: string;
   retrieverModalScreenReaderModalDescriptionText: string;
+  relatedContentText: string;
   reviewsText: string;
   saveButtonText: string;
   seeOnlineText: string;
