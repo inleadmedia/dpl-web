@@ -20,6 +20,7 @@
         {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             "type": "package",
             "package": {
@@ -58,22 +59,19 @@
                 "versions": {
                     "inleadmedia/dpl-react": "0.0.2-dev"
 =======
+=======
+>>>>>>> 00dbadd715 (EONEXT-212: Build process for react.)
             "type": "path",
-            "url": "packages/fbs-client",
-            "options": {
-                "versions": {
-                    "danskernesdigitalebibliotek/fbs-client": "dev-main"
-                }
-            }
-        },
-        {
-            "type": "path",
-            "url": "packages/dpl-react-local/dist",
+            "url": "../react/dist",
             "options": {
                 "symlink": true,
                 "versions": {
+<<<<<<< HEAD
                     "inleadmedia/dpl-react": "dev-local"
 >>>>>>> 579fc52b63 (EONEXT-242: Update dpl react and dpl design system.)
+=======
+                    "inleadmedia/dpl-react": "0.0.2-dev"
+>>>>>>> 00dbadd715 (EONEXT-212: Build process for react.)
                 }
             }
         },
