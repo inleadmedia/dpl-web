@@ -146,7 +146,11 @@ datasource_settings:
       selected:
         - branch
         - campaign
+<<<<<<< HEAD
         - service_message
+=======
+        - go_article
+>>>>>>> dc96c86ed0 (EONEXT-248: Remove go articles from index.)
     languages:
       default: true
       selected: {  }
