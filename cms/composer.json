@@ -19,6 +19,7 @@
         },
         {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             "type": "package",
             "package": {
@@ -47,6 +48,8 @@
             }
         },
         {
+=======
+>>>>>>> d50109a0a2 (EONEXT-212: Build process for react apps.)
             "type": "path",
             "url": "../react/dist",
             "options": {
@@ -298,7 +301,6 @@
 <<<<<<< HEAD
 =======
             "web/themes/custom/novel/assets/{$name}": [
-                "danskernesdigitalebibliotek/dpl-design-system",
                 "inleadmedia/dpl-design-system"
             ],
 >>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
@@ -447,10 +449,17 @@
                 "Fix event validation": "patches/recurring_events-fix_event_validation.patch"
             },
             "drupal/theme_permission": {
+<<<<<<< HEAD
                 "3105637: Edit, install and uninstall permission": "patches/vendor/theme-permission-edit-install-uninstall-3105637-7.patch"
             },
             "webonyx/graphql-php": {
                 "Backport GHSA-r7cg-qjjm-xhqq, GHSA-fc86-6rv6-2jpm and GHSA-68jq-c3rv-pcrr fixes from 15.x": "patches/graphql-php-14-security-backport.patch"
+=======
+                "3105637: Edit, install and uninstall permission": "https://www.drupal.org/files/issues/2024-02-01/theme-permission-edit-install-uninstall-3105637-7.patch"
+            },
+            "sparkpost/sparkpost": {
+                "212: Compatibility with psr/http-message 2.0": "patches/sparkpost-psr-http-message-v2.patch"
+>>>>>>> d50109a0a2 (EONEXT-212: Build process for react apps.)
             }
         },
         "drupal-core-vendor-hardening": {
