@@ -127,10 +127,16 @@
         "drupal/content_lock": "^2.4",
         "drupal/convert_bundles": "^3.0@alpha",
         "drupal/cookieinformation": "^2.1",
+<<<<<<< HEAD
         "drupal/core": "^10",
         "drupal/core-composer-scaffold": "^10",
         "drupal/core-recommended": "^10",
         "drupal/css_editor": "^2.0",
+=======
+        "drupal/core": "10.6.9",
+        "drupal/core-composer-scaffold": "10.6.9",
+        "drupal/core-recommended": "10.6.9",
+>>>>>>> 808e7ce4f2 (Update Drupal to 10.6. DDF-322)
         "drupal/date_range_formatter": "^4.0",
 >>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
         "drupal/default_content": "^2.0@alpha",
@@ -243,6 +249,7 @@
         "zaporylie/composer-drupal-optimizations": "1.2.0"
     },
     "require-dev": {
+<<<<<<< HEAD
         "drupal/core-dev": "~11.4.0",
         "jangregor/phpstan-prophecy": "^2.3",
         "mglaman/phpstan-drupal": "^2.1",
@@ -254,6 +261,19 @@
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",
         "phpunit/phpunit": "^11.5",
+=======
+        "drupal/core-dev": "10.6.9",
+        "jangregor/phpstan-prophecy": "^1",
+        "mglaman/phpstan-drupal": "^1.2",
+        "palantirnet/drupal-rector": "^0.21.0",
+        "php-mock/php-mock": "^2.3",
+        "phpspec/prophecy-phpunit": "^2",
+        "phpstan/extension-installer": "^1.3",
+        "phpstan/phpstan": "^1.12.4",
+        "phpstan/phpstan-phpunit": "^1.3",
+        "phpstan/phpstan-webmozart-assert": "^1.2",
+        "phpunit/phpunit": "^9.6",
+>>>>>>> 808e7ce4f2 (Update Drupal to 10.6. DDF-322)
         "thecodingmachine/phpstan-safe-rule": "^1.0",
         "timeweb/phpstan-enum": "^4.0",
         "vincentlanglet/twig-cs-fixer": "^4.0.1"
