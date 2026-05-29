@@ -100,7 +100,11 @@
         "danskernesdigitalebibliotek/fbs-client": "*",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
         "deoliveiralucas/array-keys-case-transform": "^1.1",
+<<<<<<< HEAD
         "doctrine/annotations": "^2",
+=======
+        "doctrine/annotations": "^2.0",
+>>>>>>> 4e51aa2dfe (Require doctrine/annotations for Core 10.6 support. DDF-322)
         "drupal/address": "^2.0",
         "drupal/admin_toolbar": "^3.6",
         "drupal/admin_user_language": "^1.1",
