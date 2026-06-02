@@ -2,6 +2,8 @@ import * as React from "react";
 import MaterialGrid, {
   MaterialGridItemProps
 } from "../../../components/material-grid/MaterialGrid";
+import { useText } from "../../../core/utils/text";
+import { useConfig } from "../../../core/utils/config";
 
 export type MaterialGridManualProps = {
   materials: MaterialGridItemProps[];
@@ -16,6 +18,11 @@ const MaterialGridManual: React.FC<MaterialGridManualProps> = ({
   description,
   useShowAllButton
 }) => {
+  const t = useText();
+  const buttonText = t("buttonText");
+  const config = useConfig();
+  const buttonLink = config("showAllLinkConfig");
+
   return (
     <MaterialGrid
       title={title}
@@ -23,6 +30,8 @@ const MaterialGridManual: React.FC<MaterialGridManualProps> = ({
       materials={materials}
       useShowAllButton={useShowAllButton}
       initialMaximumDisplay={useShowAllButton ? undefined : materials.length}
+      buttonText={buttonText}
+      buttonLink={buttonLink}
     />
   );
 };

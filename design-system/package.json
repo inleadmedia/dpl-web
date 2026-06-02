@@ -7,7 +7,7 @@
     "pnpm": "^12"
   },
   "scripts": {
-    "storybook": "DISABLE_ESLINT_PLUGIN=true storybook dev --port 6006 --host 0.0.0.0 --no-open --ci",
+    "storybook": "DISABLE_ESLINT_PLUGIN=true storybook dev --port 6006 --host 0.0.0.0 --no-open --ci --disable-telemetry",
     "storybook:axe": "DISABLE_ESLINT_PLUGIN=true storybook build && axe-storybook",
     "build-storybook": "DISABLE_ESLINT_PLUGIN=true storybook build",
     "js:eslint": "eslint 'src/**/*.{js,ts,tsx}' --max-warnings=0",

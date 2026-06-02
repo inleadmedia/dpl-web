@@ -18,6 +18,8 @@ export type MaterialGridProps = {
   materials: MaterialGridItemProps[];
   title?: string;
   description?: string;
+  buttonText?: string;
+  buttonLink?: string;
   initialMaximumDisplay?: number;
   // Show a button that reveals the materials beyond initialMaximumDisplay.
   // Without it, only the first initialMaximumDisplay materials are shown.
@@ -36,7 +38,9 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
   title,
   description,
   initialMaximumDisplay = defaultIncrement,
-  useShowAllButton = false
+  useShowAllButton = false,
+  buttonText,
+  buttonLink
 }) => {
   const t = useText();
   const firstNewItemRef = React.useRef<HTMLLIElement>(null);
@@ -112,6 +116,19 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
             {t("buttonText")}
           </button>
         )}
+
+      {
+        moreMaterialsThanInitialMaximum && !showAllMaterials && buttonText
+          ? React.createElement(buttonLink ? "a" : "button", {
+            className: "material-grid__show-more btn-primary btn-outline btn-medium btn-fit-content",
+            "data-show-more": true,
+            "aria-expanded": showAllMaterials ? "true" : "false",
+            type: "button",
+            onClick: buttonLink ? undefined : () => handleShowAllMaterials(),
+            href: buttonLink
+          }, buttonText)
+          : null
+      }
     </div>
   );
 };
