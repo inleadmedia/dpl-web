@@ -180,9 +180,12 @@
      }
 <<<<<<< HEAD
 
+<<<<<<< HEAD
 =======
  
 >>>>>>> 3adedbea69 (EONEXT-242: Add sparkpost PSR HTTP Message 2.0 compatibility patch.)
+=======
+>>>>>>> 9d094b003a (EONEXT-212: Fix sparkpost patch.)
 -    public function getReasonPhrase()
 +    public function getReasonPhrase(): string
      {
