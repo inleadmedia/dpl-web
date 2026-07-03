@@ -65,7 +65,7 @@ export const Default: Story = {
     ...globalConfigArgs,
     ...mappArgs,
     ...zeroHitsSearchUrlArgs,
-    q: "harry",
+    q: "ol",
     pageSizeDesktop: 50,
     pageSizeMobile: 20,
     etAlText: "et al.",
@@ -150,5 +150,13 @@ export const OnZeroHitsPage: Story = {
   args: {
     ...Default.args,
     zeroHitsSearchUrl: "/iframe.html"
+  }
+};
+
+export const InleadInjection: Story = {
+  ...Default,
+  args: {
+    ...Default.args,
+    isInjectionExample: true
   }
 };
