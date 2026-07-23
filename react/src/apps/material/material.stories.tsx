@@ -1317,3 +1317,12 @@ export const MaterialWithClosedPublizonReservations: Story = {
     publizonReservationsClosedConfig: "1"
   }
 };
+
+export const KviklanAvailability: Story = {
+  name: "Kviklan availability Inlead injection",
+  args: {
+    ...Default.args,
+    wid: "work-of:870970-basis:140058203",
+    isInjectionExample: true
+  }
+};
