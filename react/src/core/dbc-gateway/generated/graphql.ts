@@ -10951,6 +10951,7 @@ export const ManifestationsSimpleFieldsFragmentDoc = new TypedDocumentString(
   }
   classifications {
     code
+    entryType
   }
   contents {
     heading
