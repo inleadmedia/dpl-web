@@ -8427,6 +8427,34 @@ export type GetBestRepresentationPidByIsbnQuery = {
   };
 };
 
+export type IntelligentFacetsQueryVariables = Exact<{
+  q: SearchQueryInput;
+  facetsLimit: Scalars["Int"]["input"];
+  valuesLimit: Scalars["Int"]["input"];
+  filters: SearchFiltersInput;
+  sorting?: string;
+}>;
+
+export type IntelligentFacetsQuery = {
+  __typename?: "Query";
+  search: {
+    __typename?: "SearchResponse";
+    sorting?: Array<SearchSortingOption> | null;
+    intelligentFacets: Array<{
+      __typename?: "FacetResult";
+      name: string;
+      type: FacetFieldEnum;
+      values: Array<{
+        __typename?: "FacetValue";
+        key: string;
+        term: string;
+        score?: number | null;
+        traceId: string;
+      }>;
+    }>;
+  };
+};
+
 export type WorkRecommendationsQueryVariables = Exact<{
   pid: Scalars["String"]["input"];
   limit: Scalars["Int"]["input"];
