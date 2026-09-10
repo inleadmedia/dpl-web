@@ -1275,6 +1275,7 @@ function dpl_update_update_10079(): string {
 }
 
 /**
+<<<<<<< HEAD
  * Add Biblo subscription.
  */
 function dpl_update_update_10080(): string {
@@ -1292,6 +1293,8 @@ function dpl_update_update_10080(): string {
 }
 
 /**
+=======
+>>>>>>> fc827cb229 (fix(cms): clear the renamed events resource config during updatedb)
  * Replace the current_events endpoint permission with happening_events.
  *
  * The permission cannot be left to the configuration import: libraries may
@@ -1329,6 +1332,7 @@ function dpl_update_update_10081(): string {
     ? 'Removed the current_events resource configuration, and moved its permission to happening_events.'
     : 'Moved the current_events permission to happening_events; there was no resource configuration to remove.';
 }
+<<<<<<< HEAD
 
 /**
  * Enable dpl_service_message module.
@@ -1414,3 +1418,5 @@ function dpl_update_update_10088(): string {
 function dpl_update_update_10089(): string {
   return _dpl_update_install_modules(['error_page']);
 }
+=======
+>>>>>>> fc827cb229 (fix(cms): clear the renamed events resource config during updatedb)
