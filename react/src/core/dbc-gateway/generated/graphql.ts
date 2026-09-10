@@ -11224,6 +11224,7 @@ export const ManifestationsSimpleFragmentDoc = new TypedDocumentString(
   }
   notes {
     display
+    type
   }
   languages {
     notes
