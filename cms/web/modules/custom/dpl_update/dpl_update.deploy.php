@@ -714,6 +714,7 @@ function dpl_update_deploy_add_current_events_endpoint_permissions(): string {
 
   return 'Make sure that the events endpoint is accessible';
 }
+<<<<<<< HEAD
 
 /**
  * Add service message permissions.
@@ -949,3 +950,5 @@ function dpl_update_deploy_delete_ereolen_subscription(): string {
 
   return 'No SubscriptionHelper';
 }
+=======
+>>>>>>> 9cd4ddfa88 (fix(cms): return future events, and rename the endpoint to happening)
