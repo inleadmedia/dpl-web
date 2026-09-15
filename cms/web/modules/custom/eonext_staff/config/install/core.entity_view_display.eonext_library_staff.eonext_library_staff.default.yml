@@ -8,6 +8,7 @@ dependencies:
     - field.field.eonext_library_staff.eonext_library_staff.field_email
     - field.field.eonext_library_staff.eonext_library_staff.field_forename
     - field.field.eonext_library_staff.eonext_library_staff.field_image
+    - field.field.eonext_library_staff.eonext_library_staff.field_interest_description
     - field.field.eonext_library_staff.eonext_library_staff.field_phone
     - field.field.eonext_library_staff.eonext_library_staff.field_position
     - field.field.eonext_library_staff.eonext_library_staff.field_surname
@@ -57,6 +58,13 @@ content:
       link: false
     third_party_settings: {  }
     weight: 7
+    region: content
+  field_interest_description:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
     region: content
   field_phone:
     type: basic_string
