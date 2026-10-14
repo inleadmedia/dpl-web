@@ -39,6 +39,12 @@ const config = {
     options: {}
   },
 
+  docs: {
+    autodocs: "tag"
+  },
+
+  staticDirs: [{ from: "../public", to: "/modules/custom/eonext_translation/assets" }],
+
   webpackFinal: async (config) => {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
@@ -46,9 +52,7 @@ const config = {
       ...moduleAliases
     };
     return config;
-  },
-
-  staticDirs: [{ from: "../public", to: "/modules/custom/eonext_translation/assets" }]
+  }
 };
 
 export default config;

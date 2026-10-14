@@ -1322,6 +1322,8 @@ export const KviklanAvailability: Story = {
   name: "Kviklan availability Inlead injection",
   args: {
     ...Default.args,
+    useBiblioAdapterConfig: "1",
+    biblioTolerateUnknownMaterialsConfig: "1",
     wid: "work-of:870970-basis:140058203",
     isInjectionExample: true
   }

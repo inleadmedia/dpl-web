@@ -11323,6 +11323,23 @@ export const WorkSmallFragmentDoc = new TypedDocumentString(
     ...ManifestationsSimple
   }
 }
+    ${SeriesSimpleFragmentDoc}
+${ManifestationsSimpleFragmentDoc}`);
+
+export const WorkSmallSearchFragmentDoc = new TypedDocumentString(`
+    fragment WorkSmall on Work {
+  workId
+  titles {
+    full
+    original
+    tvSeries {
+      title
+      season {
+        display
+      }
+    }
+  }
+  abstract
     fragment ManifestationsSimple on Manifestations {
   all {
     ...ManifestationsSimpleFields
@@ -11501,6 +11518,7 @@ fragment WithLanguages on Manifestation {
 }`,
   { fragmentName: "WorkSmall" }
 );
+
 export const WorkMediumFragmentDoc = new TypedDocumentString(
   `
     fragment WorkMedium on Work {
