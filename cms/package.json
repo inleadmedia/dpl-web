@@ -4,7 +4,11 @@
   "version": "1.0.0",
   "engines": {
     "node": "24.22.1",
+<<<<<<< HEAD
     "pnpm": "^12"
+=======
+    "pnpm": "^10"
+>>>>>>> ad48be1238 (EONEXT-434 - Bumped up the NodeJS version to 24.22.1)
   },
   "license": "AGPL-3.0",
   "devDependencies": {
