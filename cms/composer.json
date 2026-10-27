@@ -53,6 +53,7 @@
 =======
 >>>>>>> d50109a0a2 (EONEXT-212: Build process for react apps.)
             "type": "path",
+<<<<<<< HEAD
             "url": "../react/dist",
             "options": {
                 "symlink": true,
@@ -88,6 +89,8 @@
         {
 >>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
             "type": "path",
+=======
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
             "url": "packages/fbs-client",
             "options": {
                 "versions": {
@@ -103,6 +106,18 @@
                     "danskernesdigitalebibliotek/cms-api": "dev-main"
                 }
             }
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/inleadmedia/eonext_editorial_search"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/inleadmedia/easyemail"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/inleadmedia/eonext_servicebanner"
         }
     ],
     "require": {
@@ -247,6 +262,7 @@
         "drush/drush": "^13",
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         "inleadmedia/dpl-design-system": "0.0.2-dev",
         "inleadmedia/dpl-react": "0.0.2-dev",
 =======
@@ -257,6 +273,11 @@
         "inleadmedia/dpl-design-system": "0.0.2-dev",
         "inleadmedia/dpl-react": "0.0.2-dev",
 >>>>>>> ace7f1188e (EONEXT-242: React build fix. update react and dpl system)
+=======
+        "inleadmedia/easyemail": "dev-development",
+        "inleadmedia/eonext_editorial_search": "dev-development",
+        "inleadmedia/eonext_servicebanner": "dev-development",
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
         "mnsami/composer-custom-directory-installer": "^2.0",
         "myclabs/php-enum": "^1.8",
         "npm-asset/flatpickr": "^4.6.13",
@@ -320,6 +341,12 @@
         }
     },
     "config": {
+        "github-protocols": ["https", "ssh"],
+        "preferred-install": {
+            "inleadmedia/easyemail": "source",
+            "inleadmedia/eonext_editorial_search": "source",
+            "inleadmedia/eonext_servicebanner": "source"
+        },
         "sort-packages": true,
         "allow-plugins": {
             "composer/installers": true,
@@ -354,11 +381,14 @@
         ],
         "installer-paths": {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             "web/themes/custom/novel/assets/{$name}": [
                 "inleadmedia/dpl-design-system"
             ],
 >>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
+=======
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
             "web/core": [
                 "type:drupal-core"
             ],
@@ -379,6 +409,11 @@
             ],
             "drush/Commands/contrib/{$name}": [
                 "type:drupal-drush"
+            ],
+            "web/modules/inlead/{$name}": [
+                "inleadmedia/easyemail",
+                "inleadmedia/eonext_editorial_search",
+                "inleadmedia/eonext_servicebanner"
             ],
             "web/modules/custom/{$name}": [
                 "type:drupal-custom-module"

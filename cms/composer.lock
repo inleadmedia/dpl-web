@@ -4,7 +4,11 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
+<<<<<<< HEAD
     "content-hash": "0bbfc4f6b8bccbe27d52e5c114cda2d6",
+=======
+    "content-hash": "6759d04f34428efba80662b1d53e0b3c",
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
     "packages": [
         {
             "name": "amazeeio/drupal_integrations",
@@ -2282,10 +2286,14 @@
                 "shasum": "9dfd1088a96464237998c3606b63c2d71644a1bf"
             },
             "require": {
-                "drupal/core": "^9.5 || ^10 || ^11"
+                "drupal/core": "^9.5 || ^10 || ^11",
+                "drupal/toolbar": "*"
             },
             "conflict": {
                 "drupal/project_browser": "<2.1.0"
+            },
+            "require-dev": {
+                "drupal/toolbar": "*"
             },
             "type": "drupal-module",
             "extra": {
@@ -2403,7 +2411,7 @@
                     "role": "Developer"
                 },
                 {
-                    "name": "DieterHolvoet",
+                    "name": "dieterholvoet",
                     "homepage": "https://www.drupal.org/user/3567222"
                 }
             ],
@@ -3306,6 +3314,10 @@
                     "homepage": "https://www.drupal.org/user/3442607"
                 },
                 {
+                    "name": "joonaskokko",
+                    "homepage": "https://www.drupal.org/user/1164268"
+                },
+                {
                     "name": "kekkis",
                     "homepage": "https://www.drupal.org/user/813328"
                 }
@@ -4095,8 +4107,13 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
+<<<<<<< HEAD
                     "version": "3.2.1",
                     "datestamp": "1740521060",
+=======
+                    "version": "3.2.3",
+                    "datestamp": "1786570530",
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4296,8 +4313,12 @@
                     "homepage": "https://www.drupal.org/user/1301498"
                 },
                 {
-                    "name": "julien&#039;",
+                    "name": "juliengui",
                     "homepage": "https://www.drupal.org/user/3563851"
+                },
+                {
+                    "name": "thibmrt",
+                    "homepage": "https://www.drupal.org/user/3686058"
                 }
             ],
             "description": "Add a Drupal View to select templates from content types",
@@ -4458,6 +4479,22 @@
                     "name": "Andreas De Rijcke (andreasderijcke)",
                     "homepage": "https://www.drupal.org/u/andreasderijcke",
                     "role": "Maintainer"
+                },
+                {
+                    "name": "stefdewa",
+                    "homepage": "https://www.drupal.org/user/2480344"
+                },
+                {
+                    "name": "svdhout",
+                    "homepage": "https://www.drupal.org/user/717826"
+                },
+                {
+                    "name": "tim-diels",
+                    "homepage": "https://www.drupal.org/user/2915097"
+                },
+                {
+                    "name": "tomhollevoet",
+                    "homepage": "https://www.drupal.org/user/3289561"
                 }
             ],
             "description": "Adds additional email validator services and allows to replace the one from Core.",
@@ -4587,6 +4624,10 @@
                     "homepage": "https://www.drupal.org/user/205582"
                 },
                 {
+                    "name": "joelpittet",
+                    "homepage": "https://www.drupal.org/user/160302"
+                },
+                {
                     "name": "mkalkbrenner",
                     "homepage": "https://www.drupal.org/user/124705"
                 },
@@ -4608,6 +4649,83 @@
             }
         },
         {
+<<<<<<< HEAD
+=======
+            "name": "drupal/facets_date_range",
+            "version": "1.0.0-beta3",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/facets_date_range.git",
+                "reference": "1.0.0-beta3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/facets_date_range-1.0.0-beta3.zip",
+                "reference": "1.0.0-beta3",
+                "shasum": "7ccee8e419da721f38559e7ece88bb5d523e81d3"
+            },
+            "require": {
+                "drupal/core": "^8.9 || ^9.2 || ^10 || ^11",
+                "drupal/facets": "^1.6 || ^2.0 || ^3.0",
+                "php": "^7.4 || ^8"
+            },
+            "require-dev": {
+                "drupal/search_api": "^1.24"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-beta3",
+                    "datestamp": "1720514761",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "Alexandre Dias",
+                    "homepage": "https://www.drupal.org/u/saidatom"
+                },
+                {
+                    "name": "Claudiu Cristea",
+                    "homepage": "https://www.drupal.org/u/claudiu.cristea"
+                },
+                {
+                    "name": "Ilias Dimopoulos",
+                    "homepage": "https://www.drupal.org/u/idimopoulos-0"
+                },
+                {
+                    "name": "Pieter Frenssen",
+                    "homepage": "https://www.drupal.org/u/pfrenssen"
+                },
+                {
+                    "name": "huzooka",
+                    "homepage": "https://www.drupal.org/user/281301"
+                },
+                {
+                    "name": "pfrenssen",
+                    "homepage": "https://www.drupal.org/user/382067"
+                },
+                {
+                    "name": "saidatom",
+                    "homepage": "https://www.drupal.org/user/1846674"
+                }
+            ],
+            "description": "Provides a Date Range widget in facets.",
+            "homepage": "https://drupal.org/project/facets_date_range",
+            "support": {
+                "source": "https://git.drupalcode.org/project/facets_date_range",
+                "issues": "https://drupal.org/project/issues/facets_date_range"
+            }
+        },
+        {
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
             "name": "drupal/field_group",
             "version": "4.0.0",
             "source": {
@@ -6161,6 +6279,17 @@
                     "role": "Maintainer"
                 },
                 {
+<<<<<<< HEAD
+=======
+                    "name": "idebr",
+                    "homepage": "https://www.drupal.org/user/1879760"
+                },
+                {
+                    "name": "joegraduate",
+                    "homepage": "https://www.drupal.org/user/789384"
+                },
+                {
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
                     "name": "johnwebdev",
                     "homepage": "https://www.drupal.org/user/3331569"
                 },
@@ -6548,6 +6677,10 @@
                 {
                     "name": "shadcn",
                     "homepage": "https://www.drupal.org/user/571032"
+                },
+                {
+                    "name": "thejimbirch",
+                    "homepage": "https://www.drupal.org/user/2507260"
                 }
             ],
             "description": "Next.js + Drupal for Incremental Static Regeneration and Draft mode.",
@@ -6981,8 +7114,13 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
+<<<<<<< HEAD
                     "version": "8.x-1.19",
                     "datestamp": "1740907076",
+=======
+                    "version": "8.x-1.23",
+                    "datestamp": "1786629882",
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -7919,6 +8057,10 @@
                     "homepage": "https://www.drupal.org/user/3437973"
                 },
                 {
+                    "name": "robloach",
+                    "homepage": "https://www.drupal.org/user/61114"
+                },
+                {
                     "name": "tekante",
                     "homepage": "https://www.drupal.org/user/640024"
                 }
@@ -8423,6 +8565,67 @@
             }
         },
         {
+<<<<<<< HEAD
+=======
+            "name": "drupal/sparkpost",
+            "version": "3.0.0-alpha2",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/sparkpost.git",
+                "reference": "3.0.0-alpha2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/sparkpost-3.0.0-alpha2.zip",
+                "reference": "3.0.0-alpha2",
+                "shasum": "2d1648ea7f9bb4c45d3de8daa58db64dd819b3c5"
+            },
+            "require": {
+                "drupal/core": "^10 || ^11",
+                "php-http/guzzle7-adapter": "^1.0",
+                "sparkpost/sparkpost": "^2.0"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "3.0.0-alpha2",
+                    "datestamp": "1731491482",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Alpha releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "eiriksm",
+                    "homepage": "https://www.drupal.org/user/1014468"
+                },
+                {
+                    "name": "juliusz_cheddar",
+                    "homepage": "https://www.drupal.org/user/3565308"
+                },
+                {
+                    "name": "zaporylie",
+                    "homepage": "https://www.drupal.org/user/1532844"
+                }
+            ],
+            "description": "Integrates Drupal site with Sparkpost - transactional mail service.",
+            "homepage": "https://www.drupal.org/project/sparkpost",
+            "keywords": [
+                "Drupal"
+            ],
+            "support": {
+                "source": "http://cgit.drupalcode.org/sparkpost",
+                "issues": "https://www.drupal.org/project/issues/sparkpost"
+            }
+        },
+        {
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
             "name": "drupal/state_log",
             "version": "2.3.0",
             "source": {
@@ -8615,6 +8818,7 @@
             },
             "require": {
                 "drupal/core": "^10.1 || ^11",
+                "drupal/telephone": "*",
                 "giggsey/libphonenumber-for-php": "^8.0"
             },
             "suggest": {
@@ -9106,10 +9310,6 @@
                     "homepage": "https://www.drupal.org/user/2480548"
                 },
                 {
-                    "name": "peelas02",
-                    "homepage": "https://www.drupal.org/user/3836090"
-                },
-                {
                     "name": "podarok",
                     "homepage": "https://www.drupal.org/user/116002"
                 }
@@ -9219,7 +9419,7 @@
                     "homepage": "https://www.drupal.org/user/3668491"
                 },
                 {
-                    "name": "Honza Pobořil",
+                    "name": "honza pobořil",
                     "homepage": "https://www.drupal.org/user/123612"
                 },
                 {
@@ -10324,6 +10524,120 @@
             "time": "2023-03-12T18:39:52+00:00"
         },
         {
+<<<<<<< HEAD
+=======
+            "name": "inleadmedia/easyemail",
+            "version": "dev-development",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:inleadmedia/easyemail.git",
+                "reference": "0d04c7d42d0cca8844b4211c43446db5e740d4e7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/inleadmedia/easyemail/zipball/0d04c7d42d0cca8844b4211c43446db5e740d4e7",
+                "reference": "0d04c7d42d0cca8844b4211c43446db5e740d4e7",
+                "shasum": ""
+            },
+            "require": {
+                "drupal/core": "^10 || ^11",
+                "drupal/entity_reference_revisions": "^1.10",
+                "drupal/paragraphs": "^1.12"
+            },
+            "default-branch": true,
+            "type": "drupal-custom-module",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Newsletter management system with Peytz Mailer integration.",
+            "homepage": "https://github.com/inleadmedia/easyemail",
+            "support": {
+                "source": "https://github.com/inleadmedia/easyemail",
+                "issues": "https://github.com/inleadmedia/easyemail/issues"
+            },
+            "time": "2026-10-15T08:29:35+00:00"
+        },
+        {
+            "name": "inleadmedia/eonext_editorial_search",
+            "version": "dev-development",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:inleadmedia/eonext_editorial_search.git",
+                "reference": "56407114542b67356f0b61c00f5fd437bfd52cb2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/inleadmedia/eonext_editorial_search/zipball/56407114542b67356f0b61c00f5fd437bfd52cb2",
+                "reference": "56407114542b67356f0b61c00f5fd437bfd52cb2",
+                "shasum": ""
+            },
+            "require": {
+                "drupal/core": "^10 || ^11",
+                "drupal/facets": "^3.0",
+                "drupal/paragraphs": "^1.16",
+                "drupal/search_api": "^1.31"
+            },
+            "suggest": {
+                "dpl_event": "Custom Drupal module dependency; must be present in the host project (see eonext_editorial_search.info.yml).",
+                "dpl_fbi": "Custom Drupal module dependency; must be present in the host project (see eonext_editorial_search.info.yml).",
+                "dpl_library_agency": "Custom Drupal module dependency; must be present in the host project (see eonext_editorial_search.info.yml).",
+                "dpl_library_token": "Custom Drupal module dependency; must be present in the host project (see eonext_editorial_search.info.yml).",
+                "dpl_search": "Custom Drupal module dependency; must be present in the host project (see eonext_editorial_search.info.yml)."
+            },
+            "default-branch": true,
+            "type": "drupal-custom-module",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Editorial (web) search for DPL CMS webmaster libraries.",
+            "homepage": "https://github.com/inleadmedia/eonext_editorial_search",
+            "support": {
+                "source": "https://github.com/inleadmedia/eonext_editorial_search",
+                "issues": "https://github.com/inleadmedia/eonext_editorial_search/issues"
+            },
+            "time": "2026-10-15T08:02:51+00:00"
+        },
+        {
+            "name": "inleadmedia/eonext_servicebanner",
+            "version": "dev-development",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:inleadmedia/eonext_servicebanner.git",
+                "reference": "a53b847c1c9069622be006633eab52c1237bf91a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/inleadmedia/eonext_servicebanner/zipball/a53b847c1c9069622be006633eab52c1237bf91a",
+                "reference": "a53b847c1c9069622be006633eab52c1237bf91a",
+                "shasum": ""
+            },
+            "require": {
+                "drupal/core": "^10.3 || ^11",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "drupal/core-dev": "^10.3 || ^11"
+            },
+            "default-branch": true,
+            "type": "drupal-custom-module",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Inlead ApS",
+                    "homepage": "https://inlead.dk"
+                }
+            ],
+            "description": "Configurable service banner for library websites (admin UI, REST API, HTML data attributes).",
+            "support": {
+                "issues": "https://github.com/inleadmedia/eonext_servicebanner/issues",
+                "source": "https://github.com/inleadmedia/eonext_servicebanner"
+            },
+            "time": "2026-10-15T09:06:17+00:00"
+        },
+        {
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
             "name": "jms/metadata",
             "version": "2.8.0",
             "source": {
@@ -24119,7 +24433,15 @@
         "drupal/default_content": 15,
         "drupal/multivalue_form_element": 10,
         "drupal/openapi_rest": 5,
+<<<<<<< HEAD
         "drupal/potion": 20
+=======
+        "drupal/sparkpost": 15,
+        "drupal/ultimate_cron": 10,
+        "inleadmedia/easyemail": 20,
+        "inleadmedia/eonext_editorial_search": 20,
+        "inleadmedia/eonext_servicebanner": 20
+>>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
     },
     "prefer-stable": true,
     "prefer-lowest": false,
@@ -24127,6 +24449,6 @@
         "php": "8.3.*",
         "ext-dom": "*"
     },
-    "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "platform-dev": [],
+    "plugin-api-version": "2.3.0"
 }
