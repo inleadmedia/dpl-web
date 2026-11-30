@@ -101,9 +101,9 @@ html.eonext-a11y-large-text :is(.text-header-h1, .text-header-h2, .text-header-h
   zoom: var(--eonext-a11y-scale);
 }
 
+/* React apps set typography in px; inheritance from html/body does not scale them. */
 html.eonext-a11y-large-text [data-dpl-app] {
-  font-size: calc(16px * var(--eonext-a11y-scale));
-  line-height: 1.5;
+  zoom: var(--eonext-a11y-scale);
 }
 
 /* --- High contrast --- */
