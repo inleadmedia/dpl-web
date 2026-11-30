@@ -101,8 +101,8 @@ html.eonext-a11y-large-text :is(.text-header-h1, .text-header-h2, .text-header-h
   zoom: var(--eonext-a11y-scale);
 }
 
-/* React apps set typography in px; inheritance from html/body does not scale them. */
-html.eonext-a11y-large-text [data-dpl-app] {
+/* Novel theme + React use px typography (banner__title, data-dpl-app, etc.). */
+html.eonext-a11y-large-text .dialog-off-canvas-main-canvas {
   zoom: var(--eonext-a11y-scale);
 }
 
