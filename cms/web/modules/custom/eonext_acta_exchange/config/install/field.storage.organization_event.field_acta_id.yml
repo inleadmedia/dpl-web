@@ -1,0 +1,19 @@
+uuid: 5902688a-9d57-41ae-b262-426405e695f7
+langcode: en
+status: true
+dependencies: {  }
+id: organization_event.field_acta_id
+field_name: field_acta_id
+entity_type: organization_event
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

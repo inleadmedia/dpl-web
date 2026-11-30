@@ -1,0 +1,10 @@
+name: 'EO Next Acta Cultura exchange'
+type: module
+description: 'Imports and syncs published events from the Acta Cultura exchange API into the event engine.'
+package: Custom
+weight: 50
+core_version_requirement: ^10 || ^11
+dependencies:
+  - eonext_event_engine:eonext_event_engine
+  - media:media
+  - file:file

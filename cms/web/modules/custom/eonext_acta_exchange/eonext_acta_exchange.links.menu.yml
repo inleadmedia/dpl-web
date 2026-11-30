@@ -1,0 +1,7 @@
+eonext_acta_exchange.sync_form:
+  title: 'Acta Cultura event sync'
+  title_context: 'eonext_acta_exchange'
+  description: 'Import and sync events from the Acta Cultura exchange API.'
+  route_name: eonext_acta_exchange.sync_form
+  parent: system.admin_config_content
+  weight: 50

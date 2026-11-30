@@ -1,0 +1,13 @@
+# Danish translations for EO Next Acta exchange.
+msgid ""
+msgstr ""
+"Project-Id-Version: eonext_acta_exchange\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgctxt "eonext_acta_exchange"
+msgid "Buy ticket"
+msgstr "Køb billet"

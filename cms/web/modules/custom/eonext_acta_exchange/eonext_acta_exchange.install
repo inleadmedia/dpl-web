@@ -1,0 +1,153 @@
+<?php
+
+/**
+ * @file
+ * Install and update hooks for the Acta Cultura exchange import.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Config\FileStorage;
+use Drupal\Core\Site\Settings;
+use Drupal\Core\Url;
+use Drupal\eonext_event_engine\OrganizationEventInterface;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\user\Entity\User;
+
+/**
+ * Implements hook_requirements().
+ */
+function eonext_acta_exchange_requirements(string $phase): array {
+  $requirements = [];
+  if ($phase !== 'runtime') {
+    return $requirements;
+  }
+
+  /** @var \Drupal\eonext_acta_exchange\ActaExchangeClient $client */
+  $client = \Drupal::service('eonext_acta_exchange.client');
+  /** @var \Drupal\eonext_acta_exchange\ActaExchangeSync $sync */
+  $sync = \Drupal::service('eonext_acta_exchange.sync');
+  $configured = $client->isConfigured();
+
+  $requirements['eonext_acta_exchange_api'] = [
+    'title' => t('Acta Cultura API', [], ['context' => 'eonext_acta_exchange']),
+    'value' => $configured
+      ? t('Configured', [], ['context' => 'eonext_acta_exchange'])
+      : t('Not configured', [], ['context' => 'eonext_acta_exchange']),
+    'severity' => $configured ? REQUIREMENT_OK : REQUIREMENT_WARNING,
+    'description' => $configured
+      ? t('API base: @url', ['@url' => $client->baseUrl()], ['context' => 'eonext_acta_exchange'])
+      : t('Set ACTA_EXCHANGE_API_KEY.', [], ['context' => 'eonext_acta_exchange']),
+  ];
+
+  foreach ([
+    'owner' => ['owner_uid', 'ACTA_EXCHANGE_OWNER_UID'],
+    'approver' => ['approver_uid', 'ACTA_EXCHANGE_APPROVER_UID'],
+  ] as $label => [$setting, $env]) {
+    $uid = (int) Settings::get('eonext_acta_exchange.' . $setting, 0);
+    if ($uid === 0) {
+      $uid = (int) getenv($env);
+    }
+    $title = t('Acta import @role', ['@role' => $label], ['context' => 'eonext_acta_exchange']);
+    if ($uid <= 0) {
+      $requirements['eonext_acta_exchange_' . $label] = [
+        'title' => $title,
+        'value' => t('Not configured', [], ['context' => 'eonext_acta_exchange']),
+        'severity' => $configured ? REQUIREMENT_ERROR : REQUIREMENT_WARNING,
+      ];
+      continue;
+    }
+    $user = User::load($uid);
+    if ($user === NULL) {
+      $requirements['eonext_acta_exchange_' . $label] = [
+        'title' => $title,
+        'value' => t('User @uid does not exist', ['@uid' => $uid], ['context' => 'eonext_acta_exchange']),
+        'severity' => REQUIREMENT_ERROR,
+      ];
+      continue;
+    }
+    $requirements['eonext_acta_exchange_' . $label] = [
+      'title' => $title,
+      'value' => $user->getAccountName(),
+      'severity' => REQUIREMENT_OK,
+    ];
+  }
+
+  $last = $sync->lastRun();
+  if ($last) {
+    $summary = $last['summary'];
+    $requirements['eonext_acta_exchange_last_run'] = [
+      'title' => t('Acta Cultura last sync', [], ['context' => 'eonext_acta_exchange']),
+      'value' => \Drupal::service('date.formatter')->format((int) $last['time'], 'short'),
+      'severity' => ($summary['failed'] ?? 0) > 0 ? REQUIREMENT_WARNING : REQUIREMENT_OK,
+      'description' => t('Created @c, updated @u, unchanged @n, failed @f.', [
+        '@c' => $summary['created'] ?? 0,
+        '@u' => $summary['updated'] ?? 0,
+        '@n' => $summary['unchanged'] ?? 0,
+        '@f' => $summary['failed'] ?? 0,
+      ], ['context' => 'eonext_acta_exchange']),
+    ];
+  }
+
+  $error = $sync->lastError();
+  if ($error) {
+    $requirements['eonext_acta_exchange_last_error'] = [
+      'title' => t('Acta Cultura last sync error', [], ['context' => 'eonext_acta_exchange']),
+      'value' => (string) $error['message'],
+      'severity' => REQUIREMENT_WARNING,
+    ];
+  }
+
+  $requirements['eonext_acta_exchange_admin'] = [
+    'title' => t('Acta Cultura sync UI', [], ['context' => 'eonext_acta_exchange']),
+    'value' => t('Manual import', [], ['context' => 'eonext_acta_exchange']),
+    'severity' => REQUIREMENT_INFO,
+    'description' => t('Open <a href=":url">Acta Cultura event sync</a>.', [
+      ':url' => Url::fromRoute('eonext_acta_exchange.sync_form')->toString(),
+    ], ['context' => 'eonext_acta_exchange']),
+  ];
+
+  return $requirements;
+}
+
+/**
+ * Adds the field that stores the Acta Cultura event ID on organization events.
+ */
+function eonext_acta_exchange_update_10001(): void {
+  $module_path = \Drupal::service('extension.path.resolver')
+    ->getPath('module', 'eonext_acta_exchange');
+  $source = new FileStorage($module_path . '/config/install');
+  $storage_config = $source->read('field.storage.organization_event.field_acta_id');
+  $field_config = $source->read('field.field.organization_event.organization_event.field_acta_id');
+  if ($storage_config === FALSE || $field_config === FALSE) {
+    throw new \RuntimeException('The field_acta_id configuration is missing from config/install.');
+  }
+
+  if (!FieldStorageConfig::loadByName('organization_event', 'field_acta_id')) {
+    FieldStorageConfig::create($storage_config)->save();
+  }
+  if (!FieldConfig::loadByName('organization_event', 'organization_event', 'field_acta_id')) {
+    FieldConfig::create($field_config)->save();
+  }
+
+  // Backfill the ID for events imported before the field existed, using the
+  // existing Acta id => event id mapping.
+  $storage = \Drupal::entityTypeManager()->getStorage('organization_event');
+  $keyValue = \Drupal::service('keyvalue');
+  $map = [];
+  foreach (['eonext_acta_exchange', 'ee_acta_import'] as $collection) {
+    foreach ($keyValue->get($collection)->getAll() as $acta_id => $value) {
+      $eeid = is_array($value) ? ($value['eeid'] ?? NULL) : $value;
+      if ($eeid && !isset($map[$eeid])) {
+        $map[(int) $eeid] = (string) $acta_id;
+      }
+    }
+  }
+  foreach ($storage->loadMultiple(array_keys($map)) as $entity) {
+    if ($entity instanceof OrganizationEventInterface && $entity->get('field_acta_id')->isEmpty()) {
+      $entity->set('field_acta_id', $map[(int) $entity->id()]);
+      $entity->save();
+    }
+  }
+}

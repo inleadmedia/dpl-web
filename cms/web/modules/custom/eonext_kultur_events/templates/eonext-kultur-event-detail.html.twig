@@ -25,11 +25,14 @@
     </p>
 
     <div class="eonext-kultur-event-detail__layout">
-      {% if detail.image %}
-        <div class="eonext-kultur-event-detail__media">
+      <div class="eonext-kultur-event-detail__media">
+        {% if detail.image %}
           {{ detail.image }}
-        </div>
-      {% endif %}
+        {% else %}
+          {# DPL identity placeholder when the event has no image. #}
+          <div class="media-container media-container--placeholder" aria-hidden="true"></div>
+        {% endif %}
+      </div>
 
       <div class="eonext-kultur-event-detail__content">
         <div class="eonext-kultur-event-detail__header">

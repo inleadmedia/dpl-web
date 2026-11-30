@@ -1,0 +1,7 @@
+eonext_acta_exchange.sync_form:
+  path: '/admin/config/content/acta-exchange'
+  defaults:
+    _form: '\Drupal\eonext_acta_exchange\Form\ActaExchangeSyncForm'
+    _title: 'Acta Cultura event sync'
+  requirements:
+    _permission: 'administer acta exchange sync'

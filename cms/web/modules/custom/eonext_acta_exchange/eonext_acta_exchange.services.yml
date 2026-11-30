@@ -1,0 +1,26 @@
+services:
+  eonext_acta_exchange.client:
+    class: Drupal\eonext_acta_exchange\ActaExchangeClient
+    arguments:
+      - '@http_client'
+
+  eonext_acta_exchange.sync:
+    class: Drupal\eonext_acta_exchange\ActaExchangeSync
+    arguments:
+      - '@eonext_acta_exchange.client'
+      - '@entity_type.manager'
+      - '@file.repository'
+      - '@file_system'
+      - '@keyvalue'
+      - '@state'
+      - '@datetime.time'
+      - '@account_switcher'
+      - '@lock'
+      - '@logger.factory'
+
+  Drupal\eonext_acta_exchange\Hook\ActaExchangeHooks:
+    arguments:
+      - '@eonext_acta_exchange.client'
+      - '@eonext_acta_exchange.sync'
+      - '@datetime.time'
+      - '@logger.factory'

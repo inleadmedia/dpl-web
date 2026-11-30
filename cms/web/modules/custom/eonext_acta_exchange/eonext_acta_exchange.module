@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Hooks for the Acta Cultura exchange import and sync.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\eonext_acta_exchange\Hook\ActaExchangeHooks;
+
+/**
+ * Implements hook_cron().
+ */
+#[LegacyHook]
+function eonext_acta_exchange_cron(): void {
+  \Drupal::service(ActaExchangeHooks::class)->cron();
+}

@@ -1,0 +1,7 @@
+services:
+  eonext_acta_exchange.commands:
+    class: Drupal\eonext_acta_exchange\Drush\Commands\ActaExchangeCommands
+    arguments:
+      - '@eonext_acta_exchange.sync'
+    tags:
+      - { name: drush.command }

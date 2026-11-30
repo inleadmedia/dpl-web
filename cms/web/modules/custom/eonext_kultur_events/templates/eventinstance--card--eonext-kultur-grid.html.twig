@@ -7,11 +7,14 @@
 {% if hero_slide %}
   <article{{ attributes.addClass('eonext-kultur-event-card') }}>
     <a href="{{ hero_slide.url }}" class="eonext-kultur-event-card__link">
-      {% if hero_slide.image %}
-        <div class="eonext-kultur-event-card__media">
+      <div class="eonext-kultur-event-card__media">
+        {% if hero_slide.image %}
           {{ hero_slide.image }}
-        </div>
-      {% endif %}
+        {% else %}
+          {# DPL identity placeholder when the event has no image. #}
+          <div class="media-container media-container--placeholder" aria-hidden="true"></div>
+        {% endif %}
+      </div>
 
       <div class="eonext-kultur-event-card__body">
         <h3 class="eonext-kultur-event-card__title">{{ hero_slide.title }}</h3>

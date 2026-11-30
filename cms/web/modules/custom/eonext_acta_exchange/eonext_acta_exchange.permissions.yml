@@ -1,0 +1,4 @@
+administer acta exchange sync:
+  title: 'Run Acta Cultura event sync'
+  description: 'Import and sync events from the Acta Cultura exchange API.'
+  restrict access: true
