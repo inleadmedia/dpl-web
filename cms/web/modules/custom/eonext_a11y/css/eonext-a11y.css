@@ -144,6 +144,42 @@ html.eonext-a11y-high-contrast .banner :is(.arrow__body, .arrow__head) {
   fill: #fffff1 !important;
 }
 
+/* Footer: pagefold wrappers use internal-pagefold-parent / pagefold-parent--*, not .pagefold-parent. */
+html.eonext-a11y-high-contrast .footer :is(
+  .internal-pagefold-parent,
+  .pagefold-parent--small,
+  .pagefold-parent--medium,
+  .footer__mobile,
+  .footer__desktop,
+  .footer-accordion,
+  .footer-column,
+  .footer-widgets,
+  .footer__content,
+  .footer-info
+) {
+  background-color: #262626 !important;
+  color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast .footer-accordion__header-button {
+  color: #fffff1 !important;
+  background-color: #262626 !important;
+  border-color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast .footer-separator {
+  border-color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast .footer .logo__library-name,
+html.eonext-a11y-high-contrast .footer strong {
+  color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast .footer-accordion__header-button__arrow {
+  filter: brightness(0) invert(1);
+}
+
 html.eonext-a11y-high-contrast a:visited {
   color: #fffff1 !important;
 }
