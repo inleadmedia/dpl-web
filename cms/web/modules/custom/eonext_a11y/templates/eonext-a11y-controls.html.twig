@@ -1,0 +1,22 @@
+<div class="eonext-a11y-controls" role="group" aria-label="{{ 'Accessibility settings'|t({}, {'context': 'eonext_a11y'}) }}">
+  <button
+    type="button"
+    class="eonext-a11y-controls__trigger eonext-a11y-controls__trigger--text"
+    data-eonext-a11y-toggle="large-text"
+    aria-pressed="false"
+    title="{{ 'Toggle larger text'|t({}, {'context': 'eonext_a11y'}) }}"
+  >
+    <span class="eonext-a11y-controls__label visually-hidden">{{ 'Larger text'|t({}, {'context': 'eonext_a11y'}) }}</span>
+    <span class="eonext-a11y-controls__icon" aria-hidden="true">A</span>
+  </button>
+  <button
+    type="button"
+    class="eonext-a11y-controls__trigger eonext-a11y-controls__trigger--contrast"
+    data-eonext-a11y-toggle="high-contrast"
+    aria-pressed="false"
+    title="{{ 'Toggle high contrast'|t({}, {'context': 'eonext_a11y'}) }}"
+  >
+    <span class="eonext-a11y-controls__label visually-hidden">{{ 'High contrast'|t({}, {'context': 'eonext_a11y'}) }}</span>
+    <span class="eonext-a11y-controls__icon" aria-hidden="true">☼</span>
+  </button>
+</div>

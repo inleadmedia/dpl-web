@@ -1,0 +1,7 @@
+eonext_a11y.settings:
+  path: '/admin/config/user-interface/eonext-a11y'
+  defaults:
+    _form: '\Drupal\eonext_a11y\Form\A11ySettingsForm'
+    _title: 'Accessibility patron controls'
+  requirements:
+    _permission: 'administer site configuration'

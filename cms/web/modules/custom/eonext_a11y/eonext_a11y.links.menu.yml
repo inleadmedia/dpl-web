@@ -1,0 +1,6 @@
+eonext_a11y.settings:
+  title: 'Patron accessibility'
+  description: 'Configure larger text and high contrast controls.'
+  parent: system.admin_config_ui
+  route_name: eonext_a11y.settings
+  weight: 50

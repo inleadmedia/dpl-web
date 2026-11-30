@@ -1,0 +1,8 @@
+<?php
+
+/**
+ * @file
+ * Patron accessibility controls (font size and contrast).
+ */
+
+declare(strict_types=1);

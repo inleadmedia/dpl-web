@@ -1,0 +1,191 @@
+/**
+ * Patron accessibility: controls, larger text, and high contrast.
+ */
+
+/* --- Control strip (krsbib-style fixed position) --- */
+.eonext-a11y-controls {
+  position: fixed;
+  left: 1%;
+  top: 50%;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background-color: #4d898e;
+  transform: translateY(-50%);
+}
+
+.eonext-a11y-controls__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #fffff1;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.eonext-a11y-controls__trigger:hover,
+.eonext-a11y-controls__trigger:focus {
+  border-color: #fffff1;
+  outline: none;
+}
+
+.eonext-a11y-controls__trigger.is-active {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 600px) {
+  .eonext-a11y-controls {
+    left: 0.5rem;
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+    flex-direction: row;
+  }
+}
+
+/* --- Larger text --- */
+html.eonext-a11y-large-text {
+  --eonext-a11y-scale: 1.25;
+  font-size: 125%;
+}
+
+/* WYSIWYG: fixed px on element selectors — scale the subtree. */
+html.eonext-a11y-large-text .rich-text {
+  zoom: var(--eonext-a11y-scale);
+}
+
+html.eonext-a11y-large-text .article-header__title {
+  font-size: calc(32px * var(--eonext-a11y-scale)) !important;
+  line-height: calc(40px * var(--eonext-a11y-scale)) !important;
+}
+
+html.eonext-a11y-large-text .article-header__subtitle {
+  font-size: calc(20px * var(--eonext-a11y-scale)) !important;
+  line-height: calc(28px * var(--eonext-a11y-scale)) !important;
+}
+
+@media screen and (min-width: 768px) {
+  html.eonext-a11y-large-text .article-header__title {
+    font-size: calc(52px * var(--eonext-a11y-scale)) !important;
+    line-height: calc(62px * var(--eonext-a11y-scale)) !important;
+  }
+
+  html.eonext-a11y-large-text .article-header__subtitle {
+    font-size: calc(24px * var(--eonext-a11y-scale)) !important;
+    line-height: calc(32px * var(--eonext-a11y-scale)) !important;
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  html.eonext-a11y-large-text .article-header__title {
+    font-size: calc(58px * var(--eonext-a11y-scale)) !important;
+  }
+
+  html.eonext-a11y-large-text .article-header__subtitle {
+    font-size: calc(26px * var(--eonext-a11y-scale)) !important;
+  }
+}
+
+html.eonext-a11y-large-text :is(.text-header-h1, .text-header-h2, .text-header-h3, .text-header-h4, .text-header-h5, .text-subtitle, .text-accent, .text-body-large, .text-body-medium-regular, .text-body-medium-medium, .text-body-small-regular, .text-body-small-medium, .text-button, .text-links, .text-tags, .text-small-caption, .text-small-caption-bold, .text-label, .text-label-normal, .text-label-semibold, .text-label-bold, .footer__title, .footer-info__link) {
+  zoom: var(--eonext-a11y-scale);
+}
+
+html.eonext-a11y-large-text [data-dpl-app] {
+  font-size: calc(16px * var(--eonext-a11y-scale));
+  line-height: 1.5;
+}
+
+/* --- High contrast --- */
+html.eonext-a11y-high-contrast {
+  --identity-color-h: 0 !important;
+  --identity-color-s: 0% !important;
+  --identity-color-l: 100% !important;
+}
+
+html.eonext-a11y-high-contrast body {
+  background-color: #262626 !important;
+  color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast body :where(p, li, dt, dd, span, label, h1, h2, h3, h4, h5, h6, a, button, input, select, textarea, .text-header-h1, .text-header-h2, .text-header-h3, .text-header-h4, .text-header-h5, .text-subtitle, .text-body-large, .text-body-medium-regular, .text-body-medium-medium, .text-body-small-regular, .text-body-small-medium, .footer__title, .footer-info__link) {
+  color: #fffff1 !important;
+  background-color: transparent !important;
+  border-color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast body :where(header, footer, main, nav, section, article, aside, .header, .footer, .card, .hero, .modal-content, .pagefold-parent, .rich-text, .article-header) {
+  background-color: #262626 !important;
+  color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast a:visited {
+  color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast a:hover,
+html.eonext-a11y-high-contrast a:focus {
+  color: #262626 !important;
+  background-color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast input[type="submit"],
+html.eonext-a11y-high-contrast button.button,
+html.eonext-a11y-high-contrast .button {
+  background-color: #fffff1 !important;
+  color: #262626 !important;
+}
+
+html.eonext-a11y-high-contrast img,
+html.eonext-a11y-high-contrast svg,
+html.eonext-a11y-high-contrast video,
+html.eonext-a11y-high-contrast picture,
+html.eonext-a11y-high-contrast canvas {
+  background-color: transparent !important;
+}
+
+html.eonext-a11y-high-contrast .eonext-a11y-controls {
+  background-color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast .eonext-a11y-controls__trigger {
+  color: #262626 !important;
+  border-color: #262626 !important;
+}
+
+html.eonext-a11y-high-contrast .eonext-a11y-controls__trigger * {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
+html.eonext-a11y-high-contrast .eonext-a11y-controls__trigger.is-active {
+  background-color: #262626 !important;
+  color: #fffff1 !important;
+}
+
+html.eonext-a11y-high-contrast .eonext-a11y-controls__trigger:hover,
+html.eonext-a11y-high-contrast .eonext-a11y-controls__trigger:focus {
+  border-color: #fffff1 !important;
+  outline: 2px solid #262626 !important;
+  outline-offset: 2px;
+}
+
+html.eonext-a11y-high-contrast :is(a:hover, a:focus, .button, button.button, input[type="submit"]) * {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
+html.eonext-a11y-high-contrast [data-dpl-app] {
+  background-color: #262626 !important;
+  color: #fffff1 !important;
+}

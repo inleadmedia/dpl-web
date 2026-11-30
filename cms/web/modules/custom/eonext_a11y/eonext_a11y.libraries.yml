@@ -1,0 +1,10 @@
+controls:
+  css:
+    theme:
+      css/eonext-a11y.css: {}
+  js:
+    js/eonext-a11y.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

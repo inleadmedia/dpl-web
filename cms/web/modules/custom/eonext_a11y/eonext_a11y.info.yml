@@ -1,0 +1,6 @@
+name: 'EO Next accessibility'
+type: module
+description: 'Patron toggles for larger text and high contrast.'
+package: 'EO next'
+core_version_requirement: ^10 || ^11
+configure: eonext_a11y.settings

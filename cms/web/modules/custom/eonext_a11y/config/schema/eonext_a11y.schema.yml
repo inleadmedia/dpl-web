@@ -1,0 +1,7 @@
+eonext_a11y.settings:
+  type: config_object
+  label: 'EO Next accessibility settings'
+  mapping:
+    persist_preferences:
+      type: boolean
+      label: 'Persist patron choices in the browser'
