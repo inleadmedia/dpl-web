@@ -10,11 +10,8 @@ import {
   useGetPhysicalHoldingsFilters,
   hasActivePhysicalHoldingsFilter
 } from "../../../core/utils/useGetPhysicalHoldingsFilters";
-<<<<<<< HEAD
 import { useText } from "../../../core/utils/text";
 import { useConfig } from "../../../core/utils/config";
-=======
->>>>>>> 2026.48.0
 import { WorkId } from "../../../core/utils/types/ids";
 import { ManifestationMaterialType } from "../../../core/utils/types/material-type";
 import { commaSeparatedStringToArray } from "../../advanced-search/helpers";
@@ -53,13 +50,10 @@ const MaterialGridAutomatic: React.FC<MaterialGridAutomaticProps> = ({
   materialType,
   useShowAllButton
 }) => {
-<<<<<<< HEAD
   const t = useText();
   const buttonText = t("buttonText");
   const config = useConfig();
   const buttonLink = config("showAllLinkConfig");
-=======
->>>>>>> 2026.48.0
   const cleanBranches = useGetSearchBranches();
   const physicalHoldingsFilters = useGetPhysicalHoldingsFilters();
 
@@ -114,13 +108,10 @@ const MaterialGridAutomatic: React.FC<MaterialGridAutomaticProps> = ({
       title={title}
       materials={materials}
       description={description}
-<<<<<<< HEAD
       buttonText={buttonText}
       buttonLink={buttonLink}
-=======
       useShowAllButton={useShowAllButton}
       initialMaximumDisplay={useShowAllButton ? undefined : materials.length}
->>>>>>> 2026.48.0
     />
   );
 };

@@ -285,14 +285,14 @@ export const argTypes = {
     },
     control: { type: "text" }
   },
-<<<<<<< HEAD
   wayfinderModalDescriptionText: {
     defaultValue: "Description about EW",
     control: { type: "text" }
   },
   wayfinderCloseModalLabelText: {
     defaultValue: "Close modal EW",
-=======
+    control: { type: "text" }
+  },
   partOfSeriesText: {
     table: {
       defaultValue: { summary: "Part of the series" }
@@ -303,7 +303,6 @@ export const argTypes = {
     table: {
       defaultValue: { summary: "in series" }
     },
->>>>>>> 2026.48.0
     control: { type: "text" }
   }
 };

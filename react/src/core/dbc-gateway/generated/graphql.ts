@@ -8165,7 +8165,6 @@ export type GetBestRepresentationPidByIsbnQuery = {
   };
 };
 
-<<<<<<< HEAD
 export type IntelligentFacetsQueryVariables = Exact<{
   q: SearchQueryInput;
   facetsLimit: Scalars["Int"]["input"];
@@ -8194,8 +8193,6 @@ export type IntelligentFacetsQuery = {
   };
 };
 
-=======
->>>>>>> 2026.48.0
 export type WorkRecommendationsQueryVariables = Exact<{
   pid: Scalars["String"]["input"];
   limit: Scalars["Int"]["input"];
@@ -11008,10 +11005,6 @@ fragment ManifestationsSimpleFields on Manifestation {
   }
   genreAndForm
 }
-<<<<<<< HEAD
-`);
-
-=======
 fragment SeriesSimple on Series {
   title
   seriesId
@@ -11030,7 +11023,6 @@ fragment WithLanguages on Manifestation {
 }`,
   { fragmentName: "WorkSmall" }
 );
->>>>>>> 2026.48.0
 export const WorkMediumFragmentDoc = new TypedDocumentString(
   `
     fragment WorkMedium on Work {
@@ -14066,7 +14058,6 @@ export const useGetBestRepresentationPidByIsbnQuery = <
   });
 };
 
-<<<<<<< HEAD
 export const IntelligentFacetsDocument = new TypedDocumentString(`
     query intelligentFacets($q: SearchQueryInput!, $facetsLimit: Int!, $valuesLimit: Int!, $filters: SearchFiltersInput!) {
   search(q: $q, filters: $filters) {
@@ -14136,8 +14127,6 @@ export const useIntelligentFacetsQuery = <
   });
 };
 
-=======
->>>>>>> 2026.48.0
 export const WorkRecommendationsDocument = new TypedDocumentString(`
     query WorkRecommendations($pid: String!, $limit: Int!) {
   recommend(pid: $pid, limit: $limit) {
@@ -14294,11 +14283,8 @@ export const operationNames = {
     suggestionsFromQueryString: "suggestionsFromQueryString" as const,
     GetCoversByPids: "GetCoversByPids" as const,
     GetBestRepresentationPidByIsbn: "GetBestRepresentationPidByIsbn" as const,
-<<<<<<< HEAD
     intelligentFacets: "intelligentFacets" as const,
     marcGetMarcByRecordId: "marcGetMarcByRecordId" as const,
-=======
->>>>>>> 2026.48.0
     WorkRecommendations: "WorkRecommendations" as const
   },
   Mutation: {

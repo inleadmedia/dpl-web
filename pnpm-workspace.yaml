@@ -45,7 +45,6 @@ allowBuilds:
 # To take an urgent security release earlier, add the package temporarily to
 # minimumReleaseAgeExclude.
 minimumReleaseAge: 2880
-<<<<<<< HEAD
 # TEMPORARY: @wedobooks/sdk 0.7.0 was published on 2026-10-06 and is wanted
 # before the two days are up. Remove once it is older than that.
 # TEMPORARY: next 16.4.1 (2026-10-14) fixes critical security advisories and
@@ -55,8 +54,6 @@ minimumReleaseAgeExclude:
   - "next"
   - "@next/*"
   - "eslint-config-next"
-=======
->>>>>>> 2026.48.0
 
 # Another supply chain risk mitigation: https://pnpm.io/settings#blockexoticsubdeps
 blockExoticSubdeps: true

@@ -5,8 +5,7 @@ import type { StorybookConfig } from "@storybook/react-webpack5";
 
 const { moduleAliases } = require("../webpack.helpers");
 
-<<<<<<< HEAD
-const config = {
+const config: StorybookConfig = {
   env: (config) => {
     let _env = { ...config };
     [
@@ -17,16 +16,14 @@ const config = {
       "GRAPHQL_API_BASEURL",
       "COVERS_BASEURL",
       "USE_DEVELOPMENT_OPTIONS"
-    ].forEach(key => {
-      if (process.env[key] != null)
+    ].forEach((key) => {
+      if (process.env[key] != null) {
         _env[key] = process.env[key];
+      }
     });
 
     return _env;
   },
-=======
-const config: StorybookConfig = {
->>>>>>> 2026.48.0
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
   addons: [
@@ -56,7 +53,7 @@ const config: StorybookConfig = {
   },
 
   staticDirs: [{ from: "../public", to: "/modules/custom/eonext_translation/assets" }],
-  
+
   webpackFinal: async (config) => {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {

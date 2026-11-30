@@ -18,11 +18,8 @@ export type MaterialGridProps = {
   materials: MaterialGridItemProps[];
   title?: string;
   description?: string;
-<<<<<<< HEAD
   buttonText?: string;
   buttonLink?: string;
-=======
->>>>>>> 2026.48.0
   initialMaximumDisplay?: number;
   // Show a button that reveals the materials beyond initialMaximumDisplay.
   // Without it, only the first initialMaximumDisplay materials are shown.
@@ -40,19 +37,16 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
   materials,
   title,
   description,
-<<<<<<< HEAD
   buttonText,
   buttonLink,
-  initialMaximumDisplay = defaultIncrement
-=======
   initialMaximumDisplay = defaultIncrement,
   useShowAllButton = false
->>>>>>> 2026.48.0
 }) => {
   const t = useText();
   const firstNewItemRef = React.useRef<HTMLLIElement>(null);
   const { track } = useEventStatistics();
   const [expanded, setExpanded] = useState(false);
+  const displayLimit = initialMaximumDisplay ?? defaultIncrement;
 
   // Focus on the first new item when the user clicks the "Show all" button
   useEffect(() => {
@@ -82,6 +76,8 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
   const titleClasses = clsx("material-grid__title", {
     "material-grid__title--no-description": !description
   });
+  const showMoreLabel = buttonText ?? t("buttonText");
+
   return (
     <div className="material-grid">
       {(title || description) && (
@@ -94,13 +90,13 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
       )}
       <ul className="material-grid__items">
         {materials
-          .slice(0, expanded ? maxAmount : initialMaximumDisplay)
+          .slice(0, expanded ? maxAmount : displayLimit)
           .map((material, index) => {
             const { wid, materialType } = material;
             return (
               <MaterialListItem
                 key={wid}
-                ref={index === initialMaximumDisplay ? firstNewItemRef : null}
+                ref={index === displayLimit ? firstNewItemRef : null}
               >
                 <RecommendedMaterial
                   partOfGrid
@@ -111,33 +107,23 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
             );
           })}
       </ul>
-<<<<<<< HEAD
-      {
-        moreMaterialsThanInitialMaximum && !showAllMaterials && buttonText
-          ? React.createElement(buttonLink ? "a" : "button", {
-            className: "material-grid__show-more btn-primary btn-outline btn-medium btn-fit-content",
-            "data-show-more": true,
-            "aria-expanded": showAllMaterials ? "true" : "false",
-            type: "button",
-            onClick: buttonLink ? undefined : () => handleShowAllMaterials(),
-            href: buttonLink
-          }, buttonText)
-          : null
-      }
-=======
       {useShowAllButton &&
         !expanded &&
-        materials.length > initialMaximumDisplay && (
-          <button
-            className="material-grid__show-more btn-primary btn-outline btn-medium"
-            data-show-more
-            type="button"
-            onClick={() => handleShowAllMaterials()}
-          >
-            {t("buttonText")}
-          </button>
-        )}
->>>>>>> 2026.48.0
+        materials.length > displayLimit &&
+        showMoreLabel &&
+        React.createElement(buttonLink ? "a" : "button", {
+          className: clsx(
+            "material-grid__show-more",
+            "btn-primary",
+            "btn-outline",
+            "btn-medium",
+            buttonLink && "btn-fit-content"
+          ),
+          "data-show-more": true,
+          type: buttonLink ? undefined : "button",
+          onClick: buttonLink ? undefined : () => handleShowAllMaterials(),
+          href: buttonLink
+        }, showMoreLabel)}
     </div>
   );
 };

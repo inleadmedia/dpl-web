@@ -8969,7 +8969,6 @@
             },
             "require": {
                 "drupal/core": "^10.1 || ^11",
-                "drupal/telephone": "*",
                 "giggsey/libphonenumber-for-php": "^8.0"
             },
             "suggest": {
@@ -16688,7 +16687,6 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-05-29T05:06:50+00:00"
             "time": "2026-10-28T17:57:58+00:00"
         },
         {

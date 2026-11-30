@@ -40,35 +40,12 @@ export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
   const { collectPageStatistics } = useCollectPageStatistics();
   const t = useText();
 
-<<<<<<< HEAD
-  let isLoading;
-  let isAvailable;
-  try {
-    const availabilityData = useAvailabilityData({
-      accessTypes,
-      access,
-      faustIds,
-      isbn: identifier,
-      manifestText
-    });
-
-    isLoading = availabilityData.isLoading;
-    isAvailable = availabilityData.isAvailable;
-  } catch (error) {
-    // eslint-disable-next-line
-    console.error("Can't get availability", error);
-
-    isLoading = false;
-    isAvailable = false;
-  }
-=======
   const { isLoading, isAvailable } = useAvailabilityData({
     accessTypes,
     faustIds,
     identifier,
     manifestText
   });
->>>>>>> 2026.48.0
 
   const availabilityText = isAvailable
     ? t("availabilityAvailableText")
