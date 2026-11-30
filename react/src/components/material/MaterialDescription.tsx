@@ -243,7 +243,6 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
             searchUrl={searchUrl}
             seriesUrl={seriesUrl}
             t={t}
-            workId={work.workId}
             dataCy="material-description-series"
           />
 

@@ -253,15 +253,7 @@ fragment SeriesSimple on Series {
   title
   seriesId
   isPopular
-  members {
-    numberInSeries
-    work {
-      workId
-      titles {
-        main
-      }
-    }
-  }
+  numberInSeries
   readThisFirst
   readThisWhenever
 }
@@ -278,6 +270,7 @@ fragment WorkSmall on Work {
   titles {
     full
     original
+    titlePlusLanguage
   }
   abstract
   creators {
@@ -286,6 +279,14 @@ fragment WorkSmall on Work {
   }
   series {
     ...SeriesSimple
+  }
+  materialTypes {
+    materialTypeGeneral {
+      code
+    }
+    materialTypeSpecific {
+      display
+    }
   }
   workYear {
     year
@@ -298,12 +299,19 @@ fragment WorkSmall on Work {
 
 fragment WorkMedium on Work {
   ...WorkSmall
-  materialTypes {
-    materialTypeGeneral {
-      code
-    }
-    materialTypeSpecific {
-      display
+  # The material page's "in same series" list is the only thing that needs the
+  # member list, so it stays out of WorkSmall, which every work card and nested
+  # work uses. Other getMaterial callers still fetch it. 1000 means "all": the
+  # FBI default is 50, and the largest series we know of has about 630 members.
+  series {
+    members(limit: 1000) {
+      numberInSeries
+      work {
+        workId
+        titles {
+          main
+        }
+      }
     }
   }
   mainLanguages {

@@ -7,6 +7,7 @@ import MaterialListItem from "../card-item-list/MaterialListItem";
 import RecommendedMaterial from "../../apps/recommended-material/RecommendedMaterial";
 import { useEventStatistics } from "../../core/statistics/useStatistics";
 import { statistics } from "../../core/statistics/statistics";
+import { useText } from "../../core/utils/text";
 
 export type MaterialGridItemProps = {
   wid: WorkId;
@@ -17,9 +18,15 @@ export type MaterialGridProps = {
   materials: MaterialGridItemProps[];
   title?: string;
   description?: string;
+<<<<<<< HEAD
   buttonText?: string;
   buttonLink?: string;
+=======
+>>>>>>> 2026.48.0
   initialMaximumDisplay?: number;
+  // Show a button that reveals the materials beyond initialMaximumDisplay.
+  // Without it, only the first initialMaximumDisplay materials are shown.
+  useShowAllButton?: boolean;
 };
 
 const defaultIncrement: number = 4;
@@ -33,31 +40,26 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
   materials,
   title,
   description,
+<<<<<<< HEAD
   buttonText,
   buttonLink,
   initialMaximumDisplay = defaultIncrement
+=======
+  initialMaximumDisplay = defaultIncrement,
+  useShowAllButton = false
+>>>>>>> 2026.48.0
 }) => {
+  const t = useText();
   const firstNewItemRef = React.useRef<HTMLLIElement>(null);
   const { track } = useEventStatistics();
+  const [expanded, setExpanded] = useState(false);
 
-  const moreMaterialsThanInitialMaximum =
-    materials.length > initialMaximumDisplay;
-
-  const amountToDisplay = Math.min(maxAmount, materials.length);
-
-  const [
-    currentAmountOfDisplayedMaterials,
-    setCurrentMaterialsDisplayedMaterials
-  ] = useState(initialMaximumDisplay);
-
-  // Focus on the first new item when the user clicks the "Show more" button
+  // Focus on the first new item when the user clicks the "Show all" button
   useEffect(() => {
-    if (firstNewItemRef.current) {
-      firstNewItemRef.current.focus();
+    if (expanded) {
+      firstNewItemRef.current?.focus();
     }
-  }, [currentAmountOfDisplayedMaterials]);
-
-  const [showAllMaterials, setShowAllMaterials] = useState(false);
+  }, [expanded]);
 
   function handleShowAllMaterials() {
     // Tracked under the same Mapp event (47) as material clicks so DDF can see
@@ -68,8 +70,7 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
       name: statistics.materialGridClick.name,
       trackedData: "Klik på Materiale grids vis mere"
     });
-    setCurrentMaterialsDisplayedMaterials(amountToDisplay);
-    setShowAllMaterials(!showAllMaterials);
+    setExpanded(true);
   }
 
   if (!materials.length) {
@@ -93,7 +94,7 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
       )}
       <ul className="material-grid__items">
         {materials
-          .slice(0, currentAmountOfDisplayedMaterials)
+          .slice(0, expanded ? maxAmount : initialMaximumDisplay)
           .map((material, index) => {
             const { wid, materialType } = material;
             return (
@@ -110,6 +111,7 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
             );
           })}
       </ul>
+<<<<<<< HEAD
       {
         moreMaterialsThanInitialMaximum && !showAllMaterials && buttonText
           ? React.createElement(buttonLink ? "a" : "button", {
@@ -122,6 +124,20 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
           }, buttonText)
           : null
       }
+=======
+      {useShowAllButton &&
+        !expanded &&
+        materials.length > initialMaximumDisplay && (
+          <button
+            className="material-grid__show-more btn-primary btn-outline btn-medium"
+            data-show-more
+            type="button"
+            onClick={() => handleShowAllMaterials()}
+          >
+            {t("buttonText")}
+          </button>
+        )}
+>>>>>>> 2026.48.0
     </div>
   );
 };

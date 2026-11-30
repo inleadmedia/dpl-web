@@ -11,9 +11,12 @@ import {
   getMaterialCategory,
   getReadUrlForLoan,
 } from "@/components/pages/workPageLayout/helper"
+import HelpText from "@/components/shared/helpText/HelpText"
 import SmartLink from "@/components/shared/smartLink/SmartLink"
 import { cyKeys } from "@/cypress/support/constants"
 import { useBiblioAdapter } from "@/hooks/useBiblioAdapter"
+import { useDigitalEditionAvailabilityBiblio } from "@/hooks/useDigitalEditionAvailabilityBiblio"
+import { useEditionAvailability } from "@/hooks/useEditionAvailability"
 import usePatronShelf from "@/hooks/usePatronShelf"
 import useSession from "@/hooks/useSession"
 import { ManifestationWorkPageFragment } from "@/lib/graphql/generated/fbi/graphql"
@@ -47,6 +50,8 @@ const WorkPageButtonsLoggedIn = ({
   const { data: biblioLoansData, isLoading: isLoadingBiblioLoans } = useDigitalLoans({
     enabled: viaBiblioAdapter,
   })
+  const { isDigitalEditionOnLoan: isOnLoan } =
+    useDigitalEditionAvailabilityBiblio(selectedManifestation)
 
   if (isLoadingLoans || (viaBiblioAdapter && !isUnilogin && isLoadingBiblioLoans)) {
     return <WorkPageButtons.Skeleton />
@@ -86,6 +91,7 @@ const WorkPageButtonsLoggedIn = ({
         <PhysicalReservationButton
           dataCy={dataCy}
           label={label}
+          workId={workId}
           selectedManifestation={selectedManifestation}
           reservationModal={reservationModal}
           onOpen={open}
@@ -121,11 +127,17 @@ const WorkPageButtonsLoggedIn = ({
     }
     return (
       <WorkPageButtons>
+        {isOnLoan && (
+          <div className="w-full lg:max-w-80 lg:min-w-72">
+            <HelpText>Udlånt lige nu</HelpText>
+          </div>
+        )}
         <WorkPageButton
           ariaLabel={`Lån ${label}`}
           theme="primary"
           dataCy={dataCy}
           disabled={isDisabled}
+          ariaDisabled={isOnLoan}
           onClick={() => open("LoanMaterialModal")}>
           Lån {label}
         </WorkPageButton>
@@ -173,11 +185,17 @@ const WorkPageButtonsLoggedIn = ({
     }
     return (
       <WorkPageButtons>
+        {isOnLoan && (
+          <div className="w-full lg:max-w-80 lg:min-w-72">
+            <HelpText>Udlånt lige nu</HelpText>
+          </div>
+        )}
         <WorkPageButton
           ariaLabel={`Lån ${label}`}
           theme="primary"
           dataCy={dataCy}
           disabled={isDisabled}
+          ariaDisabled={isOnLoan}
           onClick={() => open("LoanMaterialModal")}>
           Lån {label}
         </WorkPageButton>
@@ -207,15 +225,17 @@ const WorkPageButtonsLoggedIn = ({
 // details (with deletion inside); otherwise the "Reserver" CTA. Both
 // service-layer hooks are patron-gated, so nothing fires for Unilogin or
 // anonymous sessions.
-const PhysicalReservationButton = ({
+export const PhysicalReservationButton = ({
   dataCy,
   label,
+  workId,
   selectedManifestation,
   reservationModal,
   onOpen,
 }: {
   dataCy: string
   label: string
+  workId: string
   selectedManifestation: ManifestationWorkPageFragment
   reservationModal: TModalType
   onOpen: (modal: TModalType) => void
@@ -226,15 +246,15 @@ const PhysicalReservationButton = ({
   const existing = findReservationByRecordId(reservations, recordId)
   const existingLoan = loans?.find(loan => loan.recordId === recordId)
 
+  // Unobtainable editions reach this only via a pinned pid; lent-out ones
+  // keep the normal button.
+  const { isEditionUnobtainable } = useEditionAvailability(workId)
+
   if (existingLoan) {
     return (
       <>
         <div className="w-full lg:max-w-80 lg:min-w-72">
-          <div
-            className="text-typo-caption text-foreground-muted flex w-full justify-center
-              lg:ml-auto">
-            Du har lånt denne bog
-          </div>
+          <HelpText>Du har lånt denne bog</HelpText>
         </div>
         <ViewLoanButton recordId={existingLoan.recordId} />
       </>
@@ -245,11 +265,7 @@ const PhysicalReservationButton = ({
     return (
       <>
         <div className="w-full lg:max-w-80 lg:min-w-72">
-          <div
-            className="text-typo-caption text-foreground-muted flex w-full justify-center
-              lg:ml-auto">
-            Bogen er reserveret til dig
-          </div>
+          <HelpText>Bogen er reserveret til dig</HelpText>
         </div>
         <WorkPageButton
           ariaLabel="Se reservering"
@@ -257,6 +273,23 @@ const PhysicalReservationButton = ({
           dataCy={cyKeys["view-reservation-button"]}
           onClick={() => openModal("ReservationDetailsModal", { recordId: existing.recordId })}>
           Se reservering
+        </WorkPageButton>
+      </>
+    )
+  }
+
+  if (isEditionUnobtainable(selectedManifestation)) {
+    return (
+      <>
+        <div className="w-full lg:max-w-80 lg:min-w-72">
+          <HelpText>Denne udgave findes desværre ikke på dit bibliotek</HelpText>
+        </div>
+        <WorkPageButton
+          ariaLabel={`Reserver ${label}`}
+          theme="primary"
+          dataCy={dataCy}
+          ariaDisabled>
+          Reserver {label}
         </WorkPageButton>
       </>
     )

@@ -1,8 +1,11 @@
 // Same singleton aliasing as webpack.config.js: without it the service layer
 // resolves its own copy of react-query and its hooks cannot see the
 // QueryClientProvider this project mounts.
+import type { StorybookConfig } from "@storybook/react-webpack5";
+
 const { moduleAliases } = require("../webpack.helpers");
 
+<<<<<<< HEAD
 const config = {
   env: (config) => {
     let _env = { ...config };
@@ -21,13 +24,15 @@ const config = {
 
     return _env;
   },
+=======
+const config: StorybookConfig = {
+>>>>>>> 2026.48.0
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
   addons: [
     "@storybook/addon-essentials",
     "@storybook/addon-queryparams",
-    "@storybook/addon-webpack5-compiler-babel",
-    "@chromatic-com/storybook"
+    "@storybook/addon-webpack5-compiler-babel"
   ],
 
   typescript: {

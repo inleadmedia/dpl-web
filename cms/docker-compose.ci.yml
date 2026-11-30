@@ -2,6 +2,7 @@ x-links: &links
   - "wiremock:fbi.dpl-cms.local"
   - "wiremock:fbs.dpl-cms.local"
   - "wiremock:adgangsplatformen.dpl-cms.local"
+  - "wiremock:adressevaelger.dpl-cms.local"
   # For mapp-tracking.cy.ts
   - "wiremock:responder.wt-safetag.com"
 
@@ -31,7 +32,7 @@ services:
       CYPRESS_INSTALL_BINARY: 0
 
   cypress:
-    image: cypress/included:15.14.0
+    image: cypress/included:16.3.0
     links: *links
     volumes:
       - "../:/app"
