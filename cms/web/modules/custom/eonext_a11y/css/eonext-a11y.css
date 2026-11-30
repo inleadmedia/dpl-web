@@ -124,9 +124,24 @@ html.eonext-a11y-high-contrast body :where(p, li, dt, dd, span, label, h1, h2, h
   border-color: #fffff1 !important;
 }
 
-html.eonext-a11y-high-contrast body :where(header, footer, main, nav, section, article, aside, .header, .footer, .card, .hero, .modal-content, .pagefold-parent, .rich-text, .article-header) {
+html.eonext-a11y-high-contrast body :where(header, footer, main, nav, section, article, aside, .header, .footer, .card, .hero, .banner, .banner__content-wrapper, .banner__content, .modal-content, .pagefold-parent, .rich-text, .article-header) {
   background-color: #262626 !important;
   color: #fffff1 !important;
+}
+
+/* Banner image variant still paints a white content panel in the design system. */
+html.eonext-a11y-high-contrast .banner--has-image {
+  background-color: #262626 !important;
+  background-blend-mode: normal;
+}
+
+html.eonext-a11y-high-contrast .banner__content--has-image {
+  background-color: #262626 !important;
+}
+
+html.eonext-a11y-high-contrast .banner :is(.arrow__body, .arrow__head) {
+  stroke: #fffff1 !important;
+  fill: #fffff1 !important;
 }
 
 html.eonext-a11y-high-contrast a:visited {
