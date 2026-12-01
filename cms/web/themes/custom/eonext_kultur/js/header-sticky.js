@@ -13,12 +13,16 @@ window.addEventListener("DOMContentLoaded", () => {
   let scrollDirection = "up";
   let lastScrollY = window.scrollY;
 
+  const toolbarActive = () =>
+    document.body.classList.contains("toolbar-fixed") ||
+    document.body.classList.contains("gin--horizontal-toolbar");
+
   const clearHeaderTop = () => {
     header.style.removeProperty("top");
   };
 
   const updateStickyHeader = () => {
-    if (compactViewport.matches) {
+    if (compactViewport.matches || toolbarActive()) {
       clearHeaderTop();
       return;
     }
@@ -44,6 +48,15 @@ window.addEventListener("DOMContentLoaded", () => {
   compactViewport.addEventListener("change", () => {
     clearHeaderTop();
     updateStickyHeader();
+  });
+
+  const toolbarObserver = new MutationObserver(() => {
+    clearHeaderTop();
+    updateStickyHeader();
+  });
+  toolbarObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"],
   });
 
   window.addEventListener("scroll", updateStickyHeader, { passive: true });

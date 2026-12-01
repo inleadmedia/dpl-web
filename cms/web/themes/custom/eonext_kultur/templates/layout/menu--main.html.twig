@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Main menu with active-trail classes for Korsør header styling.
+ */
+#}
+<ul class="header__menu-navigation">
+  {% for item in items %}
+    <li class="header__menu-navigation-item{{ item.in_active_trail ? ' header__menu-navigation-item--active-trail' }}{{ item.is_active ? ' header__menu-navigation-item--active' }}">
+      {% set link_classes = [
+        'header__menu-navigation-link',
+        'hide-linkstyle',
+      ] %}
+      {% if item.in_active_trail %}
+        {% set link_classes = link_classes|merge(['is-active-trail']) %}
+      {% endif %}
+      {% if item.is_active %}
+        {% set link_classes = link_classes|merge(['is-active']) %}
+      {% endif %}
+      {{ link(item.title, item.url, { 'class': link_classes }) }}
+    </li>
+  {% endfor %}
+</ul>

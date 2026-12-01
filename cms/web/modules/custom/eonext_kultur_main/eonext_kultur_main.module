@@ -233,6 +233,11 @@ function eonext_kultur_main_field_widget_single_element_paragraphs_form_alter(ar
  * Implements hook_form_alter().
  */
 function eonext_kultur_main_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (($form['#entity_type'] ?? '') === 'easyemail_newsletter') {
+    _eonext_kultur_main_easyemail_force_basic_text_format($form);
+    return;
+  }
+
   if (!str_starts_with($form_id, 'paragraph_content_slider_')) {
     return;
   }
@@ -244,6 +249,27 @@ function eonext_kultur_main_form_alter(array &$form, FormStateInterface $form_st
   $default_value = $form['field_kultur_slider_view_mode']['widget']['#default_value'];
   if ($default_value === NULL || $default_value === '') {
     $form['field_kultur_slider_view_mode']['widget']['#default_value'] = 'default';
+  }
+}
+
+/**
+ * Forces the Basic text format on text_format widgets in a form tree.
+ *
+ * @param array<string, mixed> $element
+ *   A form or subtree.
+ */
+function _eonext_kultur_main_easyemail_force_basic_text_format(array &$element): void {
+  foreach ($element as $key => &$child) {
+    if (!is_array($child) || str_starts_with((string) $key, '#')) {
+      continue;
+    }
+    if (($child['#type'] ?? '') === 'text_format') {
+      $child['#format'] = 'basic';
+      if (isset($child['value']['#format'])) {
+        $child['value']['#format'] = 'basic';
+      }
+    }
+    _eonext_kultur_main_easyemail_force_basic_text_format($child);
   }
 }
 
@@ -553,4 +579,5 @@ function eonext_kultur_main_entity_update(EntityInterface $entity): void {
     \Drupal::service('cache_tags.invalidator')->invalidateTags(['config:system.site']);
   }
 }
+
 

@@ -4,7 +4,8 @@
  * Novel page layout with EO NEXT Kultur footer.
  */
 #}
-<div class="overflow-hidden">
+{# overflow-hidden breaks position:sticky on .header.ek-header (see novel page.html.twig). #}
+<div class="overflow-x-clip">
   {{ include('@eonext_kultur/layout/header.html.twig', {
     header: page.header,
     search_header: search.header,
