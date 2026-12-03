@@ -157,15 +157,16 @@ class TranslationService implements TranslationServiceInterface {
     // Sort the enabledLanguages, set the active language first.
     foreach ($enabledLanguages as $langCode => $langName) {
 
-      $langUrl = $languageManagerLinks->links[$langCode]['url'] ?? FALSE;
+      $langLink = $languageManagerLinks->links[$langCode] ?? NULL;
+      $langUrl = $langLink['url'] ?? FALSE;
 
       // This may happen if the language is enabled in eonext config
       // but disabled later in the language manager.
-      if (!$langUrl) {
+      if (!$langUrl || !isset($langLink['language'])) {
         continue;
       }
 
-      $langUrl->setOption('language', $languageManagerLinks->links[$langCode]['language']);
+      $langUrl->setOption('language', $langLink['language']);
 
       $links[$langCode] = [
         'name' => $langName,
