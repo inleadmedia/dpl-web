@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <title>Litteraturfinder</title>
+</head>
+<body>
+<!-- Replace this file with litteraturfinder (1).html from your Desktop; keep data-eonext-boggenerator on the root. -->
+<div class="lf" data-eonext-boggenerator>
+  <div class="lf__layout">
+    <main class="lf__main">
+      <p class="lf__breadcrumb">DIT BIBLIOTEK / LITTERATUR</p>
+      <h1 class="lf__title">Find din næste læseoplevelse</h1>
+      <p class="lf__lead">Gå på opdagelse. Lad dit humør vise vejen.</p>
+
+      <div class="lf__chips" role="tablist" aria-label="Hurtigfiltre">
+        <button type="button" class="lf__chip lf__chip--active" data-lf-chip data-chip-value="til-dig">Til dig</button>
+        <button type="button" class="lf__chip" data-lf-chip data-chip-value="hyggelaesning">Hyggelæsning</button>
+        <button type="button" class="lf__chip" data-lf-chip data-chip-value="nervepirrende">Nervepirrende</button>
+        <button type="button" class="lf__chip" data-lf-chip data-chip-value="taenke">Noget at tænke over</button>
+        <button type="button" class="lf__chip" data-lf-chip data-chip-value="eventyr">Eventyr</button>
+      </div>
+
+      <section class="lf__books" aria-live="polite">
+        <h2 class="lf__books-heading" data-lf-books-heading>Bøger til dig</h2>
+        <div class="lf__books-track" data-lf-results></div>
+      </section>
+    </main>
+
+    <aside class="lf__panel lf__panel--open" data-lf-panel>
+      <div class="lf__panel-head">
+        <div class="lf__panel-intro">
+          <h2 class="lf__panel-title">Din læseprofil</h2>
+          <p class="lf__panel-lead">Justér og se forslagene ændre sig</p>
+        </div>
+        <div class="lf__panel-tools">
+          <button type="button" class="lf__icon-btn" data-lf-reset aria-label="Nulstil profil">↻</button>
+          <button type="button" class="lf__icon-btn" data-lf-panel-minimize aria-label="Minimer">−</button>
+          <button type="button" class="lf__icon-btn" data-lf-panel-close aria-label="Luk">×</button>
+        </div>
+      </div>
+
+      <div class="lf__sliders">
+        <div class="lf__slider-block">
+          <div class="lf__slider-label">Stemning</div>
+          <div class="lf__slider-ui">
+              <div class="lf__slider-cap lf__slider-cap--low">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="lf__slider-cap-label">Lys</span>
+              </div>
+              <input type="range" class="lf__range" min="0" max="100" value="35" data-lf-slider="stemning" aria-label="Stemning">
+              <div class="lf__slider-cap lf__slider-cap--high">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 11.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M14 3h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="lf__slider-cap-label">Dyster</span>
+              </div>
+            
+          </div>
+        </div>
+        <div class="lf__slider-block">
+          <div class="lf__slider-label">Tempo</div>
+          <div class="lf__slider-ui">
+              <div class="lf__slider-cap lf__slider-cap--low">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="lf__slider-cap-label">Dvælende</span>
+              </div>
+              <input type="range" class="lf__range" min="0" max="100" value="40" data-lf-slider="tempo" aria-label="Tempo">
+                            <div class="lf__slider-cap lf__slider-cap--high">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg>
+                <span class="lf__slider-cap-label">Hæsblæsende</span>
+              </div>
+            
+          </div>
+        </div>
+        <div class="lf__slider-block">
+          <div class="lf__slider-label">Univers</div>
+          <div class="lf__slider-ui">
+              <div class="lf__slider-cap lf__slider-cap--low">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg>
+                <span class="lf__slider-cap-label">Realistisk</span>
+              </div>
+              <input type="range" class="lf__range" min="0" max="100" value="25" data-lf-slider="univers" aria-label="Univers">
+              <div class="lf__slider-cap lf__slider-cap--high">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.2 3.6L17 8l-3 2 1.2 3.6L12 11l-3.2 2.6L10 10 7 8l3.8-1.4L12 3zM6 16l.6 1.8L8.5 18l-1.9 1.2.6 1.8L6 19.3l-1.8 1.7.6-1.8L3 18l1.9-1.2L6 16zm12 0 .6 1.8L20.5 18l-1.9 1.2.6 1.8L18 19.3l-1.8 1.7.6-1.8L14 18l1.9-1.2L18 16z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="none"/></svg>
+                <span class="lf__slider-cap-label">Fantastisk</span>
+              </div>
+            
+          </div>
+        </div>
+        <div class="lf__slider-block">
+          <div class="lf__slider-label">Sprog</div>
+          <div class="lf__slider-ui">
+              <div class="lf__slider-cap lf__slider-cap--low">
+                <span class="lf__icon lf__icon--text" aria-hidden="true">Aa</span>
+                <span class="lf__slider-cap-label">Let</span>
+              </div>
+              <input type="range" class="lf__range" min="0" max="100" value="30" data-lf-slider="sprog" aria-label="Sprog">
+              <div class="lf__slider-cap lf__slider-cap--high">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9a4 4 0 0 1 0 8H9v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                <span class="lf__slider-cap-label">Krævende</span>
+              </div>
+            
+          </div>
+        </div>
+        <div class="lf__slider-block">
+          <div class="lf__slider-label">Følelser</div>
+          <div class="lf__slider-ui">
+              <div class="lf__slider-cap lf__slider-cap--low">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                <span class="lf__slider-cap-label">Nøgtern</span>
+              </div>
+              <input type="range" class="lf__range" min="0" max="100" value="50" data-lf-slider="foelelser" aria-label="Følelser">
+              <div class="lf__slider-cap lf__slider-cap--high">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-6.5-4.2-6.5-9a3.5 3.5 0 0 1 6-2.2 3.5 3.5 0 0 1 6 2.2c0 4.8-6.5 9-6.5 9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/></svg>
+                <span class="lf__slider-cap-label">Følelsesladet</span>
+              </div>
+            
+          </div>
+        </div>
+        <div class="lf__slider-block">
+          <div class="lf__slider-label">Humor</div>
+          <div class="lf__slider-ui">
+              <div class="lf__slider-cap lf__slider-cap--low">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="lf__slider-cap-label">Alvorlig</span>
+              </div>
+              <input type="range" class="lf__range" min="0" max="100" value="45" data-lf-slider="humor" aria-label="Humor">
+              <div class="lf__slider-cap lf__slider-cap--high">
+                <svg class="lf__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8.5 10h.01M15.5 10h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 15a4 4 0 0 0 7 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+                <span class="lf__slider-cap-label">Humoristisk</span>
+              </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="lf__materials">
+        <legend>Materialetype</legend>
+        <label><input type="checkbox" checked data-lf-material value="bog"> Bog</label>
+        <label><input type="checkbox" checked data-lf-material value="e-bog"> E-bog</label>
+        <label><input type="checkbox" checked data-lf-material value="lydbog"> Lydbog</label>
+      </fieldset>
+
+      <label class="lf__only-home">
+        <input type="checkbox" data-lf-only-home> Kun hjemme
+      </label>
+
+      <div class="lf__panel-actions">
+        <button type="button" class="lf__btn lf__btn--ghost" data-lf-reset>Nulstil</button>
+        <button type="button" class="lf__btn lf__btn--primary" data-lf-surprise>Overrask mig</button>
+      </div>
+    </aside>
+  </div>
+
+  <button type="button" class="lf__fab" data-lf-panel-toggle aria-expanded="true" hidden>
+    <span class="lf__fab-icon" aria-hidden="true">▦</span>
+    Din læseprofil
+  </button>
+</div>
+</body>
+</html>

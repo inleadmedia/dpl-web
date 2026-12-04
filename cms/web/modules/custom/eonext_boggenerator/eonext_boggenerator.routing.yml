@@ -1,0 +1,23 @@
+eonext_boggenerator.page:
+  path: '/litteratur/boggenerator'
+  defaults:
+    _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
+    _title: 'Boggenerator'
+  requirements:
+    _access: 'TRUE'
+
+eonext_boggenerator.page_short:
+  path: '/boggenerator'
+  defaults:
+    _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
+    _title: 'Boggenerator'
+  requirements:
+    _access: 'TRUE'
+
+eonext_boggenerator.search:
+  path: '/eonext/boggenerator/search'
+  defaults:
+    _controller: '\Drupal\eonext_boggenerator\Controller\SearchController::search'
+  requirements:
+    _access: 'TRUE'
+  methods: [POST]

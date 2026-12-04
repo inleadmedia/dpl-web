@@ -1,0 +1,21 @@
+services:
+  _defaults:
+    autowire: true
+
+  logger.channel.eonext_boggenerator:
+    parent: logger.channel_base
+    arguments: ['eonext_boggenerator']
+
+  Drupal\eonext_boggenerator\FacetsRepository: {}
+
+  Drupal\eonext_boggenerator\BoggeneratorViewBuilder: {}
+
+  Drupal\eonext_boggenerator\HtmlTemplateLoader: {}
+
+  Drupal\eonext_boggenerator\ProfileCqlMapper: {}
+
+  Drupal\eonext_boggenerator\CqlBuilder: {}
+
+  Drupal\eonext_boggenerator\FbiSearchClient:
+    arguments:
+      $logger: '@logger.channel.eonext_boggenerator'

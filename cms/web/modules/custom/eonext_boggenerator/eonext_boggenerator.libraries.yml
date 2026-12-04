@@ -1,0 +1,21 @@
+litteraturfinder:
+  css:
+    theme:
+      css/litteraturfinder.css: {}
+  js:
+    js/litteraturfinder.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+boggenerator:
+  css:
+    theme:
+      css/boggenerator.css: {}
+  js:
+    js/boggenerator.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Boggenerator UI and FBI-backed search.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function eonext_boggenerator_theme(array $existing, string $type, string $theme, string $path): array {
+  return [
+    'eonext_boggenerator' => [
+      'variables' => [
+        'intro' => NULL,
+        'sections' => [],
+        'base_icon_path' => '',
+      ],
+    ],
+    'eonext_boggenerator_page' => [
+      'variables' => [
+        'subtitle' => NULL,
+        'generator' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements template_preprocess_HOOK().
+ */
+/**
+ * Implements hook_page_attachments().
+ */
+function eonext_boggenerator_page_attachments(array &$attachments): void {
+  $route = \Drupal::routeMatch()->getRouteName();
+  if (!in_array($route, ['eonext_boggenerator.page', 'eonext_boggenerator.page_short'], TRUE)) {
+    return;
+  }
+
+  $path = \Drupal::service('extension.list.module')->getPath('eonext_boggenerator') . '/data/litteraturfinder.html';
+  if (!is_readable($path)) {
+    return;
+  }
+
+  $attachments['#attached']['library'][] = 'eonext_boggenerator/litteraturfinder';
+  $attachments['#attached']['drupalSettings']['eonextBoggenerator']['searchUrl'] = '/eonext/boggenerator/search';
+}
+
+/**
+ * Implements template_preprocess_HOOK().
+ */
+function template_preprocess_eonext_boggenerator(array &$variables): void {
+  if ($variables['base_icon_path'] === '') {
+    $directory = \Drupal::theme()->getActiveTheme()->getPath();
+    $variables['base_icon_path'] = '/' . $directory . '/assets/dpl-design-system/icons';
+  }
+}

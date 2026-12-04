@@ -1,0 +1,48 @@
+{#
+  Fallback: open text sections (not accordion). Prefer data/page-template.html for exact markup.
+#}
+<section class="eonext-boggenerator paragraphs" data-eonext-boggenerator>
+  {% if intro %}
+    <div class="paragraphs__item paragraphs paragraphs__item--text_body">
+      <div class="rich-text">
+        {{ intro|raw }}
+      </div>
+    </div>
+  {% endif %}
+
+  {% for section in sections %}
+    <div class="paragraphs__item paragraphs paragraphs__item--text_body eonext-boggenerator__section">
+      <div class="rich-text">
+        <h2>{{ section.title }}</h2>
+        {% if section.columns is defined %}
+          <div{% if section.container_id %} id="{{ section.container_id }}"{% endif %}>
+            {% for column in section.columns %}
+              <div>
+                {% for option in column %}
+                  <input type="checkbox" name="lg[]" id="{{ option.id|e('html_attr') }}" value="{{ option.value|e('html_attr') }}">
+                  <label for="{{ option.id|e('html_attr') }}">{{ option.label }}</label><br>
+                {% endfor %}
+                &nbsp;
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% if section.container_id %}
+            <div id="{{ section.container_id }}">
+          {% endif %}
+          {% for option in section.options %}
+            <input type="checkbox" name="lg[]" id="{{ option.id|e('html_attr') }}" value="{{ option.value|e('html_attr') }}">
+            <label for="{{ option.id|e('html_attr') }}">{{ option.label }}</label><br>
+          {% endfor %}
+          {% if section.container_id %}
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+
+  <div class="eonext-boggenerator__loader visually-hidden" aria-hidden="true">
+    <div class="eonext-boggenerator__loader-spinner"></div>
+  </div>
+</section>

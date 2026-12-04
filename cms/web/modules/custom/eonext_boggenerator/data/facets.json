@@ -1,0 +1,768 @@
+{
+  "sections": [
+    {
+      "title": "Stemning",
+      "container_id": "stemning",
+      "columns": [
+        [
+          {
+            "id": "Entusiastisk",
+            "value": "Entusiastisk",
+            "label": "Entusiastisk"
+          },
+          {
+            "id": "Positiv",
+            "value": "Positiv",
+            "label": "Positiv"
+          },
+          {
+            "id": "Euforisk",
+            "value": "Euforisk",
+            "label": "Euforisk"
+          },
+          {
+            "id": "Glad",
+            "value": "Glad",
+            "label": "Glad"
+          },
+          {
+            "id": "Inspirerende",
+            "value": "Inspirerende",
+            "label": "Inspirerende"
+          },
+          {
+            "id": "Tryg",
+            "value": "Tryg",
+            "label": "Tryg"
+          },
+          {
+            "id": "Varm",
+            "value": "Varm",
+            "label": "Varm"
+          },
+          {
+            "id": "Optimistisk",
+            "value": "Optimistisk",
+            "label": "Optimistisk"
+          },
+          {
+            "id": "Hyggelig",
+            "value": "Hyggelig",
+            "label": "Hyggelig"
+          }
+        ],
+        [
+          {
+            "id": "Charmerende",
+            "value": "Charmerende",
+            "label": "Charmerende"
+          },
+          {
+            "id": "Følsom",
+            "value": "Følsom",
+            "label": "Følsom"
+          },
+          {
+            "id": "Romantisk",
+            "value": "Romantisk",
+            "label": "Romantisk"
+          },
+          {
+            "id": "Kærlig",
+            "value": "Kærlig",
+            "label": "Kærlig"
+          },
+          {
+            "id": "Lidenskabelig",
+            "value": "Lidenskabelig",
+            "label": "Lidenskabelig"
+          },
+          {
+            "id": "Sanselig",
+            "value": "Sanselig",
+            "label": "Sanselig"
+          },
+          {
+            "id": "Forførende",
+            "value": "Forførende",
+            "label": "Forførende"
+          },
+          {
+            "id": "Fortryllende",
+            "value": "Fortryllende",
+            "label": "Fortryllende"
+          },
+          {
+            "id": "Sød",
+            "value": "Sød",
+            "label": "Sød"
+          }
+        ],
+        [
+          {
+            "id": "Pikant",
+            "value": "Pikant",
+            "label": "Pikant"
+          },
+          {
+            "id": "Erotisk",
+            "value": "Erotisk",
+            "label": "Erotisk"
+          },
+          {
+            "id": "Sexet",
+            "value": "Sexet",
+            "label": "Sexet"
+          },
+          {
+            "id": "Pornografisk",
+            "value": "Pornografisk",
+            "label": "Pornografisk"
+          }
+        ],
+        [
+          {
+            "id": "Sørgmunter",
+            "value": "Sørgmunter",
+            "label": "Sørgmunter"
+          },
+          {
+            "id": "Satirisk",
+            "value": "Satirisk",
+            "label": "Satirisk"
+          },
+          {
+            "id": "Skælmsk",
+            "value": "Skælmsk",
+            "label": "Skælmsk"
+          },
+          {
+            "id": "Tør humor",
+            "value": "Tør humor",
+            "label": "Tør humor"
+          },
+          {
+            "id": "Fjollet",
+            "value": "Fjollet",
+            "label": "Fjollet"
+          },
+          {
+            "id": "Sort humor",
+            "value": "Sort humor",
+            "label": "Sort humor"
+          },
+          {
+            "id": "Lun humor",
+            "value": "Lun humor",
+            "label": "Lun humor"
+          },
+          {
+            "id": "Sarkastisk",
+            "value": "Sarkastisk",
+            "label": "Sarkastisk"
+          },
+          {
+            "id": "Humoristisk",
+            "value": "Humoristisk",
+            "label": "Humoristisk"
+          },
+          {
+            "id": "Grotesk",
+            "value": "Grotesk",
+            "label": "Grotesk"
+          },
+          {
+            "id": "Ironisk",
+            "value": "Ironisk",
+            "label": "Ironisk"
+          },
+          {
+            "id": "Komisk",
+            "value": "Komisk",
+            "label": "Komisk"
+          },
+          {
+            "id": "Latrinær",
+            "value": "Latrinær",
+            "label": "Latrinær"
+          }
+        ],
+        [
+          {
+            "id": "Anspændt",
+            "value": "Anspændt",
+            "label": "Anspændt"
+          },
+          {
+            "id": "Grænsesøgende",
+            "value": "Grænsesøgende",
+            "label": "Grænsesøgende"
+          },
+          {
+            "id": "Følelsesladet",
+            "value": "Følelsesladet",
+            "label": "Følelsesladet"
+          },
+          {
+            "id": "Dramatisk",
+            "value": "Dramatisk",
+            "label": "Dramatisk"
+          },
+          {
+            "id": "Bevægende",
+            "value": "Bevægende",
+            "label": "Bevægende"
+          },
+          {
+            "id": "Skæbnesvanger",
+            "value": "Skæbnesvanger",
+            "label": "Skæbnesvanger"
+          },
+          {
+            "id": "Vred",
+            "value": "Vred",
+            "label": "Vred"
+          },
+          {
+            "id": "Spændende",
+            "value": "Spændende",
+            "label": "Spændende"
+          },
+          {
+            "id": "Gribende",
+            "value": "Gribende",
+            "label": "Gribende"
+          },
+          {
+            "id": "Aggressiv",
+            "value": "Aggressiv",
+            "label": "Aggressiv"
+          },
+          {
+            "id": "Oprivende",
+            "value": "Oprivende",
+            "label": "Oprivende"
+          },
+          {
+            "id": "Overraskende",
+            "value": "Overraskende",
+            "label": "Overraskende"
+          }
+        ],
+        [
+          {
+            "id": "Dyster",
+            "value": "Dyster",
+            "label": "Dyster"
+          },
+          {
+            "id": "Håbløs",
+            "value": "Håbløs",
+            "label": "Håbløs"
+          },
+          {
+            "id": "Deprimerende",
+            "value": "Deprimerende",
+            "label": "Deprimerende"
+          },
+          {
+            "id": "Melankolsk",
+            "value": "Melankolsk",
+            "label": "Melankolsk"
+          },
+          {
+            "id": "Meningsløs",
+            "value": "Meningsløs",
+            "label": "Meningsløs"
+          },
+          {
+            "id": "Bittersød",
+            "value": "Bittersød",
+            "label": "Bittersød"
+          },
+          {
+            "id": "Smertefuld",
+            "value": "Smertefuld",
+            "label": "Smertefuld"
+          },
+          {
+            "id": "Sørgelig",
+            "value": "Sørgelig",
+            "label": "Sørgelig"
+          },
+          {
+            "id": "Vemodig",
+            "value": "Vemodig",
+            "label": "Vemodig"
+          },
+          {
+            "id": "Tragisk",
+            "value": "Tragisk",
+            "label": "Tragisk"
+          },
+          {
+            "id": "Trist",
+            "value": "Trist",
+            "label": "Trist"
+          },
+          {
+            "id": "Barsk",
+            "value": "Barsk",
+            "label": "Barsk"
+          },
+          {
+            "id": "Nostalgisk",
+            "value": "Nostalgisk",
+            "label": "Nostalgisk"
+          }
+        ],
+        [
+          {
+            "id": "Foruroligende",
+            "value": "Foruroligende",
+            "label": "Foruroligende"
+          },
+          {
+            "id": "Blodig",
+            "value": "Blodig",
+            "label": "Blodig"
+          },
+          {
+            "id": "Dystopisk",
+            "value": "Dystopisk",
+            "label": "Dystopisk"
+          },
+          {
+            "id": "Kynisk",
+            "value": "Kynisk",
+            "label": "Kynisk"
+          },
+          {
+            "id": "Hårrejsende",
+            "value": "Hårrejsende",
+            "label": "Hårrejsende"
+          },
+          {
+            "id": "Klaustrofobisk",
+            "value": "Klaustrofobisk",
+            "label": "Klaustrofobisk"
+          },
+          {
+            "id": "Ondskabsfuld",
+            "value": "Ondskabsfuld",
+            "label": "Ondskabsfuld"
+          },
+          {
+            "id": "Uhyggelig",
+            "value": "Uhyggelig",
+            "label": "Uhyggelig"
+          },
+          {
+            "id": "Voldelig",
+            "value": "Voldelig",
+            "label": "Voldelig"
+          },
+          {
+            "id": "Frastødende",
+            "value": "Frastødende",
+            "label": "Frastødende"
+          },
+          {
+            "id": "Frygtindgydende",
+            "value": "Frygtindgydende",
+            "label": "Frygtindgydende"
+          },
+          {
+            "id": "Psykopatisk",
+            "value": "Psykopatisk",
+            "label": "Psykopatisk"
+          },
+          {
+            "id": "Ubehagelig",
+            "value": "Ubehagelig",
+            "label": "Ubehagelig"
+          }
+        ],
+        [
+          {
+            "id": "Mytisk",
+            "value": "Mytisk",
+            "label": "Mytisk"
+          },
+          {
+            "id": "Mystisk",
+            "value": "Mystisk",
+            "label": "Mystisk"
+          },
+          {
+            "id": "Allegorisk",
+            "value": "Allegorisk",
+            "label": "Allegorisk"
+          },
+          {
+            "id": "Nyskabende",
+            "value": "Nyskabende",
+            "label": "Nyskabende"
+          },
+          {
+            "id": "Skæv",
+            "value": "Skæv",
+            "label": "Skæv"
+          },
+          {
+            "id": "Anderledes",
+            "value": "Anderledes",
+            "label": "Anderledes"
+          },
+          {
+            "id": "Eksotisk",
+            "value": "Eksotisk",
+            "label": "Eksotisk"
+          },
+          {
+            "id": "Fantasifuld",
+            "value": "Fantasifuld",
+            "label": "Fantasifuld"
+          },
+          {
+            "id": "Eventyrlig",
+            "value": "Eventyrlig",
+            "label": "Eventyrlig"
+          },
+          {
+            "id": "Magisk",
+            "value": "Magisk",
+            "label": "Magisk"
+          },
+          {
+            "id": "Farverig",
+            "value": "Farverig",
+            "label": "Farverig"
+          },
+          {
+            "id": "Mærkelig",
+            "value": "Mærkelig",
+            "label": "Mærkelig"
+          }
+        ],
+        [
+          {
+            "id": "Dybsindig",
+            "value": "Dybsindig",
+            "label": "Dybsindig"
+          },
+          {
+            "id": "Højtidelig",
+            "value": "Højtidelig",
+            "label": "Højtidelig"
+          },
+          {
+            "id": "Filosofisk",
+            "value": "Filosofisk",
+            "label": "Filosofisk"
+          },
+          {
+            "id": "Kontroversiel",
+            "value": "Kontroversiel",
+            "label": "Kontroversiel"
+          },
+          {
+            "id": "Oplysende",
+            "value": "Oplysende",
+            "label": "Oplysende"
+          },
+          {
+            "id": "Reflekterende",
+            "value": "Reflekterende",
+            "label": "Reflekterende"
+          },
+          {
+            "id": "Religiøs",
+            "value": "Religiøs",
+            "label": "Religiøs"
+          },
+          {
+            "id": "Ræsonnerende",
+            "value": "Ræsonnerende",
+            "label": "Ræsonnerende"
+          },
+          {
+            "id": "Spirituel",
+            "value": "Spirituel",
+            "label": "Spirituel"
+          },
+          {
+            "id": "Intellektuel",
+            "value": "Intellektuel",
+            "label": "Intellektuel"
+          },
+          {
+            "id": "Intelligent",
+            "value": "Intelligent",
+            "label": "Intelligent"
+          },
+          {
+            "id": "Observerende",
+            "value": "Observerende",
+            "label": "Observerende"
+          },
+          {
+            "id": "Psykologisk",
+            "value": "Psykologisk",
+            "label": "Psykologisk"
+          },
+          {
+            "id": "Tankevækkende",
+            "value": "Tankevækkende",
+            "label": "Tankevækkende"
+          }
+        ]
+      ]
+    },
+    {
+      "title": "Tempo",
+      "options": [
+        {
+          "id": "Statisk",
+          "value": "Statisk",
+          "label": "Statisk"
+        },
+        {
+          "id": "Dvælende",
+          "value": "Dvælende",
+          "label": "Dvælende"
+        },
+        {
+          "id": "Fremadskridende",
+          "value": "Fremadskridende",
+          "label": "Fremadskridende"
+        },
+        {
+          "id": "Hurtigt",
+          "value": "Hurtigt",
+          "label": "Hurtigt"
+        },
+        {
+          "id": "Hæsblæsende",
+          "value": "Hæsblæsende",
+          "label": "Hæsblæsende"
+        }
+      ]
+    },
+    {
+      "title": "Univers",
+      "options": [
+        {
+          "id": "Faktion",
+          "value": "Faktion",
+          "label": "Faktion"
+        },
+        {
+          "id": "Futuristisk",
+          "value": "Futuristisk",
+          "label": "Futuristisk"
+        },
+        {
+          "id": "Surrealistisk",
+          "value": "Surrealistisk",
+          "label": "Surrealistisk"
+        },
+        {
+          "id": "Magisk realistisk",
+          "value": "Magisk realistisk",
+          "label": "Magisk realistisk"
+        },
+        {
+          "id": "Overnaturligt",
+          "value": "Overnaturligt",
+          "label": "Overnaturligt"
+        },
+        {
+          "id": "Fantastisk",
+          "value": "Fantastisk",
+          "label": "Fantastisk"
+        },
+        {
+          "id": "Historisk",
+          "value": "Historisk",
+          "label": "Historisk"
+        },
+        {
+          "id": "Realistisk",
+          "value": "Realistisk",
+          "label": "Realistisk"
+        },
+        {
+          "id": "Kontrafaktisk",
+          "value": "Kontrafaktisk",
+          "label": "Kontrafaktisk"
+        }
+      ]
+    },
+    {
+      "title": "Fortællerstemme",
+      "options": [
+        {
+          "id": "Jeg-fortæller",
+          "value": "Jeg-fortæller",
+          "label": "Jeg-fortæller"
+        },
+        {
+          "id": "3. person-fortæller",
+          "value": "3. person-fortæller",
+          "label": "3. person-fortæller"
+        },
+        {
+          "id": "Alvidende fortæller",
+          "value": "Alvidende fortæller",
+          "label": "Alvidende fortæller"
+        },
+        {
+          "id": "Skiftende synsvinkler",
+          "value": "Skiftende synsvinkler",
+          "label": "Skiftende synsvinkler"
+        }
+      ]
+    },
+    {
+      "title": "Sprog",
+      "options": [
+        {
+          "id": "Lettilgængeligt sprog",
+          "value": "Lettilgængeligt sprog",
+          "label": "Lettilgængeligt sprog"
+        },
+        {
+          "id": "Almindeligt sprog",
+          "value": "Almindeligt sprog",
+          "label": "Almindeligt sprog"
+        },
+        {
+          "id": "Krævende sprog",
+          "value": "Krævende sprog",
+          "label": "Krævende sprog"
+        },
+        {
+          "id": "Nøgternt sprog",
+          "value": "Nøgternt sprog",
+          "label": "Nøgternt sprog"
+        },
+        {
+          "id": "Detaljeret sprog",
+          "value": "Detaljeret sprog",
+          "label": "Detaljeret sprog"
+        },
+        {
+          "id": "Eksperimenterende sprog",
+          "value": "Eksperimenterende sprog",
+          "label": "Eksperimenterende sprog"
+        },
+        {
+          "id": "Poetisk sprog",
+          "value": "Poetisk sprog",
+          "label": "Poetisk sprog"
+        },
+        {
+          "id": "Slang",
+          "value": "Slang",
+          "label": "Slang"
+        }
+      ]
+    },
+    {
+      "title": "Skrivestil",
+      "options": [
+        {
+          "id": "Mange indskudte sætninger",
+          "value": "Mange indskudte sætninger",
+          "label": "Mange indskudte sætninger"
+        },
+        {
+          "id": "Meget dialog",
+          "value": "Meget dialog",
+          "label": "Meget dialog"
+        },
+        {
+          "id": "Mange metaforer",
+          "value": "Mange metaforer",
+          "label": "Mange metaforer"
+        },
+        {
+          "id": "Handling på flere niveauer",
+          "value": "Handling på flere niveauer",
+          "label": "Handling på flere niveauer"
+        },
+        {
+          "id": "Bevidsthedsstrøm",
+          "value": "Bevidsthedsstrøm",
+          "label": "Bevidsthedsstrøm"
+        },
+        {
+          "id": "Spring i tid",
+          "value": "Spring i tid",
+          "label": "Spring i tid"
+        },
+        {
+          "id": "Åben slutning",
+          "value": "Åben slutning",
+          "label": "Åben slutning"
+        },
+        {
+          "id": "Lukket slutning",
+          "value": "Lukket slutning",
+          "label": "Lukket slutning"
+        }
+      ]
+    },
+    {
+      "title": "Materialetype",
+      "container_id": "materialetype",
+      "columns": [
+        [
+          {
+            "id": "bøger",
+            "value": "bøger",
+            "label": "Bøger"
+          },
+          {
+            "id": "ebøger",
+            "value": "ebøger",
+            "label": "Ebøger"
+          },
+          {
+            "id": "lydbøger",
+            "value": "lydbøger",
+            "label": "Lydbøger"
+          },
+          {
+            "id": "bøger, stor skrift",
+            "value": "bøger, stor skrift",
+            "label": "Bøger, stor skrift"
+          },
+          {
+            "id": "tegneserier",
+            "value": "tegneserier",
+            "label": "Tegneserier"
+          }
+        ],
+        [
+          {
+            "id": "romaner",
+            "value": "romaner",
+            "label": "Romaner"
+          },
+          {
+            "id": "noveller",
+            "value": "noveller",
+            "label": "Noveller"
+          },
+          {
+            "id": "digte",
+            "value": "digte",
+            "label": "Digte"
+          }
+        ]
+      ]
+    }
+  ]
+}

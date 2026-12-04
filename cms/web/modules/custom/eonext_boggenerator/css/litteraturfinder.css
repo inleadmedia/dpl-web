@@ -1,0 +1,433 @@
+.eonext-boggenerator-root {
+  width: 100%;
+}
+
+.eonext-boggenerator-root .lf,
+.lf {
+  --lf-bg: #f6f5f0;
+  --lf-ink: #2d4f43;
+  --lf-muted: #5c5c5c;
+  --lf-card-radius: 12px;
+  --lf-accent: #2d4f43;
+  --lf-panel-bg: #f9f8f2;
+  --lf-track: #d9d5cb;
+  /* Fallback until JS measures .header (DPL sticky header ≈ 7–9rem). */
+  --lf-sticky-top: 7.5rem;
+  background: var(--lf-bg);
+  color: #1a1a1a;
+  margin: 0 -1rem;
+  padding: 1.5rem 1rem 5rem;
+}
+
+.lf__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(360px, 38vw);
+  gap: 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.lf__breadcrumb {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lf-muted);
+  margin: 0 0 1.5rem;
+}
+
+.lf__title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+}
+
+.lf__lead {
+  color: var(--lf-muted);
+  margin: 0 0 2rem;
+}
+
+.lf__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.lf__chip {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lf__chip--active {
+  background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
+}
+
+.lf__books-heading {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.lf__books-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 1.5rem 1rem;
+}
+
+.lf__books-track .lf__empty {
+  grid-column: 1 / -1;
+}
+
+.lf__book {
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.lf__book-cover {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--lf-card-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--lf-cover-bg, #3d4f73);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.lf__book-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lf__book-cover.has-image .lf__book-cover-text {
+  display: none;
+}
+
+.lf__book-cover-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+}
+
+.lf__book-cover-author {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  position: relative;
+  z-index: 1;
+}
+
+.lf__book-meta {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.lf__book-meta strong,
+.lf__book-meta span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.lf__book-meta strong {
+  font-weight: 600;
+}
+
+.lf__book-tags {
+  color: var(--lf-muted);
+  margin-top: 0.25rem;
+}
+
+.lf__empty {
+  color: var(--lf-muted);
+}
+
+/* --- Profile panel (matches litteraturfinder prototype) --- */
+.lf__panel {
+  background: var(--lf-panel-bg);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(45, 79, 67, 0.12);
+  padding: 1.35rem 1.35rem 1.5rem;
+  position: sticky;
+  top: var(--lf-sticky-top);
+  z-index: 20;
+  align-self: start;
+  overflow: visible;
+  border: 1px solid rgba(45, 79, 67, 0.08);
+}
+
+.lf__panel:not(.lf__panel--open) {
+  display: none;
+}
+
+.lf__panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.lf__panel-title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--lf-ink);
+}
+
+.lf__panel-lead {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--lf-muted);
+}
+
+.lf__panel-tools {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.lf__icon-btn {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(45, 79, 67, 0.2);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--lf-ink);
+  font-size: 0.95rem;
+  cursor: pointer;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lf__sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.lf__slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.lf__slider-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lf__slider-cap--low {
+  grid-column: 1;
+}
+
+.lf__slider-cap--high {
+  grid-column: 3;
+}
+
+.lf__slider-ui {
+  display: grid;
+  grid-template-columns: minmax(2.75rem, 3.25rem) minmax(0, 1fr) minmax(2.75rem, 3.25rem);
+  align-items: center;
+  column-gap: 0.4rem;
+}
+
+.lf__slider-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  text-align: center;
+}
+
+.lf__slider-cap-label {
+  font-size: 0.5rem;
+  color: var(--lf-muted);
+  line-height: 1.15;
+  max-width: 3.25rem;
+}
+
+.lf__icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--lf-ink);
+}
+
+.lf__icon--text {
+  width: auto;
+  height: auto;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Custom range — overrides browser default blue */
+.eonext-boggenerator-root .lf__range,
+.lf__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  grid-column: 2;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--lf-ink) 0%,
+    var(--lf-ink) var(--lf-range-pct, 50%),
+    var(--lf-track) var(--lf-range-pct, 50%),
+    var(--lf-track) 100%
+  );
+  cursor: pointer;
+}
+
+.eonext-boggenerator-root .lf__range::-webkit-slider-thumb,
+.lf__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lf-ink);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.eonext-boggenerator-root .lf__range::-moz-range-thumb,
+.lf__range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lf-ink);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.eonext-boggenerator-root .lf__range::-moz-range-track,
+.lf__range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--lf-track);
+}
+
+.lf__materials {
+  border: none;
+  margin: 1.25rem 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.lf__materials legend {
+  width: 100%;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.eonext-boggenerator-root .lf__materials input[type='checkbox'],
+.eonext-boggenerator-root .lf__only-home input[type='checkbox'],
+.lf__materials input[type='checkbox'],
+.lf__only-home input[type='checkbox'] {
+  accent-color: var(--lf-ink);
+  width: 1rem;
+  height: 1rem;
+}
+
+.lf__only-home {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.lf__panel-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.lf__btn {
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--lf-ink);
+  background: #fff;
+  color: var(--lf-ink);
+}
+
+.lf__btn--ghost,
+.lf__btn--primary {
+  background: #fff;
+  color: var(--lf-ink);
+  border-color: var(--lf-ink);
+}
+
+.lf__fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--lf-accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  font: inherit;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.lf.lf--panel-closed .lf__fab {
+  display: inline-flex;
+}
+
+@media (max-width: 960px) {
+  .lf__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lf__panel {
+    position: fixed;
+    right: 1rem;
+    left: 1rem;
+    bottom: 4.5rem;
+    top: auto;
+    max-height: min(70vh, calc(100vh - var(--lf-sticky-top) - 5rem));
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 30;
+  }
+
+  .lf__slider-ui {
+    column-gap: 0.3rem;
+  }
+}
