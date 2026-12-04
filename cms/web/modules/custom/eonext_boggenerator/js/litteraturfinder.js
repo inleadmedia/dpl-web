@@ -112,6 +112,9 @@
       }
 
       const data = await response.json();
+      if (data.surpriseProfile) {
+        applySurpriseProfile(root, data.surpriseProfile);
+      }
       const tagsFromSliders = Object.values(payload.sliders || {})
         .filter((v) => v <= 33 || v >= 67)
         .length
@@ -133,7 +136,9 @@
 
   function resetProfile(root) {
     root.querySelectorAll('[data-lf-slider]').forEach((input) => {
-      input.value = 50;
+      const initial = input.getAttribute('data-lf-default');
+      input.value = initial !== null ? initial : input.defaultValue;
+      paintRangeTrack(input);
     });
     root.querySelectorAll('[data-lf-material]').forEach((input) => {
       input.checked = true;
@@ -145,6 +150,32 @@
     root.querySelectorAll('[data-lf-chip]').forEach((chip) => {
       chip.classList.toggle('lf__chip--active', chip.getAttribute('data-chip-value') === 'til-dig');
     });
+  }
+
+  function applySurpriseProfile(root, profile) {
+    if (!profile || typeof profile !== 'object') {
+      return;
+    }
+
+    if (profile.chip) {
+      root.querySelectorAll('[data-lf-chip]').forEach((chip) => {
+        chip.classList.toggle(
+          'lf__chip--active',
+          chip.getAttribute('data-chip-value') === profile.chip,
+        );
+      });
+    }
+
+    root.querySelectorAll('[data-lf-slider]').forEach((input) => {
+      const key = input.getAttribute('data-lf-slider');
+      const value = profile.sliders && key in profile.sliders ? profile.sliders[key] : 50;
+      input.value = String(value);
+      paintRangeTrack(input);
+    });
+  }
+
+  function applySurprise(root) {
+    runSearch(root, { surprise: true });
   }
 
   function findSiteHeader() {
@@ -234,6 +265,9 @@
         });
 
         root.querySelectorAll('[data-lf-slider]').forEach((input) => {
+          if (!input.hasAttribute('data-lf-default')) {
+            input.setAttribute('data-lf-default', input.value);
+          }
           paintRangeTrack(input);
           input.addEventListener('input', () => paintRangeTrack(input));
           input.addEventListener('change', () => runSearch(root));
@@ -251,7 +285,7 @@
         });
 
         root.querySelector('[data-lf-surprise]')?.addEventListener('click', () => {
-          runSearch(root, { surprise: true });
+          applySurprise(root);
         });
 
         root.querySelector('[data-lf-panel-close]')?.addEventListener('click', () => setPanelOpen(false));

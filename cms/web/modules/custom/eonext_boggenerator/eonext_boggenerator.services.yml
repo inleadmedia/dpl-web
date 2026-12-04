@@ -16,6 +16,8 @@ services:
 
   Drupal\eonext_boggenerator\CqlBuilder: {}
 
+  Drupal\eonext_boggenerator\SurpriseSearchRunner: {}
+
   Drupal\eonext_boggenerator\FbiSearchClient:
     arguments:
       $logger: '@logger.channel.eonext_boggenerator'

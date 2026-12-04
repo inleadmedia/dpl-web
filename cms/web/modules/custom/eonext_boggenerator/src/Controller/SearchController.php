@@ -9,6 +9,7 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\eonext_boggenerator\CqlBuilder;
 use Drupal\eonext_boggenerator\FbiSearchClient;
 use Drupal\eonext_boggenerator\ProfileCqlMapper;
+use Drupal\eonext_boggenerator\SurpriseSearchRunner;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,6 +24,7 @@ final class SearchController extends ControllerBase {
     private readonly CqlBuilder $cqlBuilder,
     private readonly FbiSearchClient $searchClient,
     private readonly ProfileCqlMapper $profileCqlMapper,
+    private readonly SurpriseSearchRunner $surpriseSearchRunner,
   ) {}
 
   /**
@@ -33,6 +35,7 @@ final class SearchController extends ControllerBase {
       $container->get(CqlBuilder::class),
       $container->get(FbiSearchClient::class),
       $container->get(ProfileCqlMapper::class),
+      $container->get(SurpriseSearchRunner::class),
     );
   }
 
@@ -41,8 +44,20 @@ final class SearchController extends ControllerBase {
    */
   public function search(Request $request): Response {
     $payload = Json::decode($request->getContent() ?? '') ?? [];
-    $structured = $this->profileCqlMapper->structuredFromPayload($payload);
     $only_on_shelf = !empty($payload['onlyOnShelf']);
+    $limit = isset($payload['limit']) ? (int) $payload['limit'] : 24;
+
+    if (!empty($payload['surprise'])) {
+      $result = $this->surpriseSearchRunner->search($payload, $limit, $only_on_shelf);
+      return new JsonResponse([
+        'hitcount' => $result['hitcount'],
+        'works' => $result['works'],
+        'cql' => $result['cql'],
+        'surpriseProfile' => $result['surpriseProfile'],
+      ]);
+    }
+
+    $structured = $this->profileCqlMapper->structuredFromPayload($payload);
 
     $cql = $this->cqlBuilder->buildStructured(
       $structured['or_groups'],
@@ -60,7 +75,6 @@ final class SearchController extends ControllerBase {
       ]);
     }
 
-    $limit = isset($payload['limit']) ? (int) $payload['limit'] : 24;
     $result = $this->searchClient->search($cql, $limit, $only_on_shelf);
 
     return new JsonResponse([

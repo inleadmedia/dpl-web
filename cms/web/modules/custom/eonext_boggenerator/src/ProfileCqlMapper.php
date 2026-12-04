@@ -83,24 +83,7 @@ final class ProfileCqlMapper {
       }
     }
 
-    if (!empty($payload['surprise'])) {
-      foreach (self::SLIDERS as $pool) {
-        $options = array_merge($pool['low'], $pool['high']);
-        $and_facets[] = $options[array_rand($options)];
-      }
-    }
-
-    foreach ($payload['materials'] ?? [] as $material) {
-      if (!is_string($material)) {
-        continue;
-      }
-      $materials[] = match ($material) {
-        'bog' => 'bøger',
-        'e-bog', 'ebog' => 'ebøger',
-        'lydbog' => 'lydbøger',
-        default => $material,
-      };
-    }
+    $materials = $this->materialsFromPayload($payload);
 
     if ($or_groups === [] && $and_facets === [] && $chip === 'til-dig') {
       $or_groups[] = self::CHIPS['til-dig'];
@@ -127,6 +110,108 @@ final class ProfileCqlMapper {
       $structured['and_facets'],
       $structured['materials'],
     );
+  }
+
+  /**
+   * Ordered surprise attempts (broad → narrow) until FBI returns hits.
+   *
+   * @param array<string, mixed> $payload
+   *
+   * @return array<int, array{
+   *   or_groups: string[][],
+   *   and_facets: string[],
+   *   materials: string[],
+   *   profile: array{chip: string, sliders: array<string, int>}
+   * }>
+   */
+  public function surpriseSearchPlans(array $payload): array {
+    $materials = $this->materialsFromPayload($payload);
+    if ($materials === []) {
+      $materials = ['bøger', 'ebøger', 'lydbøger'];
+    }
+
+    $neutral_sliders = $this->neutralSliderPositions();
+    $plans = [];
+    $chip_keys = array_keys(self::CHIPS);
+    shuffle($chip_keys);
+
+    foreach ($chip_keys as $chip_key) {
+      $plans[] = [
+        'or_groups' => [self::CHIPS[$chip_key]],
+        'and_facets' => [],
+        'materials' => $materials,
+        'profile' => [
+          'chip' => $chip_key,
+          'sliders' => $neutral_sliders,
+        ],
+      ];
+    }
+
+    for ($i = 0; $i < 6; $i++) {
+      $chip_key = $chip_keys[array_rand($chip_keys)];
+      $slider_key = array_rand(self::SLIDERS);
+      $pool = self::SLIDERS[$slider_key];
+      $low = random_int(0, 1) === 0;
+      $options = $low ? $pool['low'] : $pool['high'];
+      $term = $options[array_rand($options)];
+      $sliders = $neutral_sliders;
+      $sliders[$slider_key] = $low ? 20 : 80;
+
+      $plans[] = [
+        'or_groups' => [self::CHIPS[$chip_key]],
+        'and_facets' => [$term],
+        'materials' => $materials,
+        'profile' => [
+          'chip' => $chip_key,
+          'sliders' => $sliders,
+        ],
+      ];
+    }
+
+    $plans[] = [
+      'or_groups' => [],
+      'and_facets' => [],
+      'materials' => $materials,
+      'profile' => [
+        'chip' => 'til-dig',
+        'sliders' => $neutral_sliders,
+      ],
+    ];
+
+    return $plans;
+  }
+
+  /**
+   * @param array<string, mixed> $payload
+   *
+   * @return string[]
+   */
+  public function materialsFromPayload(array $payload): array {
+    $materials = [];
+    foreach ($payload['materials'] ?? [] as $material) {
+      if (!is_string($material)) {
+        continue;
+      }
+      $materials[] = match ($material) {
+        'bog' => 'bøger',
+        'e-bog', 'ebog' => 'ebøger',
+        'lydbog' => 'lydbøger',
+        default => $material,
+      };
+    }
+
+    return array_values(array_unique($materials));
+  }
+
+  /**
+   * @return array<string, int>
+   */
+  private function neutralSliderPositions(): array {
+    $positions = [];
+    foreach (array_keys(self::SLIDERS) as $key) {
+      $positions[$key] = 50;
+    }
+    return $positions;
   }
 
   private function pickSliderValue(string $key, int $position): string {
