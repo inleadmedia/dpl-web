@@ -6,9 +6,9 @@ namespace Drupal\eonext_boggenerator\Controller;
 
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\eonext_boggenerator\CqlBuilder;
-use Drupal\eonext_boggenerator\FbiSearchClient;
+use Drupal\eonext_boggenerator\ProfileSearchRunner;
 use Drupal\eonext_boggenerator\ProfileCqlMapper;
+use Drupal\eonext_boggenerator\MaterialSearchHelper;
 use Drupal\eonext_boggenerator\SurpriseSearchRunner;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -21,10 +21,10 @@ use Symfony\Component\HttpFoundation\Response;
 final class SearchController extends ControllerBase {
 
   public function __construct(
-    private readonly CqlBuilder $cqlBuilder,
-    private readonly FbiSearchClient $searchClient,
     private readonly ProfileCqlMapper $profileCqlMapper,
     private readonly SurpriseSearchRunner $surpriseSearchRunner,
+    private readonly MaterialSearchHelper $materialSearchHelper,
+    private readonly ProfileSearchRunner $profileSearchRunner,
   ) {}
 
   /**
@@ -32,10 +32,10 @@ final class SearchController extends ControllerBase {
    */
   public static function create(ContainerInterface $container): self {
     return new self(
-      $container->get(CqlBuilder::class),
-      $container->get(FbiSearchClient::class),
       $container->get(ProfileCqlMapper::class),
       $container->get(SurpriseSearchRunner::class),
+      $container->get(MaterialSearchHelper::class),
+      $container->get(ProfileSearchRunner::class),
     );
   }
 
@@ -58,30 +58,33 @@ final class SearchController extends ControllerBase {
     }
 
     $structured = $this->profileCqlMapper->structuredFromPayload($payload);
+    $result = $this->profileSearchRunner->search($payload, $limit);
 
-    $cql = $this->cqlBuilder->buildStructured(
-      $structured['or_groups'],
-      $structured['and_facets'],
-      $structured['materials'],
-    );
-    if ($cql === '' && !empty($payload['allowEmpty'])) {
-      $cql = "dk5='sk' AND term.childrenoradults = 'til voksne'";
-    }
-    if ($cql === '') {
-      return new JsonResponse([
-        'hitcount' => 0,
-        'works' => [],
-        'cql' => '',
-      ]);
-    }
-
-    $result = $this->searchClient->search($cql, $limit, $only_on_shelf);
-
-    return new JsonResponse([
+    $response = [
       'hitcount' => $result['hitcount'],
       'works' => $result['works'],
-      'cql' => $cql,
-    ]);
+      'cql' => $result['cql'],
+      'relaxed' => $result['relaxed'],
+      'relaxedMessage' => $result['relaxedMessage'],
+      'appliedProfile' => $result['appliedProfile'],
+    ];
+
+    if (!empty($payload['materialHints'])) {
+      try {
+        $response['materialHits'] = $this->materialSearchHelper->hitCountsPerMaterial(
+          $structured['or_groups'],
+          $structured['and_facets'],
+          $only_on_shelf,
+        );
+      }
+      catch (\Throwable $exception) {
+        $this->getLogger('eonext_boggenerator')->warning('Material hit hints failed: @message', [
+          '@message' => $exception->getMessage(),
+        ]);
+      }
+    }
+
+    return new JsonResponse($response);
   }
 
 }

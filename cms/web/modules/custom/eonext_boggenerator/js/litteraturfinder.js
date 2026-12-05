@@ -59,7 +59,7 @@
       .join('');
   }
 
-  function collectPayload(root) {
+  function collectPayload(root, options = {}) {
     const chip =
       root.querySelector('[data-lf-chip].lf__chip--active') ||
       root.querySelector('[data-lf-chip].is-active') ||
@@ -74,13 +74,87 @@
       materials.push(input.value);
     });
 
+    const genres = [];
+    root.querySelectorAll('[data-lf-genre]:checked').forEach((input) => {
+      genres.push(input.value);
+    });
+
     return {
-      chip: chip ? chip.getAttribute('data-chip-value') : 'til-dig',
+      chip: chip ? chip.getAttribute('data-chip-value') : '',
       sliders,
       materials,
+      genres,
       onlyOnShelf: Boolean(root.querySelector('[data-lf-only-home]')?.checked),
+      materialHints: options.materialHints === true,
       limit: 24,
     };
+  }
+
+  function showRelaxFlash(root, message) {
+    if (!message) {
+      return;
+    }
+    let flash = root.querySelector('[data-lf-flash]');
+    if (!flash) {
+      flash = document.createElement('div');
+      flash.className = 'lf__flash';
+      flash.setAttribute('data-lf-flash', '');
+      flash.setAttribute('role', 'status');
+      root.appendChild(flash);
+    }
+    flash.textContent = message;
+    flash.classList.remove('lf__flash--show');
+    window.requestAnimationFrame(() => {
+      flash.classList.add('lf__flash--show');
+    });
+    window.clearTimeout(flash.hideTimer);
+    flash.hideTimer = window.setTimeout(() => {
+      flash.classList.remove('lf__flash--show');
+    }, 4200);
+  }
+
+  function syncRelaxNote(root, message) {
+    const heading = root.querySelector('[data-lf-books-heading]');
+    let note = root.querySelector('[data-lf-relax-note]');
+    if (!message) {
+      note?.remove();
+      return;
+    }
+    if (!note && heading) {
+      note = document.createElement('p');
+      note.className = 'lf__relax-note';
+      note.setAttribute('data-lf-relax-note', '');
+      heading.insertAdjacentElement('afterend', note);
+    }
+    if (note) {
+      note.textContent = message;
+    }
+  }
+
+  function syncMaterialAvailability(root, materialHits) {
+    const inputs = [...root.querySelectorAll('[data-lf-material]')];
+    if (!inputs.length) {
+      return;
+    }
+
+    if (!materialHits || typeof materialHits !== 'object') {
+      inputs.forEach((input) => {
+        input.disabled = false;
+        input.closest('label')?.classList.remove('lf__material--disabled');
+      });
+      return;
+    }
+
+    const checked = inputs.filter((input) => input.checked);
+    inputs.forEach((input) => {
+      const key = input.value;
+      const hits = materialHits[key] ?? materialHits[key === 'e-bog' ? 'ebog' : key];
+      const noHits = typeof hits === 'number' && hits === 0;
+      const isLastChecked = input.checked && checked.length === 1;
+      const disable = noHits && !isLastChecked;
+      input.disabled = disable;
+      input.closest('label')?.classList.toggle('lf__material--disabled', disable);
+    });
   }
 
   async function runSearch(root, options = {}) {
@@ -89,7 +163,7 @@
       return;
     }
 
-    const payload = { ...collectPayload(root), ...options };
+    const payload = { ...collectPayload(root, options), ...options };
     const results =
       root.querySelector('[data-lf-results]') || root.querySelector('.lf__books-track');
 
@@ -114,6 +188,19 @@
       const data = await response.json();
       if (data.surpriseProfile) {
         applySurpriseProfile(root, data.surpriseProfile);
+      }
+      if (data.relaxed && data.appliedProfile) {
+        applyRelaxedProfile(root, data.appliedProfile);
+      }
+      try {
+        syncMaterialAvailability(root, data.materialHits);
+        syncRelaxNote(root, data.relaxedMessage || '');
+        if (data.relaxed && data.relaxedMessage) {
+          showRelaxFlash(root, data.relaxedMessage);
+        }
+      } catch (syncError) {
+        // eslint-disable-next-line no-console
+        console.error(syncError);
       }
       const tagsFromSliders = Object.values(payload.sliders || {})
         .filter((v) => v <= 33 || v >= 67)
@@ -143,6 +230,9 @@
     root.querySelectorAll('[data-lf-material]').forEach((input) => {
       input.checked = true;
     });
+    root.querySelectorAll('[data-lf-genre]').forEach((input) => {
+      input.checked = false;
+    });
     const onlyHome = root.querySelector('[data-lf-only-home]');
     if (onlyHome) {
       onlyHome.checked = false;
@@ -150,6 +240,47 @@
     root.querySelectorAll('[data-lf-chip]').forEach((chip) => {
       chip.classList.toggle('lf__chip--active', chip.getAttribute('data-chip-value') === 'til-dig');
     });
+  }
+
+  function applyRelaxedProfile(root, profile) {
+    if (!profile || typeof profile !== 'object') {
+      return;
+    }
+
+    root.querySelectorAll('[data-lf-chip]').forEach((chip) => {
+      chip.classList.toggle(
+        'lf__chip--active',
+        profile.chip !== '' && chip.getAttribute('data-chip-value') === profile.chip,
+      );
+    });
+
+    const sliderValues = profile.sliders || {};
+    root.querySelectorAll('[data-lf-slider]').forEach((input) => {
+      const key = input.getAttribute('data-lf-slider');
+      if (key && Object.prototype.hasOwnProperty.call(sliderValues, key)) {
+        input.value = String(sliderValues[key]);
+        paintRangeTrack(input);
+      }
+    });
+
+    const materials = new Set(profile.materials || []);
+    root.querySelectorAll('[data-lf-material]').forEach((input) => {
+      input.checked = materials.has(input.value);
+      input.disabled = false;
+      input.closest('label')?.classList.remove('lf__material--disabled');
+    });
+
+    const onlyHome = root.querySelector('[data-lf-only-home]');
+    if (onlyHome) {
+      onlyHome.checked = Boolean(profile.onlyOnShelf);
+    }
+
+    if (Array.isArray(profile.genres)) {
+      const genres = new Set(profile.genres);
+      root.querySelectorAll('[data-lf-genre]').forEach((input) => {
+        input.checked = genres.has(input.value);
+      });
+    }
   }
 
   function applySurpriseProfile(root, profile) {
@@ -260,7 +391,7 @@
           chip.addEventListener('click', () => {
             root.querySelectorAll('[data-lf-chip]').forEach((el) => el.classList.remove('lf__chip--active'));
             chip.classList.add('lf__chip--active');
-            runSearch(root);
+            runSearch(root, { materialHints: true });
           });
         });
 
@@ -270,10 +401,25 @@
           }
           paintRangeTrack(input);
           input.addEventListener('input', () => paintRangeTrack(input));
+          input.addEventListener('change', () => runSearch(root, { materialHints: false }));
+        });
+
+        root.querySelectorAll('[data-lf-genre]').forEach((input) => {
           input.addEventListener('change', () => runSearch(root));
         });
 
-        root.querySelectorAll('[data-lf-material], [data-lf-only-home]').forEach((input) => {
+        root.querySelectorAll('[data-lf-material]').forEach((input) => {
+          input.addEventListener('change', () => {
+            const checked = root.querySelectorAll('[data-lf-material]:checked');
+            if (checked.length === 0) {
+              input.checked = true;
+              return;
+            }
+            runSearch(root, { materialHints: true });
+          });
+        });
+
+        root.querySelectorAll('[data-lf-only-home]').forEach((input) => {
           input.addEventListener('change', () => runSearch(root));
         });
 

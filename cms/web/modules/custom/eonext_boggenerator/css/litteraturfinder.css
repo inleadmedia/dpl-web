@@ -76,6 +76,37 @@
   margin: 0 0 1rem;
 }
 
+.lf__relax-note {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--lf-muted);
+  line-height: 1.4;
+}
+
+.lf__flash {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 50;
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  background: var(--lf-ink);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  box-shadow: 0 12px 32px rgba(45, 79, 67, 0.28);
+  transform: translateX(-50%) translateY(0.75rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.lf__flash--show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .lf__books-track {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
@@ -262,7 +293,7 @@
 }
 
 .lf__slider-cap-label {
-  font-size: 0.5rem;
+  font-size: 0.65rem;
   color: var(--lf-muted);
   line-height: 1.15;
   max-width: 3.25rem;
@@ -270,8 +301,8 @@
 
 .lf__icon {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   color: var(--lf-ink);
 }
@@ -292,7 +323,15 @@
   width: 100%;
   min-width: 0;
   grid-column: 2;
-  height: 3px;
+  height: 2rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.eonext-boggenerator-root .lf__range::-webkit-slider-runnable-track,
+.lf__range::-webkit-slider-runnable-track {
+  height: 8px;
   border-radius: 999px;
   background: linear-gradient(
     to right,
@@ -301,14 +340,14 @@
     var(--lf-track) var(--lf-range-pct, 50%),
     var(--lf-track) 100%
   );
-  cursor: pointer;
 }
 
 .eonext-boggenerator-root .lf__range::-webkit-slider-thumb,
 .lf__range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 10px;
-  height: 10px;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
   border-radius: 50%;
   background: var(--lf-ink);
   border: 2px solid #fff;
@@ -317,8 +356,8 @@
 
 .eonext-boggenerator-root .lf__range::-moz-range-thumb,
 .lf__range::-moz-range-thumb {
-  width: 10px;
-  height: 10px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--lf-ink);
   border: 2px solid #fff;
@@ -327,9 +366,15 @@
 
 .eonext-boggenerator-root .lf__range::-moz-range-track,
 .lf__range::-moz-range-track {
-  height: 3px;
+  height: 8px;
   border-radius: 999px;
-  background: var(--lf-track);
+  background: linear-gradient(
+    to right,
+    var(--lf-ink) 0%,
+    var(--lf-ink) var(--lf-range-pct, 50%),
+    var(--lf-track) var(--lf-range-pct, 50%),
+    var(--lf-track) 100%
+  );
 }
 
 .lf__materials {
@@ -346,6 +391,18 @@
   width: 100%;
   font-weight: 600;
   margin-bottom: 0.35rem;
+}
+
+.lf__materials-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--lf-muted);
+  line-height: 1.35;
+}
+
+.lf__material--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .eonext-boggenerator-root .lf__materials input[type='checkbox'],

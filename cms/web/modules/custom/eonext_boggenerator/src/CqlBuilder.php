@@ -39,8 +39,10 @@ final class CqlBuilder {
    *   Single facets ANDed onto the query.
    * @param string[] $materials
    *   Material types ORed together.
+   * @param string[] $genres
+   *   Main genres ORed together.
    */
-  public function buildStructured(array $or_groups, array $and_facets, array $materials): string {
+  public function buildStructured(array $or_groups, array $and_facets, array $materials, array $genres = []): string {
     $parts = [];
 
     foreach ($or_groups as $group) {
@@ -78,6 +80,21 @@ final class CqlBuilder {
     }
     elseif (count($material_parts) > 1) {
       $parts[] = '(' . implode(' OR ', $material_parts) . ')';
+    }
+
+    $genre_parts = [];
+    foreach ($genres as $genre) {
+      $genre = trim($genre);
+      if ($genre === '') {
+        continue;
+      }
+      $genre_parts[] = "phrase.genreandform='" . str_replace("'", "''", $genre) . "'";
+    }
+    if (count($genre_parts) === 1) {
+      $parts[] = $genre_parts[0];
+    }
+    elseif (count($genre_parts) > 1) {
+      $parts[] = '(' . implode(' OR ', $genre_parts) . ')';
     }
 
     if ($parts === []) {

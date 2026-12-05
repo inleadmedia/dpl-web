@@ -18,6 +18,10 @@ services:
 
   Drupal\eonext_boggenerator\SurpriseSearchRunner: {}
 
+  Drupal\eonext_boggenerator\ProfileSearchRunner: {}
+
+  Drupal\eonext_boggenerator\MaterialSearchHelper: {}
+
   Drupal\eonext_boggenerator\FbiSearchClient:
     arguments:
       $logger: '@logger.channel.eonext_boggenerator'

@@ -186,6 +186,35 @@ final class ProfileCqlMapper {
    *
    * @return string[]
    */
+  public function genresFromPayload(array $payload): array {
+    $allowed = [
+      'krimi',
+      'spænding',
+      'kærlighed',
+      'fantasy',
+      'science fiction',
+      'historisk',
+      'gys',
+      'humor',
+    ];
+    $genres = [];
+    foreach ($payload['genres'] ?? [] as $genre) {
+      if (!is_string($genre)) {
+        continue;
+      }
+      $genre = mb_strtolower(trim($genre));
+      if (in_array($genre, $allowed, TRUE)) {
+        $genres[] = $genre;
+      }
+    }
+    return array_values(array_unique($genres));
+  }
+
+  /**
+   * @param array<string, mixed> $payload
+   *
+   * @return string[]
+   */
   public function materialsFromPayload(array $payload): array {
     $materials = [];
     foreach ($payload['materials'] ?? [] as $material) {
@@ -201,6 +230,33 @@ final class ProfileCqlMapper {
     }
 
     return array_values(array_unique($materials));
+  }
+
+  /**
+   * Slider extremes that became AND facets, in payload order.
+   *
+   * @param array<string, mixed> $payload
+   *
+   * @return array<int, array{key: string, position: int, term: string}>
+   */
+  public function orderedSliderFacets(array $payload): array {
+    $facets = [];
+    foreach ($payload['sliders'] ?? [] as $key => $position) {
+      if (!is_string($key)) {
+        continue;
+      }
+      $position = (int) $position;
+      $term = $this->pickSliderValue($key, $position);
+      if ($term === '') {
+        continue;
+      }
+      $facets[] = [
+        'key' => $key,
+        'position' => $position,
+        'term' => $term,
+      ];
+    }
+    return $facets;
   }
 
   /**

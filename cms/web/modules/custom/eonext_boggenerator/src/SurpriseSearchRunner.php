@@ -44,6 +44,7 @@ final class SurpriseSearchRunner {
         $plan['or_groups'],
         $plan['and_facets'],
         $plan['materials'],
+        $this->profileCqlMapper->genresFromPayload($payload),
       );
       if ($cql === '') {
         continue;
