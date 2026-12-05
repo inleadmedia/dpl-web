@@ -187,27 +187,18 @@ final class ProfileCqlMapper {
    * @return string[]
    */
   public function genresFromPayload(array $payload): array {
-    $allowed = [
-      'krimi',
-      'spænding',
-      'kærlighed',
-      'fantasy',
-      'science fiction',
-      'historisk',
-      'gys',
-      'humor',
-    ];
     $genres = [];
     foreach ($payload['genres'] ?? [] as $genre) {
       if (!is_string($genre)) {
         continue;
       }
-      $genre = mb_strtolower(trim($genre));
-      if (in_array($genre, $allowed, TRUE)) {
-        $genres[] = $genre;
+      $genre = trim($genre);
+      if ($genre === '' || !preg_match('/^[\p{L}\p{N}][\p{L}\p{N} \-]{0,79}$/u', $genre)) {
+        continue;
       }
+      $genres[] = $genre;
     }
-    return array_values(array_unique($genres));
+    return array_slice(array_values(array_unique($genres)), 0, 5);
   }
 
   /**

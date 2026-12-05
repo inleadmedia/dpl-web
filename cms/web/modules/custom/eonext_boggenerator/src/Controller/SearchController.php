@@ -54,6 +54,7 @@ final class SearchController extends ControllerBase {
         'works' => $result['works'],
         'cql' => $result['cql'],
         'surpriseProfile' => $result['surpriseProfile'],
+        'resultGenres' => $result['resultGenres'] ?? [],
       ]);
     }
 
@@ -67,6 +68,7 @@ final class SearchController extends ControllerBase {
       'relaxed' => $result['relaxed'],
       'relaxedMessage' => $result['relaxedMessage'],
       'appliedProfile' => $result['appliedProfile'],
+      'resultGenres' => $result['resultGenres'],
     ];
 
     if (!empty($payload['materialHints'])) {

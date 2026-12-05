@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Drupal\eonext_boggenerator;
 
 use Drupal\Core\Extension\ModuleExtensionList;
-use Drupal\Core\Render\Markup;
 
 /**
  * Builds the boggenerator render array.

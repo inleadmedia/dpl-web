@@ -50,6 +50,7 @@ final class ProfileSearchRunner {
       'relaxed' => FALSE,
       'relaxedMessage' => NULL,
       'appliedProfile' => NULL,
+      'resultGenres' => [],
     ];
 
     $last = $empty;
@@ -68,9 +69,11 @@ final class ProfileSearchRunner {
         'relaxed' => $relaxed,
         'relaxedMessage' => $plan['message'],
         'appliedProfile' => $relaxed ? $this->appliedProfile($payload, $plan) : NULL,
+        'resultGenres' => [],
       ];
 
       if ($result['hitcount'] > 0 && $result['works'] !== []) {
+        $last['resultGenres'] = $this->searchClient->topGenres($cql);
         return $last;
       }
     }

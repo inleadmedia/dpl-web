@@ -113,6 +113,33 @@
     }, 4200);
   }
 
+  function genreLabel(value) {
+    return String(value).replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toUpperCase());
+  }
+
+  function renderResultGenres(root, genres) {
+    const fieldset = root.querySelector('[data-lf-genres]');
+    if (!fieldset || !Array.isArray(genres)) {
+      return;
+    }
+    const selected = new Set(
+      [...root.querySelectorAll('[data-lf-genre]:checked')].map((input) => input.value),
+    );
+    const legend = document.createElement('legend');
+    legend.textContent = 'Genre';
+    fieldset.replaceChildren(legend);
+    genres.forEach((genre) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.setAttribute('data-lf-genre', '');
+      input.value = genre;
+      input.checked = selected.has(genre);
+      label.append(input, document.createTextNode(` ${genreLabel(genre)}`));
+      fieldset.appendChild(label);
+    });
+  }
+
   function syncRelaxNote(root, message) {
     const heading = root.querySelector('[data-lf-books-heading]');
     let note = root.querySelector('[data-lf-relax-note]');
@@ -195,6 +222,7 @@
       try {
         syncMaterialAvailability(root, data.materialHits);
         syncRelaxNote(root, data.relaxedMessage || '');
+        renderResultGenres(root, data.resultGenres);
         if (data.relaxed && data.relaxedMessage) {
           showRelaxFlash(root, data.relaxedMessage);
         }
@@ -404,8 +432,11 @@
           input.addEventListener('change', () => runSearch(root, { materialHints: false }));
         });
 
-        root.querySelectorAll('[data-lf-genre]').forEach((input) => {
-          input.addEventListener('change', () => runSearch(root));
+        root.addEventListener('change', (event) => {
+          const target = event.target;
+          if (target instanceof HTMLInputElement && target.hasAttribute('data-lf-genre')) {
+            runSearch(root);
+          }
         });
 
         root.querySelectorAll('[data-lf-material]').forEach((input) => {

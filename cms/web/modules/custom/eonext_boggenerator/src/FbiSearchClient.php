@@ -16,6 +16,21 @@ use Psr\Log\LoggerInterface;
  */
 final class FbiSearchClient {
 
+  private const GENRE_QUERY = <<<'GRAPHQL'
+    query BoggeneratorGenres(
+      $cql: String!
+      $filters: ComplexSearchFiltersInput!
+      $facets: ComplexSearchFacetsInput!
+    ) {
+      complexSearch(cql: $cql, filters: $filters, facets: $facets) {
+        facets {
+          name
+          values { key score }
+        }
+      }
+    }
+    GRAPHQL;
+
   private const QUERY = <<<'GRAPHQL'
     query BoggeneratorComplexSearch(
       $cql: String!
@@ -56,6 +71,50 @@ final class FbiSearchClient {
   ) {}
 
   /**
+   * Highest-scoring genreandform values inside a result set.
+   *
+   * @return string[]
+   */
+  public function topGenres(string $cql, int $limit = 5): array {
+    $limit = max(1, min(20, $limit));
+    if ($cql === '') {
+      return [];
+    }
+    try {
+      $payload = $this->postGraphQl(self::GENRE_QUERY, [
+        'cql' => $cql,
+        'filters' => ['branchId' => $this->getSearchBranchIds()],
+        'facets' => [
+          'facetLimit' => $limit,
+          'facets' => ['GENREANDFORM'],
+        ],
+      ]);
+    }
+    catch (\Throwable $exception) {
+      $this->logger->error('Boggenerator genre facet failed: @message', [
+        '@message' => $exception->getMessage(),
+      ]);
+      return [];
+    }
+
+    $genres = [];
+    foreach ($payload['data']['complexSearch']['facets'] ?? [] as $facet) {
+      $name = (string) ($facet['name'] ?? '');
+      if ($name !== '' && !str_contains(strtolower($name), 'genreandform')) {
+        continue;
+      }
+      foreach ($facet['values'] ?? [] as $value) {
+        $key = trim((string) ($value['key'] ?? ''));
+        if ($key !== '') {
+          $genres[] = $key;
+        }
+      }
+    }
+
+    return array_slice(array_values(array_unique($genres)), 0, $limit);
+  }
+
+  /**
    * @return array{hitcount: int, works: array<int, array<string, mixed>>}
    */
   public function search(string $cql, int $limit = 100, bool $only_on_shelf = FALSE): array {
@@ -76,22 +135,7 @@ final class FbiSearchClient {
     ];
 
     try {
-      $response = $this->httpClient->request('POST', $this->fbi->getServiceUrl('local'), [
-        'headers' => [
-          'Content-Type' => 'application/json',
-          'Authorization' => 'Bearer ' . ($this->tokenHandler->getToken()?->token ?? ''),
-        ],
-        'json' => [
-          'query' => self::QUERY,
-          'variables' => $variables,
-        ],
-        'timeout' => 30,
-      ]);
-
-      $payload = json_decode((string) $response->getBody(), TRUE, flags: JSON_THROW_ON_ERROR);
-      if (!empty($payload['errors'])) {
-        throw new \RuntimeException((string) ($payload['errors'][0]['message'] ?? 'Unknown FBI error'));
-      }
+      $payload = $this->postGraphQl(self::QUERY, $variables);
 
       $hitcount = (int) ($payload['data']['complexSearch']['hitcount'] ?? 0);
       $works_raw = $payload['data']['complexSearch']['works'] ?? [];
@@ -115,6 +159,35 @@ final class FbiSearchClient {
 
       return ['hitcount' => 0, 'works' => []];
     }
+  }
+
+  /**
+   * @param array<string, mixed> $variables
+   *
+   * @return array<string, mixed>
+   */
+  private function postGraphQl(string $query, array $variables): array {
+    $response = $this->httpClient->request('POST', $this->fbi->getServiceUrl('local'), [
+      'headers' => [
+        'Content-Type' => 'application/json',
+        'Authorization' => 'Bearer ' . ($this->tokenHandler->getToken()?->token ?? ''),
+      ],
+      'json' => [
+        'query' => $query,
+        'variables' => $variables,
+      ],
+      'timeout' => 30,
+    ]);
+
+    $payload = json_decode((string) $response->getBody(), TRUE, flags: JSON_THROW_ON_ERROR);
+    if (!is_array($payload)) {
+      throw new \RuntimeException('Unexpected FBI response');
+    }
+    if (!empty($payload['errors'])) {
+      throw new \RuntimeException((string) ($payload['errors'][0]['message'] ?? 'Unknown FBI error'));
+    }
+
+    return $payload;
   }
 
   /**

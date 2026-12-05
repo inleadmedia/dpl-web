@@ -59,6 +59,7 @@ final class SurpriseSearchRunner {
       ];
 
       if ($result['hitcount'] > 0 && $result['works'] !== []) {
+        $last['resultGenres'] = $this->searchClient->topGenres($cql);
         return $last;
       }
     }
@@ -71,6 +72,7 @@ final class SurpriseSearchRunner {
           'works' => $fallback['works'],
           'cql' => $last['cql'],
           'surpriseProfile' => $last['surpriseProfile'],
+          'resultGenres' => $this->searchClient->topGenres($last['cql']),
         ];
       }
     }
