@@ -1,12 +1,15 @@
 import {
+  publizonLoanFactory,
   publizonLoanStatusFactory,
   publizonLoanListFactory,
   publizonProductFactory
 } from "../../factories/publizon/publizon.factory";
 import {
+  ApiResponseCode,
   ContentLoanStatusEnum,
   FileExtensionType,
-  IdentifierTypeEnum
+  IdentifierTypeEnum,
+  Loan
 } from "../../../src/core/publizon/model";
 import { PUBLIZON_PRODUCT_TYPE } from "../../../src/core/publizon/productType";
 
@@ -61,6 +64,35 @@ export const givenUserHasLoanedEbook = (options?: {
       }
     })
   }).as("publizonUserLoansWithLoan");
+};
+
+/** Given: borrowing an e-material from Publizon succeeds. */
+export const givenPublizonCreatesLoan = (orderId: string) => {
+  cy.intercept("POST", "**/v1/user/loans/**", {
+    statusCode: 200,
+    body: { orderId, code: ApiResponseCode.NUMBER_101, message: "OK" }
+  }).as("publizonCreateLoan");
+};
+
+/**
+ * Given: the Publizon twin of `givenTheBiblioLoanListLags` - the loan the
+ * user just made only appears on the next answer, and that answer is slow.
+ */
+export const givenThePublizonLoanListLags = (loan: Partial<Loan>) => {
+  const borrowedLoan = { ...publizonLoanFactory.build().loan, ...loan };
+
+  cy.intercept("GET", "**/v1/user/loans**", {
+    statusCode: 200,
+    delay: 500,
+    body: publizonLoanListFactory.build({ loans: [borrowedLoan] })
+  }).as("publizonUserLoansLagging");
+
+  // Registered last so it answers first, and only once: the page's own
+  // look-up, from before the loan existed.
+  cy.intercept(
+    { method: "GET", url: "**/v1/user/loans**", times: 1 },
+    { statusCode: 200, body: publizonLoanListFactory.build({ loans: [] }) }
+  ).as("publizonUserLoansBeforeLoan");
 };
 
 type DigitalLoanOverrides = {
@@ -201,53 +233,3 @@ export const givenUserHasDigitalPodcastLoan = (
     totalEbookLoans: 0,
     totalAudioLoans: 1
   });
-
-/**
- * Given: User has a reserved e-book
- * Sets up intercepts to simulate an e-book that's reserved by the user
- */
-export const givenUserHasReservedEbook = (options?: {
-  identifier?: string;
-}) => {
-  const identifier = options?.identifier || "9788702441000";
-
-  cy.intercept("GET", "**/v1/loanstatus/**", {
-    statusCode: 200,
-    body: publizonLoanStatusFactory.build({
-      loanStatus: ContentLoanStatusEnum.NUMBER_2, // Reserved
-      identifier
-    })
-  }).as("publizonLoanStatusReserved");
-};
-
-/**
- * Given: E-book is available to loan
- * Sets up intercepts to simulate an e-book that can be loaned
- */
-export const givenEbookIsAvailable = (options?: { identifier?: string }) => {
-  const identifier = options?.identifier || "9788702441000";
-
-  cy.intercept("GET", "**/v1/loanstatus/**", {
-    statusCode: 200,
-    body: publizonLoanStatusFactory.build({
-      loanStatus: ContentLoanStatusEnum.NUMBER_4, // Available
-      identifier
-    })
-  }).as("publizonLoanStatusAvailable");
-};
-
-/**
- * Given: E-book is unavailable
- * Sets up intercepts to simulate an e-book that cannot be loaned
- */
-export const givenEbookIsUnavailable = (options?: { identifier?: string }) => {
-  const identifier = options?.identifier || "9788702441000";
-
-  cy.intercept("GET", "**/v1/loanstatus/**", {
-    statusCode: 200,
-    body: publizonLoanStatusFactory.build({
-      loanStatus: ContentLoanStatusEnum.NUMBER_3, // Unavailable
-      identifier
-    })
-  }).as("publizonLoanStatusUnavailable");
-};

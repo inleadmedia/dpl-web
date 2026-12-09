@@ -1,4 +1,6 @@
+import type { SearchFiltersInput } from "../../dbc-gateway/generated/graphql";
 import { WorkId } from "../types/ids";
+import { requestPatronLogin } from "../../unilogin-user";
 
 export const getCurrentLocation = () => String(window.location);
 
@@ -134,32 +136,30 @@ export const constructSearchUrl = (searchUrl: URL, q: string, branchId?: string)
     branchId
   });
 
-export const constructCreatorSearchUrl = (searchUrl: URL, creator: string) =>
+export const constructFacetSearchUrl = (
+  searchUrl: URL,
+  facetName: keyof SearchFiltersInput,
+  facetValue: string
+) =>
   constructSearchUrlWithFacets({
     searchUrl,
     q: "*",
-    facets: [{ facetName: "creators", selectedValues: [creator.toLowerCase()] }]
+    facets: [{ facetName, selectedValues: [facetValue.toLowerCase()] }]
   });
+
+export const constructCreatorSearchUrl = (searchUrl: URL, creator: string) =>
+  constructFacetSearchUrl(searchUrl, "creators", creator);
 
 export const constructSubjectSearchUrl = (searchUrl: URL, subject: string) =>
-  constructSearchUrlWithFacets({
-    searchUrl,
-    q: "*",
-    facets: [{ facetName: "subjects", selectedValues: [subject.toLowerCase()] }]
-  });
+  constructFacetSearchUrl(searchUrl, "subjects", subject);
 
 export const constructDK5SearchUrl = (searchUrl: URL, dk5: string) =>
-  constructSearchUrlWithFacets({
-    searchUrl,
-    q: "*",
-    facets: [{ facetName: "dk5", selectedValues: [dk5.toLowerCase()] }]
-  });
+  constructFacetSearchUrl(searchUrl, "dk5", dk5);
 
-export const constructAdvancedSearchUrl = (advancedSearchUrl: URL, q: string, branchId?: string) =>
-  appendQueryParametersToUrl(advancedSearchUrl, {
-    advancedSearchCql: q,
-    branchId
-  });
+export const constructGenreAndFormSearchUrl = (
+  searchUrl: URL,
+  genreAndForm: string
+) => constructFacetSearchUrl(searchUrl, "genreAndForm", genreAndForm);
 
 // Type for facet state in URL (matches search-result-v2 format)
 type FacetUrlState = {
@@ -182,14 +182,6 @@ export const constructSearchUrlWithFacets = (args: {
     processedUrl.searchParams.set("facets", JSON.stringify(facets));
   }
   return processedUrl;
-};
-
-export const constructAdvancedSearchSubjectUrl = (
-  advancedSearchUrl: URL,
-  subject: string
-) => {
-  const filters = JSON.stringify([{ term: "term.subject", query: subject }]);
-  return new URL(`${advancedSearchUrl}?filters=${filters}&view=results`);
 };
 
 /**
@@ -242,10 +234,14 @@ export function redirectToLoginAndBack({
   const redirectUrl = appendQueryParametersToUrl(authUrl, {
     "current-path": localPathToReturnTo
   });
-  if (trackingFunction) {
-    trackingFunction().then(() => redirectTo(redirectUrl));
-  }
-  redirectTo(redirectUrl);
+  // A Unilogin student is asked first, since a patron login logs the student
+  // out.
+  requestPatronLogin(() => {
+    if (trackingFunction) {
+      trackingFunction().then(() => redirectTo(redirectUrl));
+    }
+    redirectTo(redirectUrl);
+  });
 }
 
 // Checks whether a valid URL can be made out of a given string.

@@ -8,12 +8,6 @@ dotenv: [".task.env"]
 interval: 500ms
 
 env:
-  # The containers must run as the host user or the repo fills up with files
-  # you cannot edit. From the host, so a new checkout needs no setup. See
-  # docker-compose.yml for why the group is not set the same way.
-  UID:
-    sh: id -u
-
   # Everything this Taskfile runs is dev or CI, where /app is bind-mounted
   # over the image content. Make every docker compose command — explicit
   # builds and implicit ones during up/run alike — skip the baked-in
@@ -21,9 +15,9 @@ env:
   SKIP_BAKED_IN_BUILDS: "true"
 
 includes:
-  translations: ./task/Taskfile.translations.yml
-  lagoon: ./task/Taskfile.lagoon.yml
-  database-snapshot: ./task/Taskfile.database-snapshot.yml
+  translations: ./taskfiles/Taskfile.translations.yml
+  lagoon: ./taskfiles/Taskfile.lagoon.yml
+  database-snapshot: ./taskfiles/Taskfile.database-snapshot.yml
 
 vars:
   # Docker image registry.
@@ -133,8 +127,8 @@ tasks:
       - task dev:cli -- php vendor/bin/twig-cs-fixer lint --fix
       - task dev:cli -- php vendor/bin/phpstan
       - task dev:cli -- corepack pnpm install --frozen-lockfile
-      - task dev:cli -- corepack pnpm exec eslint web -c eslint.config.mjs --fix
-      - task dev:cli -- corepack pnpm exec eslint cypress -c cypress/eslint.config.mjs --fix
+      - task dev:cli -- corepack pnpm run lint:js:fix
+      - task dev:cli -- corepack pnpm run lint:cypress:fix
 
   dev:build:
     summary: Build docker containers
@@ -379,7 +373,7 @@ tasks:
       - task dev:bnfcli -- node dev-scripts/normalizeGraphqlSchema.js dpl-cms.bnf.graphql
 
   dev:codegen:fbi-graphql:
-    desc: Generate dpl_fbi graphQL classes (reads /schemas/graphql/dbc-fbi.fbcms-go.graphql).
+    desc: Generate dpl_fbi graphQL classes (reads /schemas/graphql/dbc-fbi.graphql).
     cmds:
       - task dev:cli -- drush sailor:codegen dpl_fbi
 
@@ -417,9 +411,12 @@ tasks:
       # dangling link.
       - task -d {{.TASKFILE_DIR}}/.. dev:dotenv:template
       - task dev:reset
+      - task dev:cli -- drush user:password $CYPRESS_DRUPAL_USERNAME $CYPRESS_DRUPAL_PASSWORD
     env:
       DOCKER_COMPOSE_FILES: "{{ .DOCKER_COMPOSE_FILES_CI }}"
       SKIP_LANGUAGE_IMPORT: "true"
+      CYPRESS_DRUPAL_USERNAME: admin
+      CYPRESS_DRUPAL_PASSWORD: admin
 
   ci:reset:clean:
     desc: Create CI setup with a clean database
@@ -450,10 +447,10 @@ tasks:
       - ci:cypress:opening-hours
       - ci:cypress:paragraphs
       - ci:cypress:campaigns
+      - ci:cypress:mobile-app
 
   ci:cypress:run:
     cmds:
-      - task dev:cli -- drush user:password $CYPRESS_DRUPAL_USERNAME $CYPRESS_DRUPAL_PASSWORD
       - task dev:cli -- drush pm:enable -y dpl_webmaster
       - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm -e CYPRESS_DRUPAL_USERNAME=$CYPRESS_DRUPAL_USERNAME -e CYPRESS_DRUPAL_PASSWORD=$CYPRESS_DRUPAL_PASSWORD cypress --spec "$SPEC_PATH"
     env:
@@ -462,6 +459,15 @@ tasks:
       CYPRESS_DRUPAL_PASSWORD: admin
       # To be overriden by the tasks that use this task.
       SPEC_PATH: ""
+
+  dev:cypress:run:
+    desc: Run Cypress test in docker. Assumes ci:reset has already run.
+    cmds:
+      - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm -e CYPRESS_DRUPAL_USERNAME=$CYPRESS_DRUPAL_USERNAME -e CYPRESS_DRUPAL_PASSWORD=$CYPRESS_DRUPAL_PASSWORD cypress --spec "{{ .CLI_ARGS }}"
+    env:
+      DOCKER_COMPOSE_FILES: "{{ .DOCKER_COMPOSE_FILES_CI }}"
+      CYPRESS_DRUPAL_USERNAME: admin
+      CYPRESS_DRUPAL_PASSWORD: admin
 
   ci:cypress:unmapped:
     desc: Run Cypress functional tests
@@ -530,19 +536,25 @@ tasks:
     env:
       SPEC_PATH: "cypress/e2e/events/*.ts"
 
+  # The mobile app API tests assert on the endpoints the BFF behind the mobile
+  # apps reads, so a change that would break the apps fails here.
+  ci:cypress:mobile-app:
+    desc: Run Cypress tests for the endpoints the mobile apps use.
+    cmds:
+      - task ci:cypress:run
+    env:
+      SPEC_PATH: "cypress/e2e/mobile-app/*.ts"
+
   ci:cypress:local:
     desc: Run Cypress functional tests locally
     deps: [ci:wiremock:create-mappings, ci:local]
     cmds:
       - pnpm install --frozen-lockfile
-      - task dev:cli -- drush user:password $CYPRESS_DRUPAL_USERNAME $CYPRESS_DRUPAL_PASSWORD
       - pnpm exec cypress open
     env:
       DOCKER_COMPOSE_FILES: "{{ .DOCKER_COMPOSE_FILES_CI }}"
       CYPRESS_BASE_URL: http://localhost:{{ .CYPRESS_BASE_PORT }}
       CYPRESS_WIREMOCK_URL: "{{ .CYPRESS_WIREMOCK_LOCAL }}"
-      CYPRESS_DRUPAL_USERNAME: admin
-      CYPRESS_DRUPAL_PASSWORD: admin
 
   ci:pa11y:
     desc: Run Pa11y to test accessiblity
@@ -565,18 +577,18 @@ tasks:
     desc: Run Lighthouse to test performance
     deps: [ci:wiremock:create-mappings]
     cmds:
-      - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm node-chrome pnpm dlx lhci autorun
+      - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm node-chrome pnpm exec lhci autorun
 
   ci:openapi:validate:
     desc: Validate the Drupal OpenAPI specification
     cmds:
-      - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm node-chrome pnpm dlx swagger-cli validate http://varnish:8080/openapi/rest?_format=json&language=en
+      - docker compose {{ .DOCKER_COMPOSE_FILES_CI }} run --rm node-chrome pnpm exec swagger-cli validate http://varnish:8080/openapi/rest?_format=json&language=en
 
   ci:openapi:download:
     desc: Download the Drupal OpenAPI specification from the running local site to the local filesystem
     cmds:
       - task dev:cli -- curl "http://varnish:8080/openapi/rest?_format=json&language=en" -o openapi.tmp
-      - task -d .. dev:cli -- sh -c "cd cms && corepack pnpm dlx jsome -r < openapi.tmp > openapi.json"
+      - task -d .. dev:cli -- sh -c "cd cms && corepack pnpm exec jsome -r < openapi.tmp > openapi.json"
       - rm -f openapi.tmp
 
   ci:shellcheck:
@@ -587,7 +599,9 @@ tasks:
   source:build:
     summary: Build core source image.
     cmds:
-      - docker build -f {{ .LAGOON_DIR }}/cli.dockerfile --tag dpl-cms-cli:0.0.0 ..
+      # Passed without a value so docker reads WEDOBOOKS_NPM_TOKEN from the
+      # environment instead of the command line.
+      - docker build -f {{ .LAGOON_DIR }}/cli.dockerfile --build-arg WEDOBOOKS_NPM_TOKEN --tag dpl-cms-cli:0.0.0 ..
       - docker build -f {{ .LAGOON_DIR }}/source.dockerfile --tag {{ .RELEASE_FULL_NAME }} ..
 
   source:push:

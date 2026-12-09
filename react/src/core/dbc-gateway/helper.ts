@@ -47,8 +47,6 @@ export const getQueryUrlFromContext = (
   return resolveBaseUrl(queryName as string);
 };
 
-export default {};
-
 /* ********************************* Vitest Section  ********************************* */
 if (import.meta.vitest) {
   const { describe, expect, it } = import.meta.vitest;
@@ -93,7 +91,7 @@ if (import.meta.vitest) {
       expect(resolveBaseUrl("suggestionsFromQueryString")).toEqual(
         "i-am-fbi-local-url"
       );
-      expect(resolveBaseUrl("getInfomedia")).toEqual("i-am-fbi-global-url");
+      expect(resolveBaseUrl("getRetriever")).toEqual("i-am-fbi-global-url");
       expect(
         resolveBaseUrl("getManifestationViaBestRepresentationByFaust")
       ).toEqual("i-am-fbi-global-url");

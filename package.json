@@ -5,10 +5,10 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "onFail": "error",
-      "version": "^24.15.0"
+      "onFail": "warn",
+      "version": "^24.22.1"
     }
   },
   "private": true,
-  "packageManager": "pnpm@10.34.4"
+  "packageManager": "pnpm@11.26.0"
 }

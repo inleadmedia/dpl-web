@@ -5,8 +5,10 @@ namespace Drupal\dpl_app\Plugin\GraphQL\DataProducer;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Url;
 use Drupal\dpl_fees\DplFeesSettings;
+use Drupal\graphql\GraphQL\Execution\FieldContext;
 use Drupal\graphql\Plugin\GraphQL\DataProducer\DataProducerPluginBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use function Safe\preg_match;
 
 /**
  * Gets fees and payment info for the app.
@@ -61,36 +63,44 @@ class AppFeesAndPaymentInfoProducer extends DataProducerPluginBase implements Co
   /**
    * Resolves the app fees and payment info.
    *
+   * @param \Drupal\graphql\GraphQL\Execution\FieldContext $field_context
+   *   The field context for adding cache metadata.
+   *
    * @return array{feesAndReplacementCostsUrl: ?string, paymentSiteUrl: ?string,
    *   paymentSiteButtonLabel: ?string}
    *   The fees and payment info.
    */
-  public function resolve(): array {
-    // This is basically a thin wrapper around a text input, so no guarantees
-    // about it's format. We'll support internal paths starting with slash and
-    // assume any other non-empty value is a valid URL (which is not guaranteed,
-    // but what can we do?).
-    $feesUrl = NULL;
-
-    $url = $this->feesSettings->getFeesAndReplacementCostsUrl();
-    if (!empty($url)) {
-      try {
-        if (str_starts_with($url, '/')) {
-          $feesUrl = Url::fromUserInput($url)->setAbsolute()->toString();
-        }
-
-        $feesUrl = $url;
-      }
-      catch (\Exception $e) {
-        // Do nothing.
-      }
-    }
+  public function resolve(FieldContext $field_context): array {
+    $field_context->addCacheableDependency($this->feesSettings);
 
     return [
-      'feesAndReplacementCostsUrl' => $feesUrl,
-      'paymentSiteUrl' => $this->feesSettings->getPaymentSiteUrl(),
+      'feesAndReplacementCostsUrl' => $this->ensureAbsoluteUrl($this->feesSettings->getFeesAndReplacementCostsUrl()),
+      'paymentSiteUrl' => $this->ensureAbsoluteUrl($this->feesSettings->getPaymentSiteUrl()),
       'paymentSiteButtonLabel' => $this->feesSettings->getFeeListConfig()['paymentSiteButtonLabel'] ?? '',
     ];
+  }
+
+  /**
+   * Ensure string is an absolute URL.
+   */
+  protected function ensureAbsoluteUrl(?string $url): ?string {
+    if (empty($url)) {
+      return NULL;
+    }
+
+    try {
+      if (preg_match('/^https?:/', $url)) {
+        return $url;
+      }
+      elseif (str_starts_with($url, '/')) {
+        return Url::fromUserInput($url)->setAbsolute()->toString();
+      }
+    }
+    catch (\Exception $e) {
+      // Do nothing.
+    }
+
+    return NULL;
   }
 
 }

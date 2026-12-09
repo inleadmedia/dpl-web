@@ -73,38 +73,17 @@ source code.
 
 ## Usage
 
-The project is available in two ways and should be consumed accordingly:
+The design system is a workspace package inside this monorepo. It is not
+published to any registry, so there is nothing to install or authenticate
+against — `pnpm install` from the repository root links it into the projects
+that depend on it.
 
-1. As package in the local npm registry for this repository
-2. As a `dist.zip` file attached to a release for this repository
-
-Both releases contain the built assets of the project: JavaScript files, CSS
-styles and icons.
+The built assets — JavaScript files, CSS styles and icons — land in `build/`
+after `task dev:design-system:build`. That directory is the public API;
+consumers import paths like `…/build/css/base.css`.
 
 You can find the HTML output for a given story under the HTML tab inside
 storybook.
-
-### NPM package
-
-[The GitHub NPM package registry requires authentication if you are to access
-packages there](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-with-a-personal-access-token).
-
-Consequently, if you want to use the design system as an NPM package or if you
-use a project that depends on the design system as an NPM package you must
-authenticate:
-
-1. [Create a GitHub token with the required scopes: `repo` and `read:packages`](https://github.com/settings/tokens/new?description=npm&scopes=repo,read:packages)
-2. Run `npm login --registry=https://npm.pkg.github.com`
-3. Enter the following information:
-
-```shell
-> Username: [Your GitHub username]
-> Password: [Your GitHub token]
-> Email: [An email address used with your GitHub account]
-```
-
-Note that you will need to reauthenticate when your personal access token
-expires.
 
 ## Deployment and releases
 
@@ -133,6 +112,62 @@ pnpm run storybook
 
 When storybook is ready it automatically opens up in a browser with the
 interface ready to use.
+
+## Argos
+
+Argos runs visual tests alongside Chromatic while we evaluate it. Pushes to
+`main`, `develop` and `release/*`, and pull requests changing the design
+system, screenshot every story at 400px and 1200px. The screenshots are
+uploaded to the `dpl-web` project in Argos under the build name
+`design-system`.
+
+Argos compares them with the build of the base branch and reports the result
+as the `argos/design-system` status. Follow its link to review changes;
+reviewing requires membership of the Argos team. Approve the changes your pull
+request explains, and **Ignore** the ones it cannot explain: Argos then hides
+that change on later builds, and the ignored changes show how much noise Argos
+produces. Share causes worth knowing in Zulip. The Storybook build is
+published as a preview, linked from Argos' comment on the pull request.
+
+Pull requests from forks get no Argos build, as they cannot access the token.
+To get one, push the branch to this repository.
+
+Stories may only load files the Storybook serves itself, such as images in
+`public/images/`. Anything else makes their screenshots depend on another
+server, so the capture blocks it and fails the story with the URLs it
+requested. Exceptions go, each with its reason, in
+`.storybook/external-requests.js`.
+
+Tag a story `skip-ui-tests` to leave it out of the screenshots. Use it only for
+stories that cannot be screenshotted reliably at all: an untagged story with
+content that breaks the capture, like the YouTube embed, should rather have
+that content blocked or masked so the rest of the story is still covered.
+
+### Comparing local work with Argos
+
+Upload screenshots of commits you have not pushed yet:
+
+```shell
+task dev:argos
+```
+
+They are compared with `develop`. Set `BASE` to compare with another branch,
+e.g. `BASE=main task dev:argos`. The task needs dependencies installed and
+`ARGOS_TOKEN` in the root `.env` (`task dev:dotenv:generate`). Like the other
+tasks here, it runs in Docker: a `node` container builds the static Storybook,
+captures it and uploads the screenshots, and the browser runs in the
+`playwright` service, in the Playwright image, so screenshots render like they
+do in CI. pnpm in the container installs the dependencies' Linux binaries, so
+run `pnpm install` again before using them outside Docker.
+
+To screenshot only some stories, pass their story files, e.g.
+`task dev:argos -- src/stories/Blocks/header`. `task argos:capture` takes the
+same arguments and only writes the screenshots to `screenshots/`, without
+uploading them, to check that stories can be captured.
+
+Local uploads never become baselines. The task refuses to run on `develop`,
+`main` and `release/*`, with uncommitted changes, as Argos files the build
+under `HEAD`, and once `HEAD` is pushed, as CI then compares it.
 
 ## Chromatic
 

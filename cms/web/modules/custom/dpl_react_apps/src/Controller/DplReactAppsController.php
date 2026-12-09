@@ -6,6 +6,7 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\dpl_fbi\Fbi;
 use Drupal\dpl_react_apps\Services\BranchService;
+use Drupal\dpl_react_apps\SharedTranslations\DigitalSessionTexts;
 use Drupal\dpl_react_apps\SharedTranslations\OnlineMaterialTexts;
 use Drupal\dpl_react_apps\SharedTranslations\OpenOrderTexts;
 use Drupal\dpl_react_apps\SharedTranslations\PlayerModalTexts;
@@ -80,12 +81,16 @@ class DplReactAppsController extends ControllerBase {
         $location = $branch->getAddressData();
 
         if (!empty($location)) {
+          $lat = $location->getLatitude();
+          $lng = $location->getLongitude();
+
           $branch_output['location'] = [
             'city' => $location->getPostalName(),
             'value' => $location->getString(),
             'address' => $location->getString(),
-            'lat' => $location->getLatitude(),
-            'lng' => $location->getLongitude(),
+            // The React apps expect coordinates as strings.
+            'lat' => $lat !== NULL ? (string) $lat : NULL,
+            'lng' => $lng !== NULL ? (string) $lng : NULL,
           ];
         }
       }
@@ -542,16 +547,13 @@ class DplReactAppsController extends ControllerBase {
       'find-on-shelf-modal-periodical-year-dropdown-text' => $this->t('Choose periodical year', [], ['context' => 'Work Page']),
       'find-on-shelf-modal-screen-reader-modal-description-text' => $this->t('Reservation modal screen reader description', [], ['context' => 'Work Page']),
       'first-available-edition-text' => $this->t('First available edition', [], ['context' => 'Work Page']),
-      'genre-and-form-text' => $this->t('Genre', [], ['context' => 'Work Page']),
+      'genre-and-form-text' => $this->t('Genre and form', [], ['context' => 'Work Page']),
       'get-online-text' => $this->t('Get online', [], ['context' => 'Work Page']),
       'go-to-text' => $this->t('Go to @source', [], ['context' => 'Work Page']),
       'have-no-interest-after-text' => $this->t('Have no interest after', [], ['context' => 'Work Page']),
       'hearts-icon-text' => $this->t('hearts', [], ['context' => 'Work Page']),
       'identifier-text' => $this->t('Identifiers', [], ['context' => 'Work Page']),
       'in-same-series-text' => $this->t('In the same series', [], ['context' => 'Work Page']),
-      'infomedia-copyright-text' => $this->t('All material in Infomedia is covered by copyright law and may not be copied without special permission.', [], ['context' => 'Work Page']),
-      'infomedia-modal-close-modal-aria-label-text' => $this->t('Close infomedia modal', [], ['context' => 'Work Page']),
-      'infomedia-modal-screen-reader-modal-description-text' => $this->t('Infomedia modal screen reader description', [], ['context' => 'Work Page']),
       'instant-loan-sub-title-text' => $this->t('Avoid the queue and pick up the material now', [], ['context' => 'Work Page']),
       'instant-loan-title-text' => $this->t('Instant loan', [], ['context' => 'Work Page']),
       'instant-loan-underline-description-text' => $this->t('The material is available at these nearby libraries', [], ['context' => 'Work Page']),
@@ -624,6 +626,7 @@ class DplReactAppsController extends ControllerBase {
       'online-internal-success-loaned-text' => $this->t('You can read/listen to the material until @expirationDate', [], ['context' => 'Work Page']),
       'online-internal-success-reserved-text' => $this->t('You have reserved the material. If you have provided an phonenumber or email during the reservation, you will receive a notification when the material is ready. Please note that the loan does not happen automatically.', [], ['context' => 'Work Page']),
       'online-internal-success-manual-borrowing-notice-text' => $this->t('Please note that the loan does not happen automatically. You must manually borrow the digital material yourself within 48 hours', [], ['context' => 'Work Page']),
+      'online-limit-month-always-loanable-link-text' => $this->t("See titles that don't count towards your quota", [], ['context' => 'Work Page']),
       'online-limit-month-audiobook-info-text' => $this->t('You have borrowed @count out of @limit possible audio-books this month', [], ['context' => 'Work Page']),
       'online-limit-month-ebook-info-text' => $this->t('You have borrowed @count out of @limit possible e-books this month', [], ['context' => 'Work Page']),
       'online-limit-month-info-text' => $this->t('You have borrowed @count out of @limit possible e-books this month', [], ['context' => 'Work Page']),
@@ -683,13 +686,16 @@ class DplReactAppsController extends ControllerBase {
       'reservation-errors-title-text' => $this->t('Reservation error', [], ['context' => 'Work Page']),
       'reservation-modal-close-modal-aria-label-text' => $this->t('Close reservation modal', [], ['context' => 'Work Page']),
       'reservation-modal-screen-reader-modal-description-text' => $this->t('modal for reservation', [], ['context' => 'Work Page']),
+      'reservation-recommendations-title-text' => $this->t('You might also be interested in...', [], ['context' => 'Work Page']),
       'reservation-succes-is-reserved-for-you-text' => $this->t('is reserved for you', [], ['context' => 'Work Page']),
-      'reservation-succes-title-text' => $this->t('The material is available and is now reserved for you!', [], ['context' => 'Work Page']),
       'reservation-success-preferred-pickup-branch-text' => $this->t('Material is available and you will get a message when it is ready for pickup - pickup at @branch', [], ['context' => 'Work Page']),
       'reservations-for-this-material-text' => $this->t('reservations for this material', [], ['context' => 'Work Page']),
       'reserve-book-text' => $this->t('Reserve book', [], ['context' => 'Work Page']),
       'reserve-text' => $this->t('Reserve', [], ['context' => 'Work Page']),
       'reserve-with-material-type-text' => $this->t('Reserve @materialType', [], ['context' => 'Work Page']),
+      'retriever-copyright-text' => $this->t('All material in Retriever is covered by copyright law and may not be copied without special permission.', [], ['context' => 'Work Page']),
+      'retriever-modal-close-modal-aria-label-text' => $this->t('Close Retriever modal', [], ['context' => 'Work Page']),
+      'retriever-modal-screen-reader-modal-description-text' => $this->t('Retriever modal screen reader description', [], ['context' => 'Work Page']),
       'reviews-text' => $this->t('Reviews', [], ['context' => 'Work Page']),
       'scope-text' => $this->t('Scope', [], ['context' => 'Work Page']),
       'see-online-text' => $this->t('See online', [], ['context' => 'Work Page']),
@@ -747,7 +753,7 @@ class DplReactAppsController extends ControllerBase {
     $data = [
       'branches-config' => json_encode($this->branchService->getBranchListData()),
       'branch-address-search-enabled-config' => (int) $this->config('dpl_library_agency.general_settings')->get('enable_address_search_branch'),
-      'dataforsyningen-token-config' => $this->config('gsearch.settings')->get('token') ?: '',
+      'dataforsyningen-token-config' => getenv('DATAFORSYNINGEN_TOKEN') ?: '',
       'branch-list-title-text' => $this->t('Branches', [], ['context' => 'Branch List']),
       'address-search-label-text' => $this->t('See libraries near an address', [], ['context' => 'Branch List']),
       'address-search-placeholder-text' => $this->t('Enter an address e.g. Torvegade 1, 1401 København K', [], ['context' => 'Branch List']),
@@ -832,6 +838,7 @@ class DplReactAppsController extends ControllerBase {
       // Texts.
       'series-read-this-first-text' => $this->t('Start with this one', [], ['context' => 'Series Page']),
       'series-by-author-text' => $this->t('Series by', [], ['context' => 'Series Page']),
+      'series-related-works-heading-text' => $this->t('More by @author', [], ['context' => 'Series Page']),
 
       // Add external API base urls.
     ] + self::externalApiBaseUrls();
@@ -893,15 +900,23 @@ class DplReactAppsController extends ControllerBase {
   public function reader(Request $request): array {
     $identifier = $request->query->get('identifier');
     $orderid = $request->query->get('orderid');
+    // A loan made through the Biblio adapter opens in the WeDoBooks reader
+    // instead, which knows the loan by its own id. Publizon's reader does not
+    // recognise it and vice versa, so they cannot share a parameter.
+    $loanid = $request->query->get('loanid');
 
-    if (!$identifier && !$orderid) {
-      throw new BadRequestHttpException('Either identifier or orderid must be provided.');
+    if (!$identifier && !$orderid && !$loanid) {
+      throw new BadRequestHttpException('Either identifier, orderid or loanid must be provided.');
     }
 
     $data = [
-      'identifier' => $identifier ?? NULL,
-      'orderid' => $orderid ?? NULL,
-    ];
+      'identifier' => $identifier,
+      'orderid' => $orderid,
+      'loanid' => $loanid,
+      // Publizon's reader talks to no API of ours; the WeDoBooks one needs the
+      // adapter to vouch for the patron before it can open anything.
+    ] + self::externalApiBaseUrls()
+      + DigitalSessionTexts::texts();
 
     $app = [
       '#theme' => 'dpl_react_app',
@@ -911,6 +926,47 @@ class DplReactAppsController extends ControllerBase {
 
     return $app;
 
+  }
+
+  /**
+   * Render the Player React app.
+   *
+   * Audiobooks get their own page: the SDK's player bar pins itself to the
+   * bottom of the viewport and leaves the rest of the page free, unlike the
+   * reader, which owns the whole screen. Only WeDoBooks plays here - Publizon
+   * audiobooks play in a modal on the page the patron came from.
+   *
+   * @param \Symfony\Component\HttpFoundation\Request $request
+   *   The HTTP request containing query parameters.
+   *
+   * @return mixed[]
+   *   Render array with the Player app block.
+   *
+   * @throws \Symfony\Component\HttpKernel\Exception\BadRequestHttpException
+   */
+  public function player(Request $request): array {
+    // The WeDoBooks player knows a loan by the loan's own id. An identifier
+    // with no loan behind it is a sample.
+    $loanid = $request->query->get('loanid');
+    $identifier = $request->query->get('identifier');
+
+    if (!$identifier && !$loanid) {
+      throw new BadRequestHttpException('Either identifier or loanid must be provided.');
+    }
+
+    $data = [
+      'identifier' => $identifier,
+      'loanid' => $loanid,
+      // The WeDoBooks player needs the adapter to vouch for the patron
+      // before it can play anything.
+    ] + self::externalApiBaseUrls()
+      + DigitalSessionTexts::texts();
+
+    return [
+      '#theme' => 'dpl_react_app',
+      '#name' => 'player',
+      '#data' => $data,
+    ];
   }
 
 }

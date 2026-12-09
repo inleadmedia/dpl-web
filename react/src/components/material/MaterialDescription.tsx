@@ -6,12 +6,13 @@ import {
   materialContainsDanish
 } from "../../apps/material/helper";
 import {
-  constructAdvancedSearchSubjectUrl,
   constructDK5SearchUrl,
+  constructGenreAndFormSearchUrl,
   constructMaterialUrl,
   constructSearchUrl,
   constructSubjectSearchUrl
 } from "../../core/utils/helpers/url";
+import { constructAdvancedSearchSubjectUrl } from "../../core/advanced-search/url";
 import { useConfig } from "../../core/utils/config";
 import { useText } from "../../core/utils/text";
 import { Work } from "../../core/utils/types/entities";
@@ -46,6 +47,7 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
     subjects,
     relations,
     dk5MainEntry,
+    genreAndForm,
     manifestations
   } = work;
 
@@ -58,7 +60,7 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
 
   let descriptionTermFields = React.useMemo(() => {
     return Object.values(customFields || {}).map((fieldData: any) => {
-      if (fieldData.label === "body")
+      if (fieldData.label === "body" || fieldData.label === "bodyOptions")
         return;
 
       let values = fieldData.getter(work);
@@ -80,7 +82,15 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
     if (!overrideData)
       return null;
 
-    return (overrideData.getter(work) || []).filter(Boolean).join("\n");
+    let bodyOverride = (overrideData.getter(work) || []).filter(Boolean);
+    if (Array.isArray(bodyOverride) && customFields?.bodyOptions?.output !== "multi-paragraph")
+      bodyOverride = bodyOverride.join(" ").trim();
+
+    // Covert back to array for paragraph renderer
+    if (Array.isArray(bodyOverride) === false)
+      bodyOverride = [bodyOverride].filter(Boolean);
+
+    return bodyOverride;
   }, [customFields, work]);
 
   const localSubjectsAgencyIds = config("localSubjectsAgencyIdsConfig", {
@@ -122,6 +132,11 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
 
   const subjectsList = [...localSubjects, ...dbcSubjects];
 
+  const genreAndFormList = genreAndForm.map((item) => ({
+    url: constructGenreAndFormSearchUrl(searchUrl, item),
+    term: item
+  }));
+
   const filmAdaptationsList = getUniqueMovies(relations).map((item) => {
     return {
       url: constructMaterialUrl(materialUrl, item.ownerWork.workId as WorkId),
@@ -145,6 +160,18 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
       tags: seriesMembersList,
       cy: "material-description-series-members"
     },
+    [t("subjectNumberText")]: {
+      label: t("subjectNumberText"),
+      tags: shouldShowDk5 && dk5MainEntry ? [{
+        url: constructDK5SearchUrl(searchUrl, dk5MainEntry.code),
+        term: dk5MainEntry.display
+      }] : []
+    },
+    [t("genreAndFormText")]: {
+      label: t("genreAndFormText"),
+      tags: genreAndFormList,
+      cy: "material-description-genre-and-form"
+    },
     [t("identifierText")]: {
       label: t("identifierText"),
       tags: subjectsList,
@@ -159,13 +186,6 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
       label: t("filmAdaptationsText"),
       tags: filmAdaptationsList,
       cy: "material-description-film-adaptations"
-    },
-    [t("subjectNumberText")]: {
-      label: t("subjectNumberText"),
-      tags: shouldShowDk5 && dk5MainEntry ? [{
-        url: constructDK5SearchUrl(searchUrl, dk5MainEntry.code),
-        term: dk5MainEntry.display
-      }] : []
     }
   };
 
@@ -192,9 +212,7 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
   const bestRepresentationContents =
     work.manifestations.bestRepresentation?.contents;
 
-  let descriptionContent = work.abstract;
-  if (descriptionOverride !== null)
-    descriptionContent = [descriptionOverride].filter(Boolean);
+  let descriptionContent = descriptionOverride || work.abstract;
 
   return (
     <section className="material-description" data-cy="material-description">
@@ -206,7 +224,7 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
                 {t("descriptionHeadlineText")}
               </h2>
               {
-                descriptionContent?.map((line, index) => {
+                descriptionContent?.map((line: string, index: number) => {
                   return <p key={index} className="material-description__content">
                     {line}
                   </p>;
@@ -229,16 +247,14 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
             dataCy="material-description-series"
           />
 
-          {
-            descriptionTermFields.map((customField: any) => {
-              return <HorizontalTermLine
-                key={ customField.label }
-                title={ customField.label }
-                linkList={ customField.tags }
-                dataCy={ customField.cy || "material-description-custom" }
-              />
-            })
-          }
+          {descriptionTermFields.map((customField: any) => (
+            <HorizontalTermLine
+              key={customField.label}
+              title={customField.label}
+              linkList={customField.tags}
+              dataCy={customField.cy || "material-description-custom"}
+            />
+          ))}
         </div>
         {showShareButtons && <ButtonShare className="mt-64" />}
       </>

@@ -1,5 +1,5 @@
 import { Options } from "wiremock-rest-client/dist/model/options.model";
-import wiremock, { matchGraphqlQuery } from "../../lib/general";
+import { wiremock, matchGraphqlQuery } from "../../lib/general";
 
 export default async (baseUri?: string, options?: Options) => {
   // Mapping for covers.
@@ -84,35 +84,6 @@ export default async (baseUri?: string, options?: Options) => {
       request: {
         method: "GET",
         urlPattern: "/external/v1/agencyid/branches",
-      },
-      response: {
-        jsonBody: json.default,
-      },
-    })
-  );
-
-  // Mapping for GSearch / Dataforsyningen address API.
-  // The GSearch module calls this server-side when resolving addresses.
-  // Persistent so it survives cy.resetMappings() from other Cypress specs.
-  await import("./data/gsearch/getAdresse.json").then((json) =>
-    wiremock(baseUri, options).mappings.createMapping({
-      persistent: true,
-      request: {
-        method: "GET",
-        urlPattern: "/adresse.*",
-      },
-      response: {
-        jsonBody: json.default,
-      },
-    })
-  );
-
-  await import('./data/gsearch/getHusnummer.json').then((json) =>
-    wiremock(baseUri, options).mappings.createMapping({
-      persistent: true,
-      request: {
-        method: 'GET',
-        urlPattern: '/husnummer.*',
       },
       response: {
         jsonBody: json.default,
