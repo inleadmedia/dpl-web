@@ -18,6 +18,12 @@ Prepares an older Redbridge staging database so `task drupal:upgrade` in `cms/Ta
    ddev exec bash -c 'cd /var/www/html/cms && SKIP_REACT_BUILD=true SKIP_GO_DEPLOY=true SKIP_LANGUAGE_IMPORT=true task -t Taskfile.yaml drupal:upgrade'
    ```
 
+5. Run the post-upgrade cleanup (calendar locale, CQL search field schema, removes events/e-material content and unused modules):
+   ```bash
+   ddev exec bash -c 'cd /var/www/html/cms && ./scripts/redbib/post-upgrade.sh'
+   ```
+   On stg/prod run `./scripts/redbib/post-upgrade.sh` from `cms/` with the site's Drush (set `DRUSH=` if it is not `vendor/bin/drush`). It is safe to re-run.
+
 ## What the script does
 
 1. **Core schema** – adds `router.alias` and `locale_file.hash` before `drupal:upgrade` enables modules (matches core updates 11201 / locale 11401 on old dumps).

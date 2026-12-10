@@ -15,7 +15,7 @@ class GoRedirectCleanerSubscriber implements EventSubscriberInterface {
   /**
    * {@inheritdoc}
    */
-  public function __construct(protected GoSiteInterface $goSite) {}
+  public function __construct(protected ?GoSiteInterface $goSite = NULL) {}
 
   /**
    * {@inheritdoc}
@@ -38,8 +38,8 @@ class GoRedirectCleanerSubscriber implements EventSubscriberInterface {
   public function cleanRedirectResponse(ResponseEvent $event) {
     $response = $event->getResponse();
 
-    // Only process redirect responses.
-    if (!$response instanceof RedirectResponse) {
+    // Only process redirect responses, and only on sites running GO.
+    if (!$this->goSite || !$response instanceof RedirectResponse) {
       return;
     }
 
