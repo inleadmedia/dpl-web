@@ -25,7 +25,7 @@ final class BoggeneratorViewBuilder {
       'library' => ['eonext_boggenerator/litteraturfinder'],
       'drupalSettings' => [
         'eonextBoggenerator' => [
-          'searchUrl' => '/eonext/boggenerator/search',
+          'searchUrl' => '/eonext/bogjagten/search',
         ],
       ],
     ];
@@ -63,7 +63,7 @@ final class BoggeneratorViewBuilder {
         'library' => ['eonext_boggenerator/boggenerator'],
         'drupalSettings' => [
           'eonextBoggenerator' => [
-            'searchUrl' => '/eonext/boggenerator/search',
+            'searchUrl' => '/eonext/bogjagten/search',
             'insertAfterMainContent' => TRUE,
           ],
         ],

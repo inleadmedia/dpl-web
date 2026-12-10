@@ -1,21 +1,21 @@
 eonext_boggenerator.page:
-  path: '/litteratur/boggenerator'
+  path: '/litteratur/bogjagten'
   defaults:
     _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
-    _title: 'Boggenerator'
+    _title: 'Bogjagten'
   requirements:
     _access: 'TRUE'
 
 eonext_boggenerator.page_short:
-  path: '/boggenerator'
+  path: '/bogjagten'
   defaults:
     _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
-    _title: 'Boggenerator'
+    _title: 'Bogjagten'
   requirements:
     _access: 'TRUE'
 
 eonext_boggenerator.search:
-  path: '/eonext/boggenerator/search'
+  path: '/eonext/bogjagten/search'
   defaults:
     _controller: '\Drupal\eonext_boggenerator\Controller\SearchController::search'
   requirements:

@@ -46,7 +46,7 @@ function eonext_boggenerator_page_attachments(array &$attachments): void {
   }
 
   $attachments['#attached']['library'][] = 'eonext_boggenerator/litteraturfinder';
-  $attachments['#attached']['drupalSettings']['eonextBoggenerator']['searchUrl'] = '/eonext/boggenerator/search';
+  $attachments['#attached']['drupalSettings']['eonextBoggenerator']['searchUrl'] = '/eonext/bogjagten/search';
 }
 
 /**
