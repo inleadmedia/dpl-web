@@ -10769,12 +10769,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:inleadmedia/easyemail.git",
-                "reference": "f19752a8861487ae36be6397aed682c3ac869ec5"
+                "reference": "0bacdeab81ba2f1617ea41a1fc3befee281580f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inleadmedia/easyemail/zipball/f19752a8861487ae36be6397aed682c3ac869ec5",
-                "reference": "f19752a8861487ae36be6397aed682c3ac869ec5",
+                "url": "https://api.github.com/repos/inleadmedia/easyemail/zipball/0bacdeab81ba2f1617ea41a1fc3befee281580f9",
+                "reference": "0bacdeab81ba2f1617ea41a1fc3befee281580f9",
                 "shasum": ""
             },
             "require": {
@@ -10793,7 +10793,7 @@
                 "source": "https://github.com/inleadmedia/easyemail",
                 "issues": "https://github.com/inleadmedia/easyemail/issues"
             },
-            "time": "2026-12-09T10:52:32+00:00"
+            "time": "2026-12-10T09:24:00+00:00"
         },
         {
             "name": "inleadmedia/eonext_editorial_search",
