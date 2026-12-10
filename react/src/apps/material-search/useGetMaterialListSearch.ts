@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  SearchWithPaginationQuery
+  SearchWithPaginationDocument,
+  SearchWithPaginationQuery,
+  SearchWithPaginationQueryVariables
 } from "../../core/dbc-gateway/generated/graphql";
 import { fetcher } from "../../core/dbc-gateway/graphql-fetcher";
 import { GO_VIP_PROFILE_URL } from "./constants";
@@ -47,6 +49,7 @@ const useGetMaterialListSearch = ({
   >(
     SearchWithPaginationDocument,
     queryVariables,
+    undefined,
     useGoVipProfile ? GO_VIP_PROFILE_URL : undefined
   );
 

@@ -5,8 +5,7 @@ import {
   GetMaterialGloballyQuery,
   GetMaterialQuery,
   useGetMaterialGloballyQuery,
-  useGetMaterialQuery,
-  useGetMaterialMarc
+  useGetMaterialQuery
 } from "../dbc-gateway/generated/graphql";
 import { WorkId } from "./types/ids";
 
@@ -34,6 +33,8 @@ function toGroupedAbstract(abstract: string[] | null | undefined, languages: any
   let group: any = {};
 
   (abstract ?? []).forEach((value: string, index: number) => {
+    languages = languages || [];
+
     group[languages[index]?.isoCode || languages[index]?.iso639Set1 || "unknown"] = value;
   });
 
@@ -202,9 +203,9 @@ function filterDuplicates(workData: any) {
 
 export const useGetWork = (
   wid: WorkId,
-  withDefaultMarc: boolean,
-  withExtraMarc: boolean,
-  shelfmarkOverride: any
+  withDefaultMarc?: boolean,
+  withExtraMarc?: boolean,
+  shelfmarkOverride?: any
 ):
   | ((
       | UseQueryResult<GetMaterialQuery, unknown>
@@ -242,14 +243,10 @@ export const useGetWork = (
   }, [wid]);
 
 
-  const marcData = useGetMaterialMarc({ recordId: marcId }, { enabled: withExtraMarc || false });
-  // @ts-ignore-next-line
-  const extraMarc = marcData?.data?.marc?.getMarcByRecordId?.content;
-
   const localWorkData = getData(localWork, "local");
   if (localWorkData) {
     //filterDuplicates(localWorkData?.data?.work);
-    parseMarcField(localWorkData?.data?.work, extraMarc, shelfmarkOverride);
+    parseMarcField(localWorkData?.data?.work, undefined, shelfmarkOverride);
 
     return localWorkData;
   }
@@ -257,7 +254,7 @@ export const useGetWork = (
   const globalWorkData = getData(globalWork, "global");
   if (globalWorkData) {
     //filterDuplicates(globalWorkData?.data?.work);
-    parseMarcField(globalWorkData?.data?.work, extraMarc, shelfmarkOverride);
+    parseMarcField(globalWorkData?.data?.work, undefined, shelfmarkOverride);
 
     return globalWorkData;
   }

@@ -45,7 +45,6 @@ export const AvailabilityLabel: React.FC<AvailabilityLabelProps> = ({
   try {
     const availabilityData = useAvailabilityData({
       accessTypes,
-      access,
       faustIds,
       identifier,
       manifestText

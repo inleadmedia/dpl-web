@@ -54,6 +54,7 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
     }
   }, [expanded]);
 
+  const [showAllMaterials, setShowAllMaterials] = useState(false);
   function handleShowAllMaterials() {
     // Tracked under the same Mapp event (47) as material clicks so DDF can see
     // grid engagement as a whole. A fixed marker distinguishes the "show more"
@@ -64,6 +65,7 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
       trackedData: "Klik på Materiale grids vis mere"
     });
     setExpanded(true);
+    setShowAllMaterials(!showAllMaterials);
   }
 
   if (!materials.length) {
@@ -118,7 +120,7 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
         )}
 
       {
-        moreMaterialsThanInitialMaximum && !showAllMaterials && buttonText
+        materials.length > initialMaximumDisplay && !showAllMaterials && buttonText
           ? React.createElement(buttonLink ? "a" : "button", {
             className: "material-grid__show-more btn-primary btn-outline btn-medium btn-fit-content",
             "data-show-more": true,

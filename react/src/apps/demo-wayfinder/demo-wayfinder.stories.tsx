@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import React from "react";
 import DemoWayfinder from "./demo-wayfinder.entry";
 import serviceUrlArgs, {
@@ -17,13 +17,14 @@ import mappArgs, {
 const meta: Meta<typeof DemoWayfinder> = {
   title: "Apps / Demo wayfinder",
   component: DemoWayfinder,
+  // @ts-ignore
   argTypes: {
     ...serviceUrlArgTypes,
     ...globalTextArgTypes,
     ...globalConfigArgTypes,
     ...mappArgTypes
   }
-} as Meta<typeof DemoWayfinder>;
+};
 
 export default meta;
 

@@ -78,11 +78,7 @@ export const argTypes = {
       type: { summary: "text" },
       defaultValue: {
         summary:
-<<<<<<< HEAD
           readEnv("GRAPHQL_API_BASEURL") ??
-=======
-          process.env.GRAPHQL_API_BASEURL ??
->>>>>>> 33cad0a4c6 (EONEXT-430 - Merge of the React and Go parts from the upstream.)
           "https://fbi-api.dbc.dk/next-present/graphql"
       }
     }
@@ -95,11 +91,7 @@ export const argTypes = {
       type: { summary: "text" },
       defaultValue: {
         summary:
-<<<<<<< HEAD
           readEnv("GRAPHQL_API_BASEURL") ??
-=======
-          process.env.GRAPHQL_API_BASEURL ??
->>>>>>> 33cad0a4c6 (EONEXT-430 - Merge of the React and Go parts from the upstream.)
           "https://fbi-api.dbc.dk/next/graphql"
       }
     }
@@ -111,11 +103,7 @@ export const argTypes = {
       type: { summary: "text" },
       defaultValue: {
         summary:
-<<<<<<< HEAD
           readEnv("GRAPHQL_API_BASEURL") ??
-=======
-          process.env.GRAPHQL_API_BASEURL ??
->>>>>>> 33cad0a4c6 (EONEXT-430 - Merge of the React and Go parts from the upstream.)
           "https://fbi-api.dbc.dk/next-present/graphql"
       }
     }
@@ -140,7 +128,6 @@ const envOptions = {
   [serviceUrlKeys.biblio]:
     readEnv("BIBLIO_BASEURL") ?? "https://biblio-adapter.dbc.dk",
   [serviceUrlKeys.dplCms]: readEnv("CMS_BASEURL") ?? "https://dpl-cms.local",
-<<<<<<< HEAD
   [serviceUrlKeys.cover]: readEnv("COVERS_BASEURL") ?? "https://cover.dandigbib.org",
   [serviceUrlKeys.materialList]: "https://prod.materiallist.dandigbib.org",
   [serviceUrlKeys.fbi]: readEnv("GRAPHQL_API_BASEURL") ?? "https://fbi-api.dbc.dk/next-present/graphql",
@@ -148,16 +135,6 @@ const envOptions = {
   [serviceUrlKeys.fbiGlobal]: readEnv("GRAPHQL_API_BASEURL") ?? "https://fbi-api.dbc.dk/next-present/graphql",
   [serviceUrlKeys.wayfinder]: readEnv("WAYFINDER_BASEURL"),
   developmentOptions: readEnv("USE_DEVELOPMENT_OPTIONS"),
-=======
-  [serviceUrlKeys.cover]:
-    readEnv("COVERS_BASEURL") ?? "https://cover.dandigbib.org",
-  [serviceUrlKeys.materialList]: "https://prod.materiallist.dandigbib.org",
-  [serviceUrlKeys.fbi]: process.env.GRAPHQL_API_BASEURL ?? "https://fbi-api.dbc.dk/next-present/graphql",
-  [serviceUrlKeys.fbiLocal]: process.env.GRAPHQL_API_BASEURL ?? "https://fbi-api.dbc.dk/next/graphql",
-  [serviceUrlKeys.fbiGlobal]: process.env.GRAPHQL_API_BASEURL ?? "https://fbi-api.dbc.dk/next-present/graphql",
-  [serviceUrlKeys.wayfinder]: process.env.WAYFINDER_BASEURL,
-  developmentOptions: process.env.USE_DEVELOPMENT_OPTIONS,
->>>>>>> 33cad0a4c6 (EONEXT-430 - Merge of the React and Go parts from the upstream.)
   userinfoUrl: "https://login.bib.dk/userinfo"
 };
 

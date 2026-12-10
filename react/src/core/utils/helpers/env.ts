@@ -14,5 +14,8 @@
  * value (possibly `undefined`) lets callers keep their own `??` / `||`
  * fallback semantics unchanged.
  */
-export const readEnv = (key: string): string | undefined =>
-  typeof process !== "undefined" && process.env ? process.env[key] : undefined;
+export const readEnv = (key: string): string | undefined => {
+  const processEnv = (process?.env || {});
+
+  return processEnv[key];
+}

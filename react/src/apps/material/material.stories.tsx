@@ -842,7 +842,7 @@ const meta: Meta<typeof MaterialEntry> = {
     seriesUrl: "/serie/:seriesid",
     materialUrl: "/work/:workid",
     advancedSearchUrl: "/advancedsearch",
-    wid: "work-of:870970-basis:140058203",
+    wid: "work-of:870970-basis:143745023",
     agencyIdConfig: "710100",
     localSubjectsAgencyIdsConfig: "",
     smsNotificationsForReservationsEnabledConfig: "1",
@@ -1323,7 +1323,6 @@ export const KviklanAvailability: Story = {
   args: {
     ...Default.args,
     useBiblioAdapterConfig: "1",
-    biblioTolerateUnknownMaterialsConfig: "1",
     wid: "work-of:870970-basis:140058203",
     isInjectionExample: true
   }

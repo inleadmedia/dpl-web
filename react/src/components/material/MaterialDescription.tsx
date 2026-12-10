@@ -180,7 +180,7 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
     [t("genreAndFormText")]: {
       label: t("genreAndFormText"),
       tags: genreAndFormList
-    }
+    },
     [t("fictionNonfictionText")]: {
       label: t("fictionNonfictionText"),
       tags: fictionNonfictionList,

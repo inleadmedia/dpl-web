@@ -1273,8 +1273,6 @@ export type Manifestation = {
    * selection group, and librarian assessment.
    */
   materialSelection?: Maybe<MaterialSelection>;
-  /** Field for presenting bibliographic records in MARC format */
-  marc?: Maybe<MarcRecord>;
   /** The type of material of the manifestation based on bibliotek.dk types */
   materialTypes: Array<MaterialType>;
   /** Information on music shelving */
@@ -1493,22 +1491,6 @@ export type MaterialSelectionSelectionGroup = {
   searchValues: Array<Scalars["String"]["output"]>;
   /** The selection group enum value. */
   type: MaterialSelectionGroupEnum;
-};
-
-export type MarcRecord = {
-  __typename?: "MarcRecord";
-  /** The library agency */
-  agencyId: Scalars["String"]["output"];
-  /** The bibliographic record identifier */
-  bibliographicRecordId: Scalars["String"]["output"];
-  /** The MARC record collection content as marcXchange XML string */
-  content: Scalars["String"]["output"];
-  /** The serialization format of the MARC record content. Defaults to 'marcXchange' */
-  contentSerializationFormat: Scalars["String"]["output"];
-  /** Flag indicating whether or not the record is deleted */
-  deleted: Scalars["Boolean"]["output"];
-  /** The marc record identifier */
-  id: Scalars["String"]["output"];
 };
 
 export type MaterialType = {
@@ -3185,8 +3167,6 @@ export type Work = {
   mainLanguages: Array<Language>;
   /** Details about the manifestations of this work */
   manifestations: Manifestations;
-  /** Field for presenting bibliographic records in MARC format */
-  marc?: Maybe<MarcRecord>;
   /** The type of material of the manifestation based on bibliotek.dk types */
   materialTypes: Array<MaterialType>;
   /** Relations to other manifestations */
@@ -12467,7 +12447,7 @@ export const useGetManifestationViaBestRepresentationByFaustQuery = <
   });
 };
 
-export const GetMaterialDocument = new TypedDocumentString(`
+export const GetMaterialDocument = `
     query getMaterial($wid: String!) {
   work(id: $wid) {
     ...WorkMedium
@@ -12761,7 +12741,7 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
-}`);
+}`;
 
 function addDefaultMarc(graphqlRequest: string, options: any) {
   if (options?.withDefaultMarc) {
@@ -12799,12 +12779,12 @@ export const useGetMaterialQuery = <TData = GetMaterialQuery, TError = unknown>(
     queryFn: fetcher<GetMaterialQuery, GetMaterialQueryVariables>(
       addDefaultMarc(GetMaterialDocument, variables || {}),
       lodash.omit(variables || {}, ["withDefaultMarc"])
-    }),
+    ),
     ...options
   });
 };
 
-export const GetMaterialGloballyDocument = new TypedDocumentString(`
+export const GetMaterialGloballyDocument = `
     query getMaterialGlobally($wid: String!) {
   work(id: $wid) {
     ...WorkMedium
@@ -13064,7 +13044,7 @@ fragment WithLanguages on Manifestation {
       iso639Set1
     }
   }
-}`);
+}`;
 
 export const useGetMaterialGloballyQuery = <
   TData = GetMaterialGloballyQuery,
@@ -13082,14 +13062,14 @@ export const useGetMaterialGloballyQuery = <
     >["queryKey"];
   }
 ) => {
-  return useQuery<GetMaterialGloballyQuery, TError, TData>(
+  return useQuery<GetMaterialGloballyQuery, TError, TData>({
     queryKey: ["getMaterialGlobally", variables],
     queryFn: fetcher<GetMaterialGloballyQuery, GetMaterialGloballyQueryVariables>(
       addDefaultMarc(GetMaterialGloballyDocument, variables || {}),
       lodash.omit(variables || {}, ["withDefaultMarc"])
     ),
-    options
-  );
+    ...options
+  });
 };
 
 export const GetRetrieverDocument = new TypedDocumentString(`
@@ -13539,94 +13519,88 @@ function getSearchWithPaginationQuery(options: any) {
   var withSorting = options?.withSorting;
   return `
     query searchWithPagination($q: SearchQueryInput!, $offset: Int!, $limit: PaginationLimitScalar!, $filters: SearchFiltersInput, $includeOnlineMaterials: Boolean! = true) {
-  search(
-    q: $q
-    filters: $filters
-    ${ withSorting ? "sorting: $sorting" : "" }
-    includeOnlineMaterials: $includeOnlineMaterials
-  ) {
-    hitcount
-    works(offset: $offset, limit: $limit) {
-      ...WorkSmall
-    }
-  }
-}
-    fragment ManifestationsSimple on Manifestations {
-  all {
-    ...ManifestationsSimpleFields
-  }
-  latest {
-    ...ManifestationsSimpleFields
-  }
-  bestRepresentation {
-    ...ManifestationsSimpleFields
-  }
-}
-fragment ManifestationsSimpleFields on Manifestation {
-  pid
-  genreAndForm
-  source
-  subjects {
-    all {
-      display
-    }
-  }
-  ...WithLanguages
-  titles {
-    main
-    original
-  }
-  fictionNonfiction {
-    display
-    code
-  }
-  materialTypes {
-    materialTypeSpecific {
-      display
-    }
-  }
-  creators {
-    display
-    __typename
-  }
-  publisher
-  identifiers {
-    type
-    value
-  }
-  contributors {
-    display
-    roles {
-      function {
-        singular
+    search(
+      q: $q
+      filters: $filters
+      ${ withSorting ? "sorting: $sorting" : "" }
+      includeOnlineMaterials: $includeOnlineMaterials
+    ) {
+      hitcount
+      works(offset: $offset, limit: $limit) {
+        ...WorkSmall
       }
     }
   }
-  contents {
-    heading
-    type
-    raw
-    entries {
-      title {
+      fragment ManifestationsSimple on Manifestations {
+    all {
+      ...ManifestationsSimpleFields
+    }
+    latest {
+      ...ManifestationsSimpleFields
+    }
+    bestRepresentation {
+      ...ManifestationsSimpleFields
+    }
+  }
+  fragment ManifestationsSimpleFields on Manifestation {
+    pid
+    genreAndForm
+    source
+    subjects {
+      all {
         display
       }
-      creators {
-        persons {
-          display
-          firstName
-          lastName
-          attributeToName
-        }
-        corporations {
-          display
-          main
+    }
+    ...WithLanguages
+    titles {
+      main
+      original
+    }
+    fictionNonfiction {
+      display
+      code
+    }
+    materialTypes {
+      materialTypeSpecific {
+        display
+      }
+    }
+    creators {
+      display
+      __typename
+    }
+    publisher
+    identifiers {
+      type
+      value
+    }
+    contributors {
+      display
+      roles {
+        function {
+          singular
         }
       }
-      contributors
-      playingTime
-      sublevel {
+    }
+    contents {
+      heading
+      type
+      raw
+      entries {
         title {
           display
+        }
+        creators {
+          persons {
+            display
+            firstName
+            lastName
+            attributeToName
+          }
+          corporations {
+            display
+            main
+          }
         }
         contributors
         playingTime
@@ -13636,128 +13610,155 @@ fragment ManifestationsSimpleFields on Manifestation {
           }
           contributors
           playingTime
+          sublevel {
+            title {
+              display
+            }
+            contributors
+            playingTime
+          }
         }
       }
     }
-  }
-  edition {
-    summary
-    publicationYear {
+    edition {
+      summary
+      publicationYear {
+        display
+      }
+    }
+    dateFirstEdition {
+      display
+      year
+    }
+    audience {
+      generalAudience
+      ages {
+        display
+      }
+      childrenOrAdults {
+        display
+        code
+      }
+    }
+    notes {
       display
     }
-  }
-  dateFirstEdition {
-    display
-    year
-  }
-  audience {
-    generalAudience
-    ages {
-      display
+    languages {
+      notes
     }
-    childrenOrAdults {
-      display
+    physicalDescription {
+      summaryFull
+      numberOfPages
+    }
+    hostPublication {
+      summary
+    }
+    accessTypes {
       code
     }
-  }
-  notes {
-    display
-  }
-  languages {
-    notes
-  }
-  physicalDescription {
-    summaryFull
-    numberOfPages
-  }
-  hostPublication {
-    summary
-  }
-  accessTypes {
-    code
-  }
-  access {
-    __typename
-    ... on AccessUrl {
-      origin
-      url
-      loginRequired
-      status
+    access {
+      __typename
+      ... on AccessUrl {
+        origin
+        url
+        loginRequired
+        status
+      }
+      ... on RetrieverService {
+        id
+      }
+      ... on InterLibraryLoan {
+        loanIsPossible
+      }
+      ... on Ereol {
+        origin
+        url
+        canAlwaysBeLoaned
+      }
+      ... on DigitalArticleService {
+        issn
+      }
     }
-    ... on RetrieverService {
-      id
+    shelfmark {
+      postfix
+      shelfmark
     }
-    ... on InterLibraryLoan {
-      loanIsPossible
+    workYear {
+      year
     }
-    ... on Ereol {
-      origin
-      url
-      canAlwaysBeLoaned
-    }
-    ... on DigitalArticleService {
-      issn
+    catalogueCodes {
+      nationalBibliography
+      otherCatalogues
     }
   }
-  shelfmark {
-    postfix
-    shelfmark
+  fragment SeriesSimple on Series {
+    title
+    seriesId
+    isPopular
+    numberInSeries
+    readThisFirst
+    readThisWhenever
   }
-  workYear {
-    year
+  fragment WorkSmall on Work {
+    workId
+    titles {
+      full
+      original
+      titlePlusLanguage
+    }
+    abstract
+    creators {
+      display
+      __typename
+    }
+    series {
+      ...SeriesSimple
+    }
+    materialTypes {
+      materialTypeGeneral {
+        code
+      }
+      materialTypeSpecific {
+        display
+      }
+    }
+    workYear {
+      year
+    }
+    genreAndForm
+    manifestations {
+      ...ManifestationsSimple
+    }
   }
-  catalogueCodes {
-    nationalBibliography
-    otherCatalogues
+  fragment WithLanguages on Manifestation {
+    languages {
+      main {
+        display
+        iso639Set1
+      }
+    }
+  }`;
+}
+
+export const SearchLazyWorkQuery = `
+query getSearchLazyWork($id: String!) {
+  work(id: $id) {
+    ...WorkSmall
   }
 }
-fragment SeriesSimple on Series {
-  title
-  seriesId
-  isPopular
-  numberInSeries
-  readThisFirst
-  readThisWhenever
-}
+
 fragment WorkSmall on Work {
   workId
-  titles {
-    full
-    original
-    titlePlusLanguage
-  }
-  abstract
-  creators {
-    display
-    __typename
-  }
   series {
     ...SeriesSimple
   }
-  materialTypes {
-    materialTypeGeneral {
-      code
-    }
-    materialTypeSpecific {
-      display
-    }
-  }
-  workYear {
-    year
-  }
-  genreAndForm
   manifestations {
     ...ManifestationsSimple
   }
 }
-fragment WithLanguages on Manifestation {
-  languages {
-    main {
-      display
-      iso639Set1
-    }
-  }
-}`);
+
+${SeriesSimpleFragmentDoc}
+${ManifestationsSimpleFragmentDoc}`;
 
 export const useSearchWithPaginationQuery = <
   TData = SearchWithPaginationQuery,
@@ -13790,8 +13791,11 @@ export const useSearchWithPaginationQuery = <
     setSearchResult({ data: null, error: null, isLoading: true, status: "loading" });
 
     fetcher(getSearchWithPaginationQuery(options), variables, _abortController)().then((searchResult: any) => {
-      if (options?.onSuccess)
+      // @ts-ignore-next-line
+      if (options?.onSuccess) {
+        // @ts-ignore-next-line
         options?.onSuccess(searchResult);
+      }
 
       if ((options as any)?.lazyTypesLoading) {
         (searchResult?.search?.works || []).forEach((materialData: any) => {
@@ -14162,6 +14166,222 @@ export const useComplexSearchWithPaginationQuery = <
     ...options
   });
 };
+
+export const SearchWithPaginationDocument = new TypedDocumentString(`
+    query searchWithPagination($q: SearchQueryInput!, $offset: Int!, $limit: PaginationLimitScalar!, $filters: SearchFiltersInput) {
+  search(q: $q, filters: $filters) {
+    hitcount
+    works(offset: $offset, limit: $limit) {
+      ...WorkSmall
+    }
+  }
+}
+    fragment ManifestationsSimple on Manifestations {
+  all {
+    ...ManifestationsSimpleFields
+  }
+  latest {
+    ...ManifestationsSimpleFields
+  }
+  bestRepresentation {
+    ...ManifestationsSimpleFields
+  }
+}
+fragment ManifestationsSimpleFields on Manifestation {
+  pid
+  genreAndForm
+  source
+  subjects {
+    all {
+      display
+    }
+  }
+  ...WithLanguages
+  titles {
+    main
+    original
+  }
+  fictionNonfiction {
+    display
+    code
+  }
+  materialTypes {
+    materialTypeSpecific {
+      display
+    }
+  }
+  creators {
+    display
+    __typename
+  }
+  publisher
+  identifiers {
+    type
+    value
+  }
+  contributors {
+    display
+    roles {
+      function {
+        singular
+      }
+    }
+  }
+  contents {
+    heading
+    type
+    raw
+    entries {
+      title {
+        display
+      }
+      creators {
+        persons {
+          display
+          firstName
+          lastName
+          attributeToName
+        }
+        corporations {
+          display
+          main
+        }
+      }
+      contributors
+      playingTime
+      sublevel {
+        title {
+          display
+        }
+        contributors
+        playingTime
+        sublevel {
+          title {
+            display
+          }
+          contributors
+          playingTime
+        }
+      }
+    }
+  }
+  edition {
+    summary
+    publicationYear {
+      display
+    }
+  }
+  dateFirstEdition {
+    display
+    year
+  }
+  audience {
+    generalAudience
+    ages {
+      display
+    }
+    childrenOrAdults {
+      display
+      code
+    }
+  }
+  notes {
+    display
+  }
+  languages {
+    notes
+  }
+  physicalDescription {
+    summaryFull
+    numberOfPages
+  }
+  hostPublication {
+    summary
+  }
+  accessTypes {
+    code
+  }
+  access {
+    __typename
+    ... on AccessUrl {
+      origin
+      url
+      loginRequired
+      status
+    }
+    ... on RetrieverService {
+      id
+    }
+    ... on InterLibraryLoan {
+      loanIsPossible
+    }
+    ... on Ereol {
+      origin
+      url
+      canAlwaysBeLoaned
+    }
+    ... on DigitalArticleService {
+      issn
+    }
+  }
+  shelfmark {
+    postfix
+    shelfmark
+  }
+  workYear {
+    year
+  }
+  catalogueCodes {
+    nationalBibliography
+    otherCatalogues
+  }
+}
+fragment SeriesSimple on Series {
+  title
+  seriesId
+  isPopular
+  members {
+    numberInSeries
+    work {
+      workId
+      titles {
+        main
+      }
+    }
+  }
+  readThisFirst
+  readThisWhenever
+}
+fragment WorkSmall on Work {
+  workId
+  titles {
+    full
+    original
+  }
+  abstract
+  creators {
+    display
+    __typename
+  }
+  series {
+    ...SeriesSimple
+  }
+  workYear {
+    year
+  }
+  genreAndForm
+  manifestations {
+    ...ManifestationsSimple
+  }
+}
+fragment WithLanguages on Manifestation {
+  languages {
+    main {
+      display
+      iso639Set1
+    }
+  }
+}`);
 
 export const GetRelatedWorksDocument = new TypedDocumentString(`
     query getRelatedWorks($cql: String!, $offset: Int!, $limit: PaginationLimitScalar!, $filters: ComplexSearchFiltersInput!, $sort: [SortInput!]) {
@@ -14744,39 +14964,6 @@ export const useGetDigitalReservationRecommendationsQuery = <
     >(GetDigitalReservationRecommendationsDocument, variables),
     ...options
   });
-};
-
-const marcGetMarcByRecordIdDocument = `
-  query marcGetMarcByRecordId($recordId: String!) {
-    marc {
-      getMarcByRecordId(recordId: $recordId) {
-        id
-        agencyId
-        bibliographicRecordId
-        contentSerializationFormat
-        deleted
-        content
-      }
-    }
-  }
-`;
-
-export type MarcGetMarcByRecordIdArgs = {
-  recordId: Scalars["String"]["input"];
-};
-
-export const useGetMaterialMarc = <TData = MarcRecord, TError = unknown>(
-  variables: MarcGetMarcByRecordIdArgs,
-  options?: UseQueryOptions<MarcRecord, TError, TData>
-) => {
-  return useQuery<MarcRecord, TError, TData>(
-    ["marcGetMarcByRecordId", variables],
-    fetcher<MarcRecord, MarcGetMarcByRecordIdArgs>(
-      marcGetMarcByRecordIdDocument,
-      variables
-    ),
-    options
-  );
 };
 
 export const operationNames = {

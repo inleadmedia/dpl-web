@@ -4,7 +4,7 @@
 import { moduleAliases } from "../webpack.helpers.js";
 
 const config = {
-  env: (config) => {
+  env: (config: any) => {
     let _env = { ...config };
     [
       "CMS_BASEURL",
@@ -45,12 +45,14 @@ const config = {
 
   staticDirs: [{ from: "../public", to: "/modules/custom/eonext_translation/assets" }],
 
-  webpackFinal: async (config) => {
+  webpackFinal: async (config: any) => {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
       ...config.resolve.alias,
-      ...moduleAliases
+      ...moduleAliases,
+      rolldown: false,
     };
+
     return config;
   }
 };

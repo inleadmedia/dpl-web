@@ -7,6 +7,7 @@ import { ManifestationBasicDetailsFragment } from "../../../src/core/dbc-gateway
  * `getManifestationViaMaterialByFaust`.
  */
 export const manifestationBasicDetailsFactory =
+  // @ts-ignore
   Factory.define<ManifestationBasicDetailsFragment>(() => ({
     __typename: "Manifestation",
     pid: "870970-basis:46985591",

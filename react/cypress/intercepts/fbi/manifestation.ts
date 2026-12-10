@@ -13,6 +13,7 @@ export const givenManifestationByFaust = (
     operationName: "getManifestationViaMaterialByFaust",
     body: {
       data: {
+        // @ts-ignore-next-line
         manifestation: manifestationBasicDetailsFactory.build(overrides)
       }
     }
