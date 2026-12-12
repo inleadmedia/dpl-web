@@ -1,0 +1,3 @@
+delete old opening hours:
+  title: 'Delete old opening hours'
+  description: 'Configure and run cleanup of opening hours older than a number of days.'

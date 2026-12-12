@@ -1,0 +1,7 @@
+name: 'EO Next Opening Hours Cleanup'
+type: module
+description: 'Deletes opening hours instances older than a configurable number of days.'
+package: 'EO next'
+core_version_requirement: ^10 || ^11
+dependencies:
+  - dpl_opening_hours:dpl_opening_hours

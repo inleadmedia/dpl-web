@@ -1,0 +1,6 @@
+eonext_opening_hours_cleanup.settings:
+  title: 'Opening hours cleanup'
+  description: 'Delete opening hours older than a number of days.'
+  parent: system.admin_config_system
+  route_name: eonext_opening_hours_cleanup.settings
+  weight: 50
