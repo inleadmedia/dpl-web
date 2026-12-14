@@ -10932,12 +10932,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:inleadmedia/easyemail.git",
-                "reference": "c5a6a36bb55b4534306420a4324a5e26425293a7"
+                "reference": "19ed8802b0f223dbbaaa4cb56dc5ebd6b5f889ca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inleadmedia/easyemail/zipball/c5a6a36bb55b4534306420a4324a5e26425293a7",
-                "reference": "c5a6a36bb55b4534306420a4324a5e26425293a7",
+                "url": "https://api.github.com/repos/inleadmedia/easyemail/zipball/19ed8802b0f223dbbaaa4cb56dc5ebd6b5f889ca",
+                "reference": "19ed8802b0f223dbbaaa4cb56dc5ebd6b5f889ca",
                 "shasum": ""
             },
             "require": {
@@ -10956,7 +10956,7 @@
                 "source": "https://github.com/inleadmedia/easyemail",
                 "issues": "https://github.com/inleadmedia/easyemail/issues"
             },
-            "time": "2026-12-14T14:44:19+00:00"
+            "time": "2026-12-14T14:53:23+00:00"
         },
         {
             "name": "inleadmedia/ee_frontend",
