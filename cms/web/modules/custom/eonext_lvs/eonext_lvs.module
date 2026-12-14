@@ -1,0 +1,321 @@
+<?php
+
+/**
+ * @file
+ * EO NEXT LVS — Livet ved Storebælt landing behaviour.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Template\Attribute;
+use Drupal\Core\Url;
+use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\paragraphs\ParagraphInterface;
+
+/**
+ * Paragraph bundle for EasyEmail signup.
+ */
+const EONEXT_LVS_NEWSLETTER_PARAGRAPH = 'newsletter_subscription';
+
+/**
+ * External main menu matching vedstorebaelt.slagelse.dk.
+ *
+ * @return list<array{title: \Drupal\Core\StringTranslation\TranslatableMarkup, uri: string}>
+ */
+function _eonext_lvs_external_menu_links(): array {
+  $base = 'https://vedstorebaelt.slagelse.dk/da';
+  return [
+    [
+      'title' => t('Eventkalender', [], ['context' => 'eonext_lvs']),
+      'uri' => $base . '/eventkalender/',
+    ],
+    [
+      'title' => t('Kulturkiosk', [], ['context' => 'eonext_lvs']),
+      'uri' => $base . '/kulturkiosk/',
+    ],
+    [
+      'title' => t('Grønne sus', [], ['context' => 'eonext_lvs']),
+      'uri' => $base . '/groenne-sus/',
+    ],
+    [
+      'title' => t('Blå plask', [], ['context' => 'eonext_lvs']),
+      'uri' => $base . '/blaa-plask/',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_menu().
+ */
+function eonext_lvs_preprocess_menu(array &$variables): void {
+  if (($variables['menu_name'] ?? '') !== 'main') {
+    return;
+  }
+
+  $items = [];
+  foreach (_eonext_lvs_external_menu_links() as $link) {
+    $items[] = [
+      'title' => $link['title'],
+      'url' => Url::fromUri($link['uri']),
+      'in_active_trail' => FALSE,
+      'is_active' => FALSE,
+      'attributes' => new Attribute(['class' => ['menu-item']]),
+      'below' => [],
+    ];
+  }
+  $variables['items'] = $items;
+}
+
+/**
+ * Whether the node is configured as the site front page.
+ */
+function _eonext_lvs_is_front_node(EntityInterface $entity): bool {
+  if ($entity->getEntityTypeId() !== 'node') {
+    return FALSE;
+  }
+  $front = (string) \Drupal::config('system.site')->get('page.front');
+  if ($front === '') {
+    return FALSE;
+  }
+  if (preg_match('#^/node/(\d+)$#', $front, $matches)) {
+    return (int) $matches[1] === (int) $entity->id();
+  }
+  $internal = '/' . $entity->toUrl()->getInternalPath();
+  return $front === $internal;
+}
+
+/**
+ * Livet ved Storebælt footer: drop Korsør social URLs from kultur_main loader.
+ *
+ * Implements hook_preprocess_page().
+ */
+/**
+ * Social profile URLs from vedstorebaelt.slagelse.dk.
+ *
+ * @return array<string, string>
+ */
+function eonext_lvs_footer_social_urls(): array {
+  return [
+    'facebook' => 'https://www.facebook.com/Livetvedstorebaelt',
+    'instagram' => 'https://www.instagram.com/livetvedstorebaelt/',
+    'youtube' => 'https://www.youtube.com/@LivetvedStoreb%C3%A6lt',
+  ];
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function eonext_lvs_preprocess_paragraph(array &$variables): void {
+  $paragraph = $variables['paragraph'] ?? NULL;
+  if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== EONEXT_LVS_NEWSLETTER_PARAGRAPH) {
+    return;
+  }
+  $variables['#attached']['library'][] = 'eonext_lvs/subscription';
+}
+
+/**
+ * Livet ved Storebælt labels and button styling on the public subscribe form.
+ *
+ * Implements hook_form_alter().
+ */
+function eonext_lvs_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if ($form_id !== 'easyemail_subscribe_form') {
+    return;
+  }
+  if (isset($form['email']['#title'])) {
+    $form['email']['#title'] = t('E-mail', [], ['context' => 'eonext_lvs']);
+  }
+  if (isset($form['mailinglists'])) {
+    $form['mailinglists']['#title'] = t('Nyhedsbreve', [], ['context' => 'eonext_lvs']);
+  }
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('Tilmeld dig', [], ['context' => 'eonext_lvs']);
+    $form['actions']['submit']['#attributes']['class'][] = 'eonext-lvs-subscribe-submit';
+  }
+}
+
+/**
+ * Attaches front-page styling on the site front page node.
+ *
+ * Implements hook_preprocess_node().
+ */
+function eonext_lvs_preprocess_node(array &$variables): void {
+  $node = $variables['node'] ?? NULL;
+  if (!$node instanceof NodeInterface || ($variables['view_mode'] ?? '') !== 'full') {
+    return;
+  }
+  if (!_eonext_lvs_is_front_node($node)) {
+    return;
+  }
+
+  $variables['#attached']['library'][] = 'eonext_lvs/homepage';
+  $variables['#cache']['contexts'][] = 'url.path.is_front';
+}
+
+/**
+ * Enables newsletter_subscription on page paragraphs and rebuilds the front page.
+ */
+function eonext_lvs_configure_front_page(): void {
+  eonext_lvs_enable_newsletter_paragraph_on_page();
+
+  $node = eonext_lvs_load_front_page_node();
+  if (!$node instanceof NodeInterface) {
+    return;
+  }
+
+  eonext_lvs_remove_homepage_paragraphs($node);
+
+  $intro = Paragraph::create([
+    'type' => 'text_body',
+    'field_body' => [
+      'value' => '<h1 class="eonext-lvs-home__title">' . t('Din oplevelsesguide', [], ['context' => 'eonext_lvs']) . '</h1>'
+        . '<p class="eonext-lvs-home__intro">' . t(
+          'Savner du idéer til eventyr og oplevelser i kommunen? Tjek din oplevelsesguide – genvej til en masse skæg, sjov og fællesskaber.',
+          [],
+          ['context' => 'eonext_lvs'],
+        ) . '</p>',
+      'format' => 'basic',
+    ],
+  ]);
+  $intro->save();
+
+  $signup = Paragraph::create([
+    'type' => EONEXT_LVS_NEWSLETTER_PARAGRAPH,
+    'field_nl_heading' => t('Tilmeld dig nyhedsbrevet', [], ['context' => 'eonext_lvs']),
+  ]);
+  $signup->save();
+
+  $node->set('field_display_titles', 0);
+  $node->set('field_paragraphs', [
+    [
+      'target_id' => $intro->id(),
+      'target_revision_id' => $intro->getRevisionId(),
+    ],
+    [
+      'target_id' => $signup->id(),
+      'target_revision_id' => $signup->getRevisionId(),
+    ],
+  ]);
+  $node->save();
+}
+
+/**
+ * Footer copy from https://vedstorebaelt.slagelse.dk/da/ (state: dpl_footer_values).
+ */
+function eonext_lvs_apply_footer_content(): void {
+  $mail_icon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="18" height="18">'
+    . '<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.01L12 13l8-6.99V6H4zm16 12V8.5l-7.4 6.45a1 1 0 0 1-1.2 0L4 8.5V18h16z"/></svg>';
+
+  $footer = [
+    'footer_items' => [
+      [
+        'name' => (string) t('Kontakt os', [], ['context' => 'eonext_lvs']),
+        'content' => [
+          'value' => '<p class="lvs-footer__email-wrap"><a href="mailto:oplev@slagelse.dk" class="lvs-footer__email">'
+            . '<span class="lvs-footer__email-icon">' . $mail_icon . '</span>'
+            . '<span class="lvs-footer__email-text">oplev@slagelse.dk</span></a></p>',
+          'format' => 'basic',
+        ],
+      ],
+      [
+        'name' => (string) t('Find os', [], ['context' => 'eonext_lvs']),
+        'content' => [
+          'value' => '<div class="lvs-footer__address">'
+            . '<h3 class="lvs-footer__address-title">Livet ved Storebælt</h3>'
+            . '<p><span class="lvs-footer__address-line">Kultur, Fritid og Borgerservice</span>'
+            . '<span class="lvs-footer__address-line">4200 Slagelse Kommune</span>'
+            . '<span class="lvs-footer__address-line">CVR. 12345678</span>'
+            . '<span class="lvs-footer__address-line">EAN 87654321</span></p></div>',
+          'format' => 'basic',
+        ],
+      ],
+    ],
+    'secondary_links' => [
+      [
+        'name' => (string) t('Tilgængelighedserklæring', [], ['context' => 'eonext_lvs']),
+        'content' => 'https://slagelse.dk/was',
+      ],
+      [
+        'name' => (string) t('Databeskyttelse', [], ['context' => 'eonext_lvs']),
+        'content' => 'https://www.slagelse.dk/da/om-kommunen/fakta-og-praktiske-oplysninger-1/databeskyttelse/',
+      ],
+    ],
+  ] + eonext_lvs_footer_social_urls();
+
+  \Drupal::state()->set('dpl_footer_values', $footer);
+  \Drupal::service('cache_tags.invalidator')->invalidateTags(['dpl_footer']);
+}
+
+/**
+ * Allows newsletter_subscription paragraphs on page nodes.
+ */
+function eonext_lvs_enable_newsletter_paragraph_on_page(): void {
+  $field = FieldConfig::loadByName('node', 'page', 'field_paragraphs');
+  if (!$field instanceof FieldConfig) {
+    return;
+  }
+
+  $bundle = EONEXT_LVS_NEWSLETTER_PARAGRAPH;
+  $settings = $field->getSetting('handler_settings');
+  if (!is_array($settings)) {
+    $settings = [];
+  }
+  $settings['target_bundles'][$bundle] = $bundle;
+  $settings['target_bundles_drag_drop'][$bundle] = [
+    'weight' => 50,
+    'enabled' => TRUE,
+  ];
+  $field->setSetting('handler_settings', $settings);
+  $field->save();
+}
+
+/**
+ * Loads the node used as the site front page.
+ */
+function eonext_lvs_load_front_page_node(): ?NodeInterface {
+  $front = (string) \Drupal::config('system.site')->get('page.front');
+  if ($front === '') {
+    return NULL;
+  }
+
+  if (preg_match('#^/node/(\d+)$#', $front, $matches)) {
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+    return $node instanceof NodeInterface ? $node : NULL;
+  }
+
+  $internal = \Drupal::service('path.validator')->getValidPath($front);
+  if ($internal && preg_match('#^/node/(\d+)$#', $internal, $matches)) {
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+    return $node instanceof NodeInterface ? $node : NULL;
+  }
+
+  return NULL;
+}
+
+/**
+ * Deletes paragraph entities currently referenced from the front page node.
+ */
+function eonext_lvs_remove_homepage_paragraphs(NodeInterface $node): void {
+  if (!$node->hasField('field_paragraphs') || $node->get('field_paragraphs')->isEmpty()) {
+    return;
+  }
+
+  $paragraphs = [];
+  foreach ($node->get('field_paragraphs') as $item) {
+    $paragraph = $item->entity;
+    if ($paragraph instanceof EntityInterface) {
+      $paragraphs[] = $paragraph;
+    }
+  }
+
+  $node->set('field_paragraphs', []);
+  $node->save();
+
+  foreach ($paragraphs as $paragraph) {
+    $paragraph->delete();
+  }
+}

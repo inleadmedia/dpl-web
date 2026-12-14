@@ -1,0 +1,11 @@
+name: 'EO NEXT LVS (Livet ved Storebælt)'
+type: theme
+description: 'Subtheme of EO NEXT Kultur with Livet ved Storebælt green styling.'
+core_version_requirement: ^10 || ^11
+base theme: eonext_kultur
+libraries:
+  - eonext_lvs_theme/global
+regions:
+  header: Header
+  content: Content
+  footer: Footer

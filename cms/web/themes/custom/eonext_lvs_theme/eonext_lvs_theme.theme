@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * @file
+ * EO NEXT LVS theme hooks.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_preprocess().
+ */
+function eonext_lvs_theme_preprocess(array &$variables): void {
+  $variables['#attached']['library'][] = 'eonext_lvs_theme/global';
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function eonext_lvs_theme_preprocess_page(array &$variables): void {
+  $variables['lvs_theme_path'] = \Drupal::service('extension.list.theme')->getPath('eonext_lvs_theme');
+
+  if (isset($variables['footer_settings']) && is_array($variables['footer_settings'])) {
+    $variables['footer_settings'] += eonext_lvs_footer_social_urls();
+    foreach (eonext_lvs_footer_social_urls() as $key => $url) {
+      $variables['footer_settings'][$key] = $url;
+    }
+  }
+  $theme_path = \Drupal::service('extension.list.theme')->getPath('eonext_lvs_theme');
+  $logo_rel = $theme_path . '/images/livet-ved-storebaelt-logo.png';
+  $logo_file = \Drupal::root() . '/' . $logo_rel;
+  if (!is_readable($logo_file)) {
+    return;
+  }
+
+  $logo_url = '/' . $logo_rel;
+  $logo_alt = (string) t('Livet ved Storebælt', [], ['context' => 'eonext_lvs']);
+
+  $variables['logo'] = [
+    '#theme' => 'novel_logo',
+    '#image' => [
+      '#type' => 'html_tag',
+      '#tag' => 'img',
+      '#attributes' => [
+        'src' => $logo_url,
+        'alt' => $logo_alt,
+        'class' => ['ek-logo'],
+        'width' => '180',
+        'height' => '120',
+        'loading' => 'eager',
+      ],
+    ],
+    '#title' => '',
+    '#place' => '',
+    '#logo_img_enable' => 1,
+  ];
+
+}
+
+/**
+ * Implements hook_theme_suggestions_page_alter().
+ */
+function eonext_lvs_theme_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    $suggestions[] = 'page__front';
+  }
+}

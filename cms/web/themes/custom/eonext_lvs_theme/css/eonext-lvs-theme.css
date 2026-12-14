@@ -1,0 +1,131 @@
+/**
+ * Livet ved Storebælt — green palette (Slagbib Aktuelt / vedstorebaelt.slagelse.dk).
+ */
+
+:root {
+  --elvs-green: #2f5d50;
+  --elvs-green-hover: #2a6458;
+  --elvs-green-muted: #737373;
+  --elvs-cream: #fcf4eb;
+  --elvs-cream-card: #e8eeec;
+  --elvs-rule: #d9e0dd;
+  --ek-navy: var(--elvs-green);
+  --ek-teal: var(--elvs-green);
+  --ek-orange: var(--elvs-green-hover);
+  --ek-cream: var(--elvs-cream);
+  --identity-color-h: 161 !important;
+  --identity-color-s: 33% !important;
+  --identity-color-l: 27% !important;
+}
+
+body {
+  background-color: var(--elvs-cream) !important;
+}
+
+/* Header — light bar like vedstorebaelt.slagelse.dk */
+.header.ek-header {
+  background-color: #fff !important;
+  border-bottom: 1px solid var(--elvs-rule);
+}
+
+.header.ek-header .header__menu-navigation-link,
+.header.ek-header .header__menu-navigation-link:link,
+.header.ek-header .header__menu-navigation-link:visited {
+  color: var(--elvs-green) !important;
+  font-family: var(--elvs-font, "Asap", sans-serif) !important;
+  font-weight: 500 !important;
+  font-size: clamp(1rem, 0.25rem + 0.8vw, 1.125rem);
+  line-height: 1.4 !important;
+  letter-spacing: normal;
+}
+
+.header.ek-header .header__menu-navigation,
+.header-sidebar-nav nav .header__menu-navigation-link {
+  font-family: var(--elvs-font, "Asap", sans-serif) !important;
+}
+
+.header.ek-header .header__button-text,
+.header.ek-header .header__menu-search-input {
+  font-family: var(--elvs-font, "Asap", sans-serif) !important;
+}
+
+.header.ek-header .header__menu-navigation-link:hover,
+.header.ek-header .header__menu-navigation-link:focus {
+  color: var(--elvs-green-hover) !important;
+}
+
+.header.ek-header .header__menu-navigation-item--active-trail .header__menu-navigation-link,
+.header.ek-header .header__menu-navigation-item--active .header__menu-navigation-link {
+  color: var(--elvs-green-hover) !important;
+}
+
+.header.ek-header .header__button-responsive-switch {
+  display: none !important;
+}
+
+.header.ek-header .ek-logo,
+.header.ek-header .logo img {
+  max-height: 56px;
+  width: auto;
+}
+
+/* Buttons / links site-wide */
+.btn-primary,
+.button--primary,
+a.btn-filled {
+  background-color: var(--elvs-green) !important;
+  border-color: var(--elvs-green) !important;
+}
+
+.btn-primary:hover,
+.button--primary:hover,
+a.btn-filled:hover {
+  background-color: var(--elvs-green-hover) !important;
+}
+
+a:link,
+.text-interactive {
+  color: var(--elvs-green);
+}
+
+.lvs-footer a:link,
+.lvs-footer a:visited,
+.lvs-footer .text-interactive {
+  color: #fff !important;
+}
+
+/* Front page (paragraphs on node/15) — kultur uses page-frontpage on <body>. */
+.page-frontpage .field--name-field-paragraphs,
+.path-frontpage .field--name-field-paragraphs {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) var(--ek-chrome-padding-x, 24px) 4rem;
+}
+
+.page-frontpage .paragraph--type--text_body,
+.path-frontpage .paragraph--type--text_body {
+  text-align: center;
+}
+
+.eonext-lvs-home__title {
+  font-family: var(--elvs-font, "Asap", sans-serif) !important;
+  font-size: clamp(1.5rem, 3.323rem + 0.02462 * 100dvw - 38.4px, 4.8rem - 38.4px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: #222;
+  margin: 0 0 1rem;
+}
+
+.eonext-lvs-home__intro {
+  font-family: var(--elvs-font, "Asap", sans-serif) !important;
+  font-size: clamp(1rem, 0.25rem + 0.8vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #333;
+  margin: 0 0 2.5rem;
+}
+
+.page-node-type-page.path-frontpage .breadcrumb {
+  display: none;
+}

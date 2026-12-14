@@ -1,0 +1,8 @@
+name: 'EO NEXT LVS'
+type: module
+description: 'Livet ved Storebælt homepage, external main menu, and newsletter signup.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - easyemail:easyemail

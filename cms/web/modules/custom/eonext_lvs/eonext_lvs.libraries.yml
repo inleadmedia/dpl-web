@@ -1,0 +1,13 @@
+homepage:
+  css:
+    theme:
+      css/eonext-lvs-home.css: {}
+  dependencies:
+    - easyemail/subscription_form
+
+subscription:
+  css:
+    theme:
+      css/eonext-lvs-home.css: {}
+  dependencies:
+    - easyemail/subscription_form

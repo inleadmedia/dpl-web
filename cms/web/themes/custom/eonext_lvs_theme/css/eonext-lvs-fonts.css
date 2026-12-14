@@ -1,0 +1,34 @@
+/**
+ * Livet ved Storebælt typography — Asap (vedstorebaelt.slagelse.dk).
+ */
+
+:root {
+  --elvs-font: "Asap", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ek-font-body: var(--elvs-font);
+  --ek-font-heading: var(--elvs-font);
+  --font-body: var(--elvs-font);
+  --font-title: var(--elvs-font);
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+[class*="text-header"],
+[class*="text-body"],
+[class*="text-button"],
+[class*="text-links"],
+[class*="text-tags"],
+[class*="text-label"],
+[class*="text-small-caption"],
+.text-subtitle,
+.rich-text,
+button,
+input,
+select,
+textarea {
+  font-family: var(--elvs-font) !important;
+}

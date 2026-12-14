@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Install routines for EO NEXT LVS.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function eonext_lvs_install(): void {
+  eonext_lvs_configure_front_page();
+  eonext_lvs_apply_footer_content();
+}

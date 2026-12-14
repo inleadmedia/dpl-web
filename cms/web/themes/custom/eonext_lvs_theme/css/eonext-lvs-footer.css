@@ -1,0 +1,303 @@
+/**
+ * Livet ved Storebælt footer — dark green bar + light text (vedstorebaelt.slagelse.dk).
+ */
+
+.lvs-footer {
+  --lvs-footer-bg: #2f5d50;
+  --lvs-footer-bg-raised: rgb(255 255 255 / 14%);
+  --lvs-footer-bg-raised-hover: rgb(255 255 255 / 22%);
+  --lvs-footer-text: #fff;
+  --lvs-footer-muted: rgb(255 255 255 / 72%);
+  --lvs-footer-rule: rgb(255 255 255 / 18%);
+
+  width: 100vw;
+  max-width: 100vw;
+  margin-top: 3rem;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background-color: var(--lvs-footer-bg) !important;
+  color: var(--lvs-footer-text);
+  font-family: "Asap", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.lvs-footer a,
+.lvs-footer a:link,
+.lvs-footer a:visited {
+  color: var(--lvs-footer-text) !important;
+}
+
+.lvs-footer__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--ek-chrome-padding-x, 24px)
+    max(1.5rem, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 0;
+}
+
+.lvs-footer__brand-link {
+  display: inline-block;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.lvs-footer__brand-text {
+  display: block;
+  font-size: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
+  font-weight: 600;
+  color: var(--lvs-footer-text) !important;
+}
+
+
+.lvs-footer__section-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--lvs-footer-muted);
+}
+
+.lvs-footer__section-body {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--lvs-footer-text);
+}
+
+.lvs-footer__section-body p {
+  margin: 0;
+}
+
+.lvs-footer__address-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--lvs-footer-text);
+}
+
+.lvs-footer__address-line {
+  display: block;
+}
+
+.lvs-footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none !important;
+}
+
+.lvs-footer__email,
+.lvs-footer__email:link,
+.lvs-footer__email:visited,
+.lvs-footer__email-text {
+  color: var(--lvs-footer-text) !important;
+}
+
+.lvs-footer__email:hover,
+.lvs-footer__email:focus,
+.lvs-footer__email:hover .lvs-footer__email-text,
+.lvs-footer__email:focus .lvs-footer__email-text {
+  color: rgb(255 255 255 / 88%) !important;
+}
+
+.lvs-footer__email-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  color: #fff !important;
+  background-color: var(--lvs-footer-bg-raised) !important;
+  border-radius: 50%;
+}
+
+.lvs-footer__email-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.lvs-footer__email-text {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  word-break: break-all;
+}
+
+.lvs-footer__coat-link {
+  display: block;
+  width: 88px;
+  max-width: 100%;
+}
+
+.lvs-footer__coat-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.lvs-footer__secondary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--lvs-footer-rule);
+  width: 100%;
+}
+
+.lvs-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+}
+
+.lvs-footer__legal-link,
+.lvs-footer__legal-link:link,
+.lvs-footer__legal-link:visited {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--lvs-footer-text) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.lvs-footer__legal-link:hover,
+.lvs-footer__legal-link:focus {
+  color: rgb(255 255 255 / 85%) !important;
+}
+
+.lvs-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lvs-footer a.lvs-footer__social-btn,
+.lvs-footer a.lvs-footer__social-btn:link,
+.lvs-footer a.lvs-footer__social-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: #fff !important;
+  background-color: var(--lvs-footer-bg-raised) !important;
+  border: none !important;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+.lvs-footer a.lvs-footer__social-btn:hover,
+.lvs-footer a.lvs-footer__social-btn:focus {
+  color: #fff !important;
+  background-color: var(--lvs-footer-bg-raised-hover) !important;
+}
+
+.lvs-footer a.lvs-footer__social-btn svg {
+  fill: currentColor;
+}
+
+@media (min-width: 656px) {
+  .lvs-footer__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 3vw, 2.5rem);
+    row-gap: 2rem;
+  }
+
+  .lvs-footer__brand {
+    grid-column: 1 / -1;
+    margin-bottom: 0.25rem;
+  }
+
+  .lvs-footer__section--1 {
+    grid-column: 1 / span 4;
+    padding-right: clamp(1rem, 2vw, 1.5rem);
+    border-right: 1px solid var(--lvs-footer-rule);
+  }
+
+  .lvs-footer__section--2 {
+    grid-column: 5 / span 4;
+    padding-right: clamp(1rem, 2vw, 1.5rem);
+    border-right: 1px solid var(--lvs-footer-rule);
+  }
+
+  .lvs-footer__coat {
+    grid-column: 9 / span 4;
+    justify-self: start;
+    align-self: start;
+  }
+
+  .lvs-footer__secondary {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .lvs-footer__legal {
+    flex: 1 1 50%;
+    max-width: 66.666%;
+  }
+
+  .lvs-footer__social {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  .lvs-footer__brand {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+    margin-bottom: 0;
+    align-self: start;
+  }
+
+  .lvs-footer__section--1 {
+    grid-column: 5 / span 3;
+    grid-row: 1;
+  }
+
+  .lvs-footer__section--2 {
+    grid-column: 8 / span 3;
+    grid-row: 1;
+  }
+
+  .lvs-footer__coat {
+    grid-column: 11 / span 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+  }
+
+  .lvs-footer__coat-link {
+    width: 88px;
+  }
+
+  .lvs-footer__secondary {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 100%;
+  }
+
+  .lvs-footer__legal {
+    max-width: 50%;
+  }
+
+  .lvs-footer__social {
+    width: auto;
+    min-width: 33.333%;
+    justify-content: flex-end;
+  }
+}
