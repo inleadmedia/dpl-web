@@ -15,6 +15,44 @@ use Drupal\eonext_translation\Form\TranslationSettingsForm;
 use Drupal\eonext_translation\TranslationService;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\ParagraphInterface;
+use Symfony\Component\Routing\Exception\RouteNotFoundException;
+
+/**
+ * Implements hook_local_tasks_alter().
+ */
+function eonext_translation_local_tasks_alter(array &$local_tasks): void {
+  if (!eonext_translation_route_exists('view.event_series_admin.page_1')) {
+    unset($local_tasks['dpl_admin.events']);
+  }
+}
+
+/**
+ * Implements hook_menu_local_actions_alter().
+ */
+function eonext_translation_menu_local_actions_alter(array &$local_actions): void {
+  foreach ($local_actions as &$action) {
+    if (!isset($action['appears_on'])) {
+      continue;
+    }
+    $action['appears_on'] = array_values(array_filter(
+      $action['appears_on'],
+      'eonext_translation_route_exists',
+    ));
+  }
+}
+
+/**
+ * Whether a named route is registered.
+ */
+function eonext_translation_route_exists(string $route_name): bool {
+  try {
+    \Drupal::service('router.route_provider')->getRouteByName($route_name);
+    return TRUE;
+  }
+  catch (RouteNotFoundException) {
+    return FALSE;
+  }
+}
 
 /**
  * Implements hook_page_attachments().

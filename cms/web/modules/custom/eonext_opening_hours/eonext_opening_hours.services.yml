@@ -16,3 +16,8 @@ services:
     arguments: ['@entity_type.manager']
     tags:
       - { name: event_subscriber }
+
+  eonext_opening_hours.route_subscriber:
+    class: Drupal\eonext_opening_hours\Routing\OpeningHoursRouteSubscriber
+    tags:
+      - { name: event_subscriber }
