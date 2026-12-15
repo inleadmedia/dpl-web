@@ -2,6 +2,8 @@
 
 Prepares an older Redbridge staging database so `task drupal:upgrade` in `cms/Taskfile.yaml` can run without overwriting library-specific configuration.
 
+**Staging QA (EONEXT-445 comment 122104):** see [EONEXT-445-stg-qa-checklist.md](./EONEXT-445-stg-qa-checklist.md) for the post-upgrade checklist (core bump, status report, modules, translation, path cleanup, OH cron, prod).
+
 ## Order of operations
 
 1. Ensure DDEV uses the `redbib` database (`DPL_DDEV_DATABASE=redbib` in `.ddev/config.local.yaml`).
@@ -48,3 +50,20 @@ ddev exec bash -c 'cp /var/www/html/cms/scripts/redbib/config-ignore-import-cand
 ```
 
 Review the diff in `config/sync/config_ignore.settings.yml` before committing.
+
+## Cron (Drush)
+
+**Staging** — on the server as the `redbib` user (after code is deployed):
+
+```bash
+cd /home/redbib/redbib-eonext.stg.inlead.dev/public_html/cms
+./scripts/redbib/install-stg-crontab.sh
+```
+
+That adds a **15-minute** crontab entry calling [`cron-drush.sh`](./cron-drush.sh). Override paths with `REDBIB_CMS_ROOT`, `REDBIB_URI`, `REDBIB_CRON_LOG_DIR` if needed.
+
+Manual run: `REDBIB_URI=https://redbib-eonext.stg.inlead.dev ./scripts/redbib/cron-drush.sh`
+
+**Trusted hosts** — Staging and production hostnames are set in [`web/sites/default/redbib.settings.php`](../web/sites/default/redbib.settings.php), which `settings.php` loads when `LAGOON` is unset. After deploy, confirm **Administration → Reports → Status** shows Trusted Host Settings as enabled.
+
+**DDEV** — optional `web_extra_daemons` in `.ddev/config.local.yaml` runs `drush cron` every 15 minutes in the web container (see comment in that file).
