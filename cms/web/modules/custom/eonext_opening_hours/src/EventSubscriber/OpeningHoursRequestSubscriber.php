@@ -7,7 +7,6 @@ namespace Drupal\eonext_opening_hours\EventSubscriber;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
@@ -36,29 +35,26 @@ class OpeningHoursRequestSubscriber implements EventSubscriberInterface {
     return [
       // Before AuthenticationSubscriber (300): library Bearer is not OAuth / user token.
       KernelEvents::REQUEST => [
-        ['stripBearerOnPublicListGet', 310],
+        ['stripLibraryBearerBeforeAuth', 310],
         ['onRequest', 10],
       ],
     ];
   }
 
   /**
-   * Removes Authorization on GET list reads so anonymous cookie auth can succeed.
+   * Removes the library Bearer header before Drupal authentication runs.
    *
    * React's CMS mutator sends the agency library token on all API calls. Global
    * OAuth and dpl_login_user_token reject that Bearer with 401 even when the REST
-   * resource only allows cookie authentication.
+   * resource only allows cookie authentication (list GET, create, update, delete).
    */
-  public function stripBearerOnPublicListGet(RequestEvent $event): void {
+  public function stripLibraryBearerBeforeAuth(RequestEvent $event): void {
     if (!$event->isMainRequest()) {
       return;
     }
     $request = $event->getRequest();
-    if ($request->getMethod() !== Request::METHOD_GET) {
-      return;
-    }
     $path = $request->getPathInfo();
-    if (!preg_match('#^(/[a-z]{2})?/api/v1/opening_hours/?$#', $path)) {
+    if (!preg_match('#^(/[a-z]{2})?/api/v1/opening_hours#', $path)) {
       return;
     }
     if ($request->headers->has('Authorization')) {
