@@ -3,3 +3,5 @@ name: EO Next Branch Opening Hours
 description: Show branch opening hours only.
 package: EO next
 core_version_requirement: ^10 || ^11
+dependencies:
+  - dpl_opening_hours:dpl_opening_hours

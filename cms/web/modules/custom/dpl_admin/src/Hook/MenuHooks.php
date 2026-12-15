@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\dpl_admin\Hook;
 
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
@@ -23,6 +24,7 @@ class MenuHooks {
   public function __construct(
     protected MessengerInterface $messenger,
     TranslationInterface $stringTranslation,
+    protected ModuleHandlerInterface $moduleHandler,
   ) {
     $this->setStringTranslation($stringTranslation);
   }
@@ -40,6 +42,11 @@ class MenuHooks {
 
     // Remove the duplicate "Clone" tab on eventseries.
     unset($local_tasks['entity_clone.clone:eventseries.clone_tab']);
+
+    // The event series admin view is provided by dpl_event.
+    if (!$this->moduleHandler->moduleExists('dpl_event')) {
+      unset($local_tasks['dpl_admin.events']);
+    }
   }
 
   /**
