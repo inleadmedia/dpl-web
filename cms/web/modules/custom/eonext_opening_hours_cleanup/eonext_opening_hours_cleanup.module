@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Deletes opening hours instances older than a configured number of days.
+ */
+
+declare(strict_types=1);
+
+use Drupal\eonext_opening_hours_cleanup\OpeningHoursCleaner;
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function eonext_opening_hours_cleanup_install(): void {
+  foreach (['administrator', 'local_administrator'] as $role_id) {
+    $role = Role::load($role_id);
+    if ($role && !$role->isAdmin()) {
+      $role->grantPermission('delete old opening hours');
+      $role->save();
+    }
+  }
+}
+
+/**
+ * Implements hook_cron().
+ */
+function eonext_opening_hours_cleanup_cron(): void {
+  \Drupal::service(OpeningHoursCleaner::class)->deleteOlderThanConfigured();
+}

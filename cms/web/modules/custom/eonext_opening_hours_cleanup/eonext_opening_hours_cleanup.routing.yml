@@ -1,0 +1,7 @@
+eonext_opening_hours_cleanup.settings:
+  path: '/admin/config/system/opening-hours-cleanup'
+  defaults:
+    _form: '\Drupal\eonext_opening_hours_cleanup\Form\SettingsForm'
+    _title: 'Opening hours cleanup'
+  requirements:
+    _permission: 'delete old opening hours'

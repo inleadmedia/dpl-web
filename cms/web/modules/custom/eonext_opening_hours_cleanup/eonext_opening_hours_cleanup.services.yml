@@ -1,0 +1,12 @@
+services:
+  _defaults:
+    autowire: true
+
+  logger.channel.eonext_opening_hours_cleanup:
+    parent: logger.channel_base
+    arguments: ['eonext_opening_hours_cleanup']
+
+  Drupal\eonext_opening_hours_cleanup\OpeningHoursCleaner:
+    arguments:
+      $repetitionRepository: '@dpl_opening_hours.repetition_repository'
+      $logger: '@logger.channel.eonext_opening_hours_cleanup'
