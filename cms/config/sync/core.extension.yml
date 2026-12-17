@@ -6,7 +6,6 @@ module:
   admin_user_language: 0
   administerusersbyrole: 0
   antibot: 0
-  autowire_plugin_trait: 0
   azure_mailer: 0
   basic_auth: 0
   better_exposed_filters: 0
@@ -102,6 +101,7 @@ module:
   entity_clone_template: 0
   entity_reference_revisions: 0
   enum_field: 0
+  error_page: 0
   evac: 0
   externalauth: 0
   facets: 0

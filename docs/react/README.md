@@ -3,6 +3,12 @@
 A set of React components and applications providing self-service features for
 Danish public libraries.
 
+## Gotchas worth knowing up front
+
+- **Error boundary uses a portal** whose container id comes from
+  `errorMessagesConfig`. If the host hasn't supplied that config, errors
+  fail silently — by design. Storybook default args provide one.
+
 ## Development
 
 ### Requirements
@@ -45,14 +51,6 @@ Usage of these systems require a valid client id and secret which must be
 obtained from your library partner or directly from DBC, the company responsible
 for running Adgangsplatformen and OpenPlatform.
 
-This project include a client id that matches the storybook setup which can be
-used for development purposes. You can use the `/auth` story to sign in to
-Adgangsplatformen for the storybook context.
-
-(Note: if you enter Adgangsplatformen again after signing it, you will get
-signed out, and need to log in again. This is not a bug, as you stay logged
-in otherwise.)
-
 #### Library token
 
 To test the apps that is indifferent to wether the user is authenticated or not
@@ -64,40 +62,25 @@ Workflow:
 
 ### Standard and style
 
-#### JavaScript + JSX
-
-For static code analysis, we use the recommended ESLint rules included in the
-ESLint package, and for formatting we make use of
-[Prettier](https://github.com/prettier/prettier) with the default configuration.
-The above choices have been influenced by a multitude of factors:
-
-- Historically Drupal core have been making use of the Airbnb JavaScript Style Guide.
-- We previously used Airbnb for linting. This change is documented in
-  [ADR-009: Remove Airbnb Lint Rules](../docs/adr/adr-009-remove-airbnb-lint-rules.md).
-
-This makes future adoption easier for onboarding contributors and support is to
-be expected for a long time.
+See [the code guidelines](./code-guidelines.md).
 
 ### Create a new application
 
 <details>
   <summary>1. Create a new application component</summary>
 
-```javascript
-// ./src/apps/my-new-application/my-new-application.jsx
-import React from "react";
-import PropTypes from "prop-types";
+```tsx
+// ./src/apps/my-new-application/my-new-application.tsx
+import React, { FC } from "react";
 
-export function MyNewApplication({ text }) {
-  return <h2>{text}</h2>;
-}
-
-MyNewApplication.defaultProps = {
-  text: "The fastest man alive!"
+type MyNewApplicationProps = {
+  text?: string;
 };
 
-MyNewApplication.propTypes = {
-  text: PropTypes.string
+const MyNewApplication: FC<MyNewApplicationProps> = ({
+  text = "The fastest man alive!"
+}) => {
+  return <h2>{text}</h2>;
 };
 
 export default MyNewApplication;
@@ -108,18 +91,17 @@ export default MyNewApplication;
 <details>
   <summary>2. Create the entry component</summary>
 
-```javascript
-// ./src/apps/my-new-application/my-new-application.entry.jsx
-import React from "react";
-import PropTypes from "prop-types";
+```tsx
+// ./src/apps/my-new-application/my-new-application.entry.tsx
+import React, { FC } from "react";
 import MyNewApplication from "./my-new-application";
 
 // The props of an entry is all of the data attributes that were
 // set on the DOM element. See the section on "Naive app mount." for
 // an example.
-export function MyNewApplicationEntry(props) {
+const MyNewApplicationEntry: FC = () => {
   return <MyNewApplication text="Might be from a server?" />;
-}
+};
 
 export default MyNewApplicationEntry;
 ```
@@ -234,21 +216,18 @@ appropriate.
 <details>
   <summary>2. Add the class to your application</summary>
 
-```javascript
-// ./src/apps/my-new-application/my-new-application.jsx
-import React from "react";
-import PropTypes from "prop-types";
+```tsx
+// ./src/apps/my-new-application/my-new-application.tsx
+import React, { FC } from "react";
 
-export function MyNewApplication({ text }) {
-  return <h2 className="warm">{text}</h2>;
-}
-
-MyNewApplication.defaultProps = {
-  text: "The fastest man alive!"
+type MyNewApplicationProps = {
+  text?: string;
 };
 
-MyNewApplication.propTypes = {
-  text: PropTypes.string
+const MyNewApplication: FC<MyNewApplicationProps> = ({
+  text = "The fastest man alive!"
+}) => {
+  return <h2 className="warm">{text}</h2>;
 };
 
 export default MyNewApplication;
@@ -319,29 +298,18 @@ some structural differences might be needed.
 <details>
   <summary>1. Create the atom</summary>
 
-```javascript
-// ./src/components/atoms/my-new-atom/my-new-atom.jsx
-import React from "react";
-import PropTypes from "prop-types";
+```tsx
+// ./src/components/atoms/my-new-atom/my-new-atom.tsx
+import React, { FC, ReactNode } from "react";
 
-/**
- * A simple button.
- *
- * @export
- * @param {object} props
- * @returns {ReactNode}
- */
-export function MyNewAtom({ className, children }) {
-  return <button className={`btn ${className}`}>{children}</button>;
-}
-
-MyNewAtom.propTypes = {
-  className: PropTypes.string,
-  children: PropTypes.node.isRequired
+type MyNewAtomProps = {
+  className?: string;
+  children: ReactNode;
 };
 
-MyNewAtom.defaultProps = {
-  className: ""
+// A simple button.
+const MyNewAtom: FC<MyNewAtomProps> = ({ className = "", children }) => {
+  return <button className={`btn ${className}`}>{children}</button>;
 };
 
 export default MyNewAtom;
@@ -393,28 +361,24 @@ export function WithText() {
   <summary>5. Import the atom into the applications or other components where
 you would want to use it</summary>
 
-```javascript
-// ./src/apps/my-new-application/my-new-application.jsx
-import React, { Fragment } from "react";
-import PropTypes from "prop-types";
+```tsx
+// ./src/apps/my-new-application/my-new-application.tsx
+import React, { FC } from "react";
+import MyNewAtom from "../../components/atoms/my-new-atom/my-new-atom";
 
-import MyNewAtom from "../../components/atom/my-new-atom/my-new-atom";
-
-export function MyNewApplication({ text }) {
-  return (
-    <Fragment>
-      <h2 className="warm">{text}</h2>
-      <MyNewAtom className="additional-class" />
-    </Fragment>
-  );
-}
-
-MyNewApplication.defaultProps = {
-  text: "The fastest man alive!"
+type MyNewApplicationProps = {
+  text?: string;
 };
 
-MyNewApplication.propTypes = {
-  text: PropTypes.string
+const MyNewApplication: FC<MyNewApplicationProps> = ({
+  text = "The fastest man alive!"
+}) => {
+  return (
+    <>
+      <h2 className="warm">{text}</h2>
+      <MyNewAtom className="additional-class">Click me!</MyNewAtom>
+    </>
+  );
 };
 
 export default MyNewApplication;
@@ -429,7 +393,7 @@ export default MyNewApplication;
 Repeat all of the same steps as with an atom but place it in it's own directory
 inside `components`.
 
-Such as `./src/components/my-new-component/my-new-component.jsx`
+Such as `./src/components/my-new-component/my-new-component.tsx`
 
 ### Editor example configuration
 
@@ -551,19 +515,24 @@ The above `data-id` would be accessed as `props.id` and `data-error-text` as
 <details>
   <summary>Example</summary>
 
-```javascript
-// ./src/apps/my-new-application/my-new-application.entry.jsx
-import React from "react";
-import PropTypes from "prop-types";
-import MyNewApplication from './my-new-application.jsx';
+```tsx
+// ./src/apps/my-new-application/my-new-application.entry.tsx
+import React, { FC } from "react";
+// Here MyNewApplication is assumed to take an `id: string` prop.
+import MyNewApplication from "./my-new-application";
 
-export function MyNewApplicationEntry({ id }) {
+type MyNewApplicationEntryProps = {
+  id: string;
+};
+
+const MyNewApplicationEntry: FC<MyNewApplicationEntryProps> = ({ id }) => {
   return (
     <MyNewApplication
       // 870970-basis:54172613
       id={id}
     />
-}
+  );
+};
 
 export default MyNewApplicationEntry;
 ```
@@ -611,13 +580,13 @@ In such a situation you should fork this project and extend it to your own needs
 by [implementing new applications](#create-a-new-application). New applications
 can reuse various levels of infrastructure provided by the project such as:
 
-1. [Integration with various webservices](src/core)
-2. [User authentication and token management](src/core)
+1. [Integration with various webservices](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
+2. [User authentication and token management](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
 3. [Visual atoms or components](#cross-application-components)
-4. Visual representations of [existing applications](src/apps)
+4. Visual representations of [existing applications](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/apps)
 5. [Styling using SCSS](#style-your-application)
 6. Test infrastructure
-7. [Application mounting](src/core)
+7. [Application mounting](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/react/src/core)
 
 Once the customization is complete the result can be packaged for distribution
 by pushing the changes to the forked repository:

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import serviceUrlArgs, {
   argTypes as serviceUrlArgTypes
 } from "../../core/storybook/serviceUrlArgs";
@@ -219,10 +219,6 @@ const meta: Meta<typeof MaterialEntry> = {
     },
     subjectNumberText: {
       description: "Subject number (Emnetal)",
-      control: { type: "text" }
-    },
-    inSeriesText: {
-      description: "In series",
       control: { type: "text" }
     },
     loginToSeeReviewText: {
@@ -515,14 +511,6 @@ const meta: Meta<typeof MaterialEntry> = {
     },
     onlineInternalResponseLoanedTitleText: {
       description: "reader/player Loan response title",
-      control: { type: "text" }
-    },
-    onlineInternalResponseReservedSubtitleText: {
-      description: "reader/player reservation response subtitle",
-      control: { type: "text" }
-    },
-    onlineInternalResponseReservedTitleText: {
-      description: "reader/player reservation response title",
       control: { type: "text" }
     },
     onlineInternalErrorsText: {
@@ -854,7 +842,7 @@ const meta: Meta<typeof MaterialEntry> = {
     seriesUrl: "/serie/:seriesid",
     materialUrl: "/work/:workid",
     advancedSearchUrl: "/advancedsearch",
-    wid: "work-of:870970-basis:140058203",
+    wid: "work-of:870970-basis:143745023",
     agencyIdConfig: "710100",
     localSubjectsAgencyIdsConfig: "",
     smsNotificationsForReservationsEnabledConfig: "1",
@@ -894,7 +882,6 @@ const meta: Meta<typeof MaterialEntry> = {
     inSameSeriesText: "In the same series",
     numberDescriptionText: "Nr.",
     subjectNumberText: "Emnetal",
-    inSeriesText: "in series",
     loginToSeeReviewText: "Login to see the review.",
     cantViewReviewText: "Cannot view the review.",
     ratingIsText:
@@ -984,9 +971,6 @@ const meta: Meta<typeof MaterialEntry> = {
     onlineInternalResponseLoanedSubtitleText: "@title is borrowed to you",
     onlineInternalResponseLoanedTitleText:
       "You have now borrowed the material!",
-    onlineInternalResponseReservedSubtitleText: "@title is reserved for you",
-    onlineInternalResponseReservedTitleText:
-      "The material is now reserved for you!",
     onlineInternalErrorsText: "something went wrong",
     onlineInternalSuccessLoanedText:
       "You can read/listen to the material until @expirationDate",
@@ -1334,22 +1318,11 @@ export const MaterialWithClosedPublizonReservations: Story = {
   }
 };
 
-// TEMPORARY, with the toleration flag it exercises: the adapter answers 404
-// for materials the catalogue lists but WeDoBooks has not provisioned yet,
-// and this story lets the tests cover that they render as unavailable
-// rather than fail the page.
-export const MaterialWithTolerantBiblioAdapter: Story = {
-  args: {
-    ...Default.args,
-    useBiblioAdapterConfig: "1",
-    biblioTolerateUnknownMaterialsConfig: "1"
-  }
-};
-
 export const KviklanAvailability: Story = {
   name: "Kviklan availability Inlead injection",
   args: {
     ...Default.args,
+    useBiblioAdapterConfig: "1",
     wid: "work-of:870970-basis:140058203",
     isInjectionExample: true
   }

@@ -37,7 +37,7 @@ if (InstallerKernel::installationAttempted()) {
   // During the installation we can end up in situations where both JSONLog ond
   // Drupal will output messages. Squash any messages coming from JSONLog by
   // setting a low (meaning high) threshold.
-  $config['jsonlog.settings']['jsonlog_stdout'] = TRUE;
+  $config['jsonlog.settings']['jsonlog_stderr'] = TRUE;
   $config['jsonlog.settings']['jsonlog_severity_threshold'] = 0;
 }
 
@@ -61,6 +61,16 @@ if (getenv('MARIADB_DATABASE_OVERRIDE')) {
     'prefix' => '',
   ];
 }
+
+// Show a user-friendly Danish error page instead of the core error
+// when Drupal fails hard. The handlers are registered here rather than by
+// the module, as the container may not be available when the error occurs.
+// @see https://www.drupal.org/project/error_page
+if (PHP_SAPI !== 'cli') {
+  set_error_handler(['Drupal\error_page\ErrorPageErrorHandler', 'handleError']);
+  set_exception_handler(['Drupal\error_page\ErrorPageErrorHandler', 'handleException']);
+}
+$settings['error_page']['template_dir'] = $app_root . '/../error_page';
 
 // Exclude certain modules from configuration export.
 $settings['config_exclude_modules'] = [
@@ -122,10 +132,10 @@ if (getenv('CI')) {
   $config['dpl_fbi.settings'] = ['base_url' => 'http://fbi.dpl-cms.local/[profile]/graphql'];
   $config['dpl_fbs.settings'] = ['base_url' => 'http://fbs.dpl-cms.local'];
   $config['dpl_publizon.settings'] = ['base_url' => 'https://pubhub-openplatform.dbc.dk'];
-  // Adressevælgeren, the Danish address API used by dk_address, is not
-  // mocked: it currently accepts the shared token the module ships with, so
-  // CI calls the real API. That also makes CI notice the day
-  // Klimadatastyrelsen retire the shared token.
+  // Adressevælgeren, the Danish address API used by dk_address. Mocked, as
+  // the real API now and then answers a search with no hits, which fails the
+  // tests that pick an address.
+  $config['dk_address.settings']['api_url'] = 'http://adressevaelger.dpl-cms.local';
   // Adgangsplatformen OpenID Connect client.
   $config['openid_connect.client.adgangsplatformen']['settings']['authorization_endpoint'] = 'http://adgangsplatformen.dpl-cms.local/oauth/authorize';
   $config['openid_connect.client.adgangsplatformen']['settings']['token_endpoint'] = 'http://adgangsplatformen.dpl-cms.local/oauth/token/';
@@ -262,4 +272,15 @@ if (getenv('LAGOON')) {
       ],
     ];
   }
+}
+
+// TEMPORARY - DO NOT MERGE. Break the database connection for web requests on
+// the PR environment for DDF-849, to show the error page from a real failure.
+// CLI is left alone so drush deploy still works during the Lagoon build.
+if (
+  getenv('LAGOON_PROJECT') === 'dpl-web'
+  && getenv('LAGOON_ENVIRONMENT') === 'pr-2539'
+  && PHP_SAPI !== 'cli'
+) {
+  $databases['default']['default']['host'] = 'does-not-exist.invalid';
 }

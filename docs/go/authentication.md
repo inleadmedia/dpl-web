@@ -10,7 +10,7 @@ There are two ways of logging into the Go application:
 Both run through the CMS and Adgangsplatformen. A Unilogin login is an
 Adgangsplatformen login with Unilogin forced as identity provider. The type
 of the user token the CMS hands out decides which kind of Go session is
-created. See ADR-013.
+created. See [ADR-013](./architecture/adr-013-unilogin-via-adgangsplatformen.md).
 
 ## Go session
 
@@ -60,7 +60,7 @@ fields are set depends on the session type:
 - **`adgangsplatformenLibraryToken`** is copied from the library token cookie
   by `getSession()` on every request, whatever the session type.
 - **`validatedAt`** records when the middleware last asked the CMS whether the
-  session is still alive (ADR-012).
+  session is still alive ([ADR-012](./architecture/adr-012-session-follows-user-token.md)).
 - **The user token never reaches the browser.** `/auth/session` leaves out
   `userToken` and `adgangsplatformenLibraryToken`. Client code that only needs
   the type reads the `go-session:type` cookie (see below).
@@ -107,11 +107,12 @@ sequenceDiagram
     CMS->>Go: The CMS redirects to a callback endpoint in Go
     Note over CMS,Go: By passing the Drupal SESS* cookie in the header<br/>Go is authorized and identified as the Drupal user
     CMS Graphql API-->>Go: Go fetches the user token and its type from CMS API
-    alt type is unilogin_user
+    Note over Go: The token type, not the button clicked,<br/>decides the session type
+    alt token type is unilogin_user
         Adgangsplatformen-->>Go: Go fetches the userinfo with the token
         Go->>Go: Go saves a unilogin session with the uni-id and institution ids
-    else type is user or unregistered_user
-        Go->>Go: Go saves an adgangsplatformen session with the user token attached
+    else token type is user or unregistered_user
+        Go->>Go: Go saves an adgangsplatformen session with the user token<br/>and the patron name from FBS, if any
     end
     Go->>Go: Go saves the go session type cookie
     Go->>Go: Patron is redirected to the user profile page
@@ -124,7 +125,7 @@ so the session type always follows the token type.
 
 ### Unilogin user info
 
-The local Pubhub adapter (ADR-005) needs the student's uni-id, which is the
+The local Pubhub adapter ([ADR-005](./architecture/adr-005-dual-login-and-publizon-adapter.md)) needs the student's uni-id, which is the
 card number, and institution ids, of which loans go through the first. Go
 reads them from the Adgangsplatformen userinfo endpoint
 (`auth.adgangsplatformen-userinfo-url`, overridable with
@@ -180,6 +181,32 @@ flowchart TD
     SessionExist -->|No| RedirectToFrontpage
 ```
 
+### Logout initiated on the GO site
+
+Go destroys its own session first, then sends the patron through the CMS so
+the Drupal session and the Adgangsplatformen single sign-on session end too.
+The logout url comes from the CMS (`goConfiguration.public.logoutUrls`) and
+carries `current-path=/go-logout`, which tells the CMS where to go afterwards:
+
+```mermaid
+sequenceDiagram
+    actor Patron
+    participant Go
+    participant CMS
+    participant Adgangsplatformen
+    Patron->>Go: Clicks logout on the Go site (/auth/logout)
+    Go->>Go: Destroys the Go session, whether Adgangsplatformen or Unilogin
+    CMS-->>Go: Go fetches the logout url from the CMS
+    Go->>CMS: Redirects to the CMS logout url (current-path=/go-logout)
+    CMS->>CMS: Logs the user out of Drupal
+    CMS->>Adgangsplatformen: Redirects to single logout
+    Adgangsplatformen->>CMS: Redirects back to /go-logout
+    CMS->>Go: Redirects to the Go front page
+```
+
+If the logout url cannot be fetched, Go redirects straight to its front page;
+the Go session is already gone, but the Drupal session is left as it is.
+
 ### Logout initiated on the CMS site
 
 The session is shared with the CMS site, but the
@@ -228,7 +255,7 @@ adds the token server-side. Only a patron's token is sent as a user token
 towards Publizon.
 
 The user token cannot be renewed, so the Go session lives exactly as long as
-the token, whatever its type (see ADR-012 and ADR-013). Drupal logs out users
+the token, whatever its type (see [ADR-012](./architecture/adr-012-session-follows-user-token.md) and [ADR-013](./architecture/adr-013-unilogin-via-adgangsplatformen.md)). Drupal logs out users
 whose token has expired, on the first request that reaches it — including the
 one Go makes to read the token. When it expires:
 

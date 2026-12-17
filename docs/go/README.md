@@ -1,4 +1,4 @@
-![GO logo](../public/icons/logo-white-readme.svg)
+![GO logo](https://raw.githubusercontent.com/danskernesdigitalebibliotek/dpl-web/develop/go/public/icons/logo-white-readme.svg)
 
 <p>
   <br/>
@@ -78,7 +78,7 @@ The application is now running at [https://localhost:3000](https://localhost:300
 - [shadcn/ui][shadcn]
 - [Tailwind CSS][tailwind]
 - [ESLint][eslint] & [Prettier][prettier]
-- [Storybook][storybook] & [Chromatic][chromatic]
+- [Storybook][storybook] & visual regression testing
 - [cypress][cypress]
 - [Vitest][vitest]
 
@@ -141,7 +141,7 @@ In the project, you'll see the following folders and files:
 
 | File                      | Description                                                                                                                                                                                                       |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| go-ci.yml                 | Everything that gates a change to `go/` or `packages/`: ESLint, Prettier, type check, Vitest unit tests, a check that the committed generated clients are up to date, a Storybook build shared by the accessibility (Axe/Playwright), Chromatic and Argos jobs, and Cypress E2E. |
+| go-ci.yml                 | Everything that gates a change to `go/` or `packages/`: ESLint, Prettier, type check, Vitest unit tests, a check that the committed generated clients are up to date, a Storybook build shared by the accessibility (Axe/Playwright) and Argos jobs, and Cypress E2E. |
 | go-build-base-image.yml   | Builds `go/lagoon/stage1.dockerfile` and pushes it to `ghcr.io/danskernesdigitalebibliotek/dpl-web-go`. Called by `lagoon-deploy.yml` with `secrets: inherit`, and runs on its own for semver tags.                                          |
 | lagoon-deploy.yml         | Builds the Go base image, then sends a deploy webhook to Lagoon for pull requests and pushes to `develop`, `main`, `go-demo` and `go-playground`.                                                                  |
 | lagoon-close.yml          | Tears down the Lagoon environment when a pull request is closed.                                                                                                                                                  |
@@ -150,19 +150,19 @@ In the project, you'll see the following folders and files:
 
 ### UI components from shadcn/ui
 
-We use [shadcn/ui][shadcn] to speed up the development of UI components. Imported components are located in [/components/shadcn](./components/shadcn/).
+We use [shadcn/ui][shadcn] to speed up the development of UI components. Imported components are located in `/components/shadcn`.
 
-If you're developing a component that requires additional logic beyond the initially installed component styles or logic, copy the imported code into a new component in the [/components/shared](./components/shared/) folder. This ensures that components imported by shadcn do not replace previously installed components.
+See [the code guidelines](./code-guidelines.md#components) for how to extend an imported component.
 
 ### Tailwind
 
-We use Tailwind CSS to style the project. Tailwind's predefined classes are configured in the `tailwind.config.ts` file, which references CSS variables defined in the `globals.css` file. This ensures that CSS variables are accessible through both CSS and Tailwind classes when developing components. When creating new variables, add the style as a variable in the `globals.css` file and include this variable in the Tailwind config. Additionally, the [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) extension provides autocomplete features for a smoother development experience.
+We use Tailwind CSS to style the project. The design tokens are CSS variables defined in `styles/globals.css` and made available as Tailwind classes in `styles/theme.css`. The [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss) extension provides autocomplete features for a smoother development experience.
 
-When introducing new classes, make sure to reuse existing ones and maintain consistency. Use the grid system for placing elements and apply the predefined spacing variables consistently.
+See [the code guidelines](./code-guidelines.md#styling) for how to add tokens and classes.
 
 ### Codegen
 
-In this project, we use codegen to generate REST clients (via `orval`) and GraphQL types and queries (via `graphql-codegen`) from API contracts. The contracts are **vendored** in the repo-root [`/schemas`](../../schemas/) directory — codegen never live-introspects a running service. See [`/schemas/README.md`](../../schemas/README.md) for the design rules and the `task schemas:refresh:*` flow that keeps the vendored contracts up to date.
+In this project, we use codegen to generate REST clients (via `orval`) and GraphQL types and queries (via `graphql-codegen`) from API contracts. The contracts are **vendored** in the repo-root [`/schemas`](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/schemas) directory — codegen never live-introspects a running service. See [`/schemas/README.md`](https://github.com/danskernesdigitalebibliotek/dpl-web/blob/develop/schemas/README.md) for the design rules and the `task schemas:refresh:*` flow that keeps the vendored contracts up to date.
 
 Run all generators via `task codegen` (or any of the per-generator subtasks listed by `task --list`):
 
@@ -178,11 +178,7 @@ Generated output lives in `lib/rest/` (REST), `lib/graphql/generated/` (GraphQL)
 
 ### Custom types
 
-Custom types are manually defined TypeScript types that are used throughout the application to ensure type safety and improve code readability.
-
-When creating a custom type, please write a `T` before the name of the type to refer to the variable as a type. This helps to avoid confusion between types and other functionalities.
-
-To add a custom type, create a new file in the `lib/types` directory and define your types using TypeScript's `type` or `interface` keywords.
+Custom types are manually defined TypeScript types that are used throughout the application to ensure type safety and improve code readability. See [the code guidelines](./code-guidelines.md#types) for how to name and place them.
 
 ### xState
 
@@ -198,7 +194,7 @@ Storybook is an essential tool in our development workflow for several reasons:
 
 1. **Component Isolation**: It allows us to develop and test UI components in isolation, ensuring that each component works as expected without dependencies on the rest of the application.
 2. **Visual Documentation**: Storybook provides a visual representation of our components, making it easier for developers and designers to understand and collaborate on the UI.
-3. **Automated Testing**: With integrations like Chromatic, we can automate visual regression testing to catch UI changes and bugs early in the development process.
+3. **Automated Testing**: With visual regression testing, we can catch unintended UI changes and bugs early in the development process.
 4. **Reusable Components**: By documenting components in Storybook, we promote reusability and consistency across the application, reducing duplication and improving maintainability.
 
 To start Storybook, run the following command:
@@ -209,7 +205,7 @@ pnpm run storybook
 
 This will launch the Storybook server, and you can view the component library in your browser at [http://localhost:6006](http://localhost:6006).
 
-**_We create Storybook stories strictly on a "render component" basis. This means focusing on smaller atomic components that are not specific to generated code._**
+See [the code guidelines](./code-guidelines.md#components) for which components get a story.
 
 ### Cypress
 
@@ -249,13 +245,13 @@ When creating a pull request, follow these steps:
 
 1. Create a new pull request `feature`->`main`.
 2. Add relevant information to the PR template. At a minimum, include a link to the ticket (if available) and a description.
-3. Resolve any merge conflicts, fix errors in workflows, and check Chromatic to ensure new changes do not cause conflicts in the app. The PR creator is responsible for these checks.
+3. Resolve any merge conflicts, fix errors in workflows, and check the visual regression tests to ensure new changes do not introduce unintended visual changes. The PR creator is responsible for these checks.
 4. Await approval from a relevant team member for the changes to the code.
 5. Merge the code to `main` and delete the feature branch to clean up.
 
 ### Reviewing a PR
 
-1. Review the code changes to ensure they meet the project's coding standards and requirements.
+1. Review the code changes to ensure they meet [the code guidelines](./code-guidelines.md) and requirements.
 2. Provide constructive feedback and request any necessary changes. **Suggestions** are optional for the creator to fix, while **change requests** must be addressed.
 3. Approve the PR if everything looks good, or request changes if there are issues that need to be addressed.
 
@@ -309,9 +305,7 @@ These all run as jobs in `go-ci.yml` on every pull request touching `go/` or
 
 5. **Accessibility Testing**: the `accessibility` job runs accessibility tests on each [Storybook] Story using [Axe] through [Playwright]. This ensures that the application meets accessibility standards and provides a better user experience for all users.
 
-6. **Visual Regression Testing**: the `chromatic` job runs Chromatic to visualize and test UI components in [Storybook]. This helps catch visual regressions and ensures that UI changes do not introduce unexpected issues.
-
-   The `argos` job runs [Argos] next to Chromatic while we evaluate it. It screenshots every story in mobile and desktop mode inside the Playwright image matching the installed Playwright, and uploads them to the `dpl-web` Argos project as the `go` build, reported as `argos/go`. Approve the changes your pull request explains, and **Ignore** the ones it cannot explain, so the ignored changes show how much noise Argos produces. The visual suite lives in `.storybook/test-runners/visual`; tag a story `skip-ui-tests` to leave it out.
+6. **Visual Regression Testing**: the `argos` job runs [Argos] on every [Storybook] story, so that UI changes do not introduce unexpected visual changes. It screenshots every story in mobile and desktop mode inside the Playwright image matching the installed Playwright, and uploads them to the `dpl-web` Argos project as the `go` build, reported as `argos/go`, and deploys the Storybook build as a preview, linked from Argos' comment on the pull request. Approve the changes your pull request explains, and **Ignore** the ones it cannot explain, so Argos hides them on later builds. The visual suite lives in `.storybook/test-runners/visual`; tag a story `skip-ui-tests` to leave it out.
 
    Stories may only load files the Storybook itself serves, so their screenshots never depend on another server. The suite fails a story that requests anything else and names the URL. Keep such files in the Storybook or generate them. The few requests that may leave it are listed, with their reasons, in `.storybook/test-runners/external-requests.ts`.
 
@@ -352,7 +346,6 @@ They are compared with `develop`; set `BASE` to compare with another branch, e.g
 [eslint]: https://eslint.org/
 [prettier]: https://prettier.io/
 [storybook]: https://storybook.js.org/
-[chromatic]: https://www.chromatic.com/
 [Argos]: https://argos-ci.com/
 [react-query]: https://tanstack.com/query/latest/docs/framework/react/overview
 [xstate]: https://xstate.js.org/

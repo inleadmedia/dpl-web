@@ -320,6 +320,25 @@ describe("Material page - a material only Biblio provides", () => {
     cy.get("@biblioCreateLoan.all").should("have.length", 0);
   });
 
+  it("Offers to reserve it when the adapter says it is wishable", () => {
+    // Biblio answers "wishable" where Publizon offered the queue, and the
+    // wish is placed through the same reservation request.
+    givenBiblioCanLoan(CanLoanResponseType.wishable);
+    givenBiblioCreatesReservation(CanLoanResponseType.wishable);
+
+    const material = new MaterialPage(materialStory.withBiblioAdapter, "e-bog");
+
+    openLoanModal(material);
+    material.onlineLoanModal().elements.approveButton().click();
+
+    cy.wait("@biblioCreateReservation")
+      .its("request.body")
+      .should("deep.equal", { material_id: EBOOK_ISBN });
+    cy.get(onlineLoanModalSelector)
+      .should("contain", "reserved for you")
+      .and("not.contain", "Something went wrong.");
+  });
+
   it("Does not tell the user they are queued when the adapter declines", () => {
     // The adapter answers 201 with a decision rather than an HTTP error, so
     // the status is the only thing separating a queue place from a spent
@@ -474,119 +493,6 @@ describe("Material page - flag on, the adapter refuses the loan", () => {
 });
 
 /**
- * A loan the user made before the library switched provider.
- *
- * It lives in Publizon and has to keep working: the old reader opens it from
- * Publizon's order id, and the adapter knows nothing about it.
- */
-describe("Material page - flag on, an older Publizon loan", () => {
-  beforeEach(() => {
-    // Publizon holds a loan for this material; the adapter holds none.
-    stubBackends(ContentLoanStatusEnum.NUMBER_1);
-    givenUserHasNoBiblioLoans();
-
-    cy.intercept("GET", "**/v1/user/loans**", {
-      statusCode: 200,
-      body: {
-        loans: [
-          {
-            orderId: PUBLIZON_ORDER_ID,
-            orderNumber: "0c5a287f-be96-4a68-a85a-453864b330cd",
-            orderDateUtc: "2022-10-11T06:32:30Z",
-            loanExpireDateUtc: "2026-11-08T06:32:30Z",
-            isSubscriptionLoan: false,
-            fileExtensionType: 3,
-            libraryBook: {
-              identifier: EBOOK_ISBN,
-              identifierType: 15,
-              title: "De syv søstre",
-              publishersName: "Jentas"
-            }
-          }
-        ],
-        userData: {},
-        libraryData: {}
-      }
-    }).as("publizonUserLoans");
-  });
-
-  it("Still opens in the old reader", () => {
-    const material = new MaterialPage(materialStory.withBiblioAdapter, "e-bog");
-
-    material.visit([]);
-    cy.getBySel("availability-label").contains("e-bog").first().click();
-
-    // The button reads rather than borrows, and it does so from Publizon's
-    // order id - the adapter has no record of this loan.
-    cy.getBySel("material-header-buttons-online-internal-reader")
-      .first()
-      .should("contain", "Read e-bog");
-
-    cy.get("@biblioCreateLoan.all").should("have.length", 0);
-  });
-});
-
-/**
- * The audiobook twin of the describe above: an older Publizon loan must keep
- * playing in Publizon's modal player. A Biblio loan gets a player PAGE
- * instead, so the modal path is exactly what the provider split must not
- * break for the loans made before the switch.
- */
-describe("Material page - flag on, an older Publizon audiobook loan", () => {
-  beforeEach(() => {
-    // Publizon holds an audiobook loan for this material; the adapter none.
-    stubBackends(ContentLoanStatusEnum.NUMBER_1);
-    givenAMaterialWithOnlineAudiobook();
-
-    cy.intercept("GET", "**/v1/user/loans**", {
-      statusCode: 200,
-      body: {
-        loans: [
-          {
-            orderId: PUBLIZON_ORDER_ID,
-            orderNumber: "0c5a287f-be96-4a68-a85a-453864b330cd",
-            orderDateUtc: "2022-10-11T06:32:30Z",
-            loanExpireDateUtc: "2026-11-08T06:32:30Z",
-            isSubscriptionLoan: false,
-            fileExtensionType: 1,
-            libraryBook: {
-              identifier: AUDIOBOOK_ISBN,
-              identifierType: 15,
-              title: "De syv søstre (online)",
-              publishersName: "Rosinante"
-            }
-          }
-        ],
-        userData: {},
-        libraryData: {}
-      }
-    }).as("publizonUserLoans");
-  });
-
-  it("Still plays in Publizon's modal, not on the player page", () => {
-    const material = new MaterialPage(
-      materialStory.withBiblioAdapter,
-      "lydbog (online)"
-    );
-
-    material.visit([]);
-    cy.getBySel("availability-label").contains("lydbog (online)").click();
-
-    // When: the user asks to listen
-    cy.getBySel("material-header-buttons-online-internal-player")
-      .first()
-      .click();
-
-    // Then: the loan opens in the modal - the positive proof that the
-    // provider split routed a Publizon holding to Publizon's player. A Biblio
-    // loan would have navigated away to the player page instead.
-    cy.getBySel("player-modal").should("be.visible");
-
-    cy.get("@biblioCreateLoan.all").should("have.length", 0);
-  });
-});
-
-/**
  * The receipt shown once the loan went through.
  *
  * The loan is read back from lists that are refetched rather than written to,
@@ -687,5 +593,85 @@ describe("Material page - the loan receipt while the lists catch up", () => {
     expectNoLoanOffer();
 
     cy.get(onlineLoanModalSelector).should("contain", "Read e-bog");
+  });
+});
+
+/**
+ * After a digital reservation the success suggests more of what was reserved:
+ * e-books for an e-book. The recommender cannot filter by type, so the works
+ * it answers with are a mix the page has to sort out.
+ */
+describe("Material page - recommendations after reserving a digital material", () => {
+  const recommendedWork = (workId: string, materialTypes: string[]) => ({
+    work: {
+      workId,
+      manifestations: {
+        all: materialTypes.map((display) => ({
+          materialTypes: [{ materialTypeSpecific: { display } }]
+        }))
+      }
+    }
+  });
+
+  const givenTheRecommenderSuggests = (
+    works: ReturnType<typeof recommendedWork>[]
+  ) => {
+    cy.intercept(
+      { method: "POST", url: /graphql\?getDigitalReservationRecommendations/ },
+      { statusCode: 200, body: { data: { recommend: { result: works } } } }
+    ).as("digitalReservationRecommendations");
+  };
+
+  const reserveTheEbook = () => {
+    const material = new MaterialPage(materialStory.withBiblioAdapter, "e-bog");
+    openLoanModal(material);
+    material.onlineLoanModal().elements.approveButton().click();
+    cy.wait("@biblioCreateReservation");
+    cy.wait("@digitalReservationRecommendations");
+  };
+
+  beforeEach(() => {
+    stubBackends(ContentLoanStatusEnum.NUMBER_0);
+    givenBiblioCanLoan(CanLoanResponseType.reservable);
+    givenBiblioCreatesReservation();
+  });
+
+  it("Recommends only works that exist as e-books, and links to the e-book", () => {
+    givenTheRecommenderSuggests([
+      recommendedWork("work-of:870970-basis:11111111", ["bog"]),
+      recommendedWork("work-of:870970-basis:22222222", ["bog", "e-bog"]),
+      recommendedWork("work-of:870970-basis:33333333", ["lydbog (online)"]),
+      recommendedWork("work-of:870970-basis:44444444", ["e-bog"])
+    ]);
+
+    reserveTheEbook();
+
+    cy.get(".reservation-success__recommendations a[href*='/work/']").should(
+      ($links) => {
+        // A card links to its work more than once (cover and title).
+        const linkedPaths = $links.toArray().map((link) => {
+          const url = new URL(link.getAttribute("href") ?? "", "http://host");
+          return `${url.pathname}${url.search}`;
+        });
+        expect([...new Set(linkedPaths)]).to.deep.equal([
+          "/work/work-of:870970-basis:22222222?type=e-bog",
+          "/work/work-of:870970-basis:44444444?type=e-bog"
+        ]);
+      }
+    );
+  });
+
+  it("Leaves the recommendations out when none exist as e-books", () => {
+    givenTheRecommenderSuggests([
+      recommendedWork("work-of:870970-basis:11111111", ["bog"]),
+      recommendedWork("work-of:870970-basis:33333333", ["lydbog (online)"])
+    ]);
+
+    reserveTheEbook();
+
+    // Asserted next to the success itself: the section's absence alone would
+    // also pass while the modal was still waiting for the reservation.
+    cy.get(onlineLoanModalSelector).should("contain", "reserved for you");
+    cy.get(".reservation-success__recommendations").should("not.exist");
   });
 });

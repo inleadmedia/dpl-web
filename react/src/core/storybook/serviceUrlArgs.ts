@@ -37,6 +37,14 @@ export const argTypes = {
       }
     }
   },
+  [serviceUrlKeys.wayfinder]: {
+    name: "Base url for the Wayfinder API (global inventory)",
+    table: {
+      type: { summary: "text" },
+      defaultValue: readEnv("WAYFINDER_BASEURL"),
+    },
+    control: { type: "text" }
+  },
   [serviceUrlKeys.dplCms]: {
     description: "Base url for the DPL CMS API",
     defaultValue: "https://dpl-cms.inlead.dev",
@@ -54,7 +62,7 @@ export const argTypes = {
     table: {
       type: { summary: "text" },
       defaultValue: {
-        summary: process.env.COVERS_BASEURL ?? "https://cover.dandigbib.org"
+        summary: readEnv("COVERS_BASEURL") ?? "https://cover.dandigbib.org"
       }
     }
   },
@@ -75,7 +83,7 @@ export const argTypes = {
       type: { summary: "text" },
       defaultValue: {
         summary:
-          process.env.GRAPHQL_API_BASEURL ??
+          readEnv("GRAPHQL_API_BASEURL") ??
           "https://fbi-api.dbc.dk/next-present/graphql"
       }
     }
@@ -88,7 +96,7 @@ export const argTypes = {
       type: { summary: "text" },
       defaultValue: {
         summary:
-          process.env.GRAPHQL_API_BASEURL ??
+          readEnv("GRAPHQL_API_BASEURL") ??
           "https://fbi-api.dbc.dk/next/graphql"
       }
     }
@@ -100,7 +108,7 @@ export const argTypes = {
       type: { summary: "text" },
       defaultValue: {
         summary:
-          process.env.GRAPHQL_API_BASEURL ??
+          readEnv("GRAPHQL_API_BASEURL") ??
           "https://fbi-api.dbc.dk/next-present/graphql"
       }
     }
@@ -125,20 +133,19 @@ const envOptions = {
   [serviceUrlKeys.biblio]:
     readEnv("BIBLIO_BASEURL") ?? "https://biblio-adapter.dbc.dk",
   [serviceUrlKeys.dplCms]: readEnv("CMS_BASEURL") ?? "https://dpl-cms.local",
-  [serviceUrlKeys.cover]:
-    readEnv("COVERS_BASEURL") ?? "https://cover.dandigbib.org",
+  [serviceUrlKeys.cover]: readEnv("COVERS_BASEURL") ?? "https://cover.dandigbib.org",
   [serviceUrlKeys.materialList]: "https://prod.materiallist.dandigbib.org",
-  [serviceUrlKeys.fbi]: process.env.GRAPHQL_API_BASEURL ?? "https://fbi-api.dbc.dk/next-present/graphql",
-  [serviceUrlKeys.fbiLocal]: process.env.GRAPHQL_API_BASEURL ?? "https://fbi-api.dbc.dk/next/graphql",
-  [serviceUrlKeys.fbiGlobal]: process.env.GRAPHQL_API_BASEURL ?? "https://fbi-api.dbc.dk/next-present/graphql",
-  [serviceUrlKeys.wayfinder]: process.env.WAYFINDER_BASEURL,
-  developmentOptions: process.env.USE_DEVELOPMENT_OPTIONS,
+  [serviceUrlKeys.fbi]: readEnv("GRAPHQL_API_BASEURL") ?? "https://fbi-api.dbc.dk/next-present/graphql",
+  [serviceUrlKeys.fbiLocal]: readEnv("GRAPHQL_API_BASEURL") ?? "https://fbi-api.dbc.dk/next/graphql",
+  [serviceUrlKeys.fbiGlobal]: readEnv("GRAPHQL_API_BASEURL") ?? "https://fbi-api.dbc.dk/next-present/graphql",
+  [serviceUrlKeys.wayfinder]: readEnv("WAYFINDER_BASEURL"),
+  developmentOptions: readEnv("USE_DEVELOPMENT_OPTIONS"),
   userinfoUrl: "https://login.bib.dk/userinfo"
 };
 
 export default envOptions;
 
-if (typeof window === "object" && process.env.USE_DEVELOPMENT_OPTIONS === "true") {
+if (typeof window === "object" && readEnv("USE_DEVELOPMENT_OPTIONS") === "true") {
   const extendedCovers = "cover.detail";
   const extendedFields = {};
   /*

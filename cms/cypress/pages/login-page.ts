@@ -35,6 +35,16 @@ export class LoginPage extends PageObject {
     });
   }
 
+  /**
+   * Logs in as the editor the tests run as.
+   */
+  static ensureEditorLogin() {
+    cy.env(['DRUPAL_USERNAME', 'DRUPAL_PASSWORD']).then(
+      ({ DRUPAL_USERNAME, DRUPAL_PASSWORD }) =>
+        LoginPage.ensureLogin(DRUPAL_USERNAME, DRUPAL_PASSWORD),
+    );
+  }
+
   // Strictly isn't related to the login page, but those interested in
   // calling this would already be using LoginPage.
   static anonymousUser() {

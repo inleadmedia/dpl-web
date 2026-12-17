@@ -1,4 +1,5 @@
 import { PageObject, Elements } from "@hammzj/cypress-page-object";
+import { RecommendationSliderComponent } from "./components/RecommendationSlider";
 
 export const dashboardStory = {
   default: "primary",
@@ -6,7 +7,7 @@ export const dashboardStory = {
 } as const;
 
 export class DashboardPage extends PageObject {
-  public elements!: Elements;
+  declare public elements: Elements;
 
   constructor(story: string = dashboardStory.default) {
     super({
@@ -15,7 +16,12 @@ export class DashboardPage extends PageObject {
 
     this.elements = {
       loansNotOverdue: () => cy.get("[data-cy='loans-not-overdue']"),
-      loansSoonOverdue: () => cy.get("[data-cy='physical-loans-soon-overdue']")
+      loansSoonOverdue: () => cy.get("[data-cy='physical-loans-soon-overdue']"),
+      recommendationSliders: () => cy.get("[data-cy='material-slider']")
     };
+  }
+
+  recommendationSlider(caption: string) {
+    return new RecommendationSliderComponent(caption);
   }
 }

@@ -11,20 +11,14 @@ Read [the root `AGENTS.md`](../AGENTS.md) first if you haven't.
 This is not a Drupal site. It is a *distribution*: a configurable Drupal
 product that ~100 libraries install and run, each with their own content and
 some freedom to vary their setup. The hardest constraint follows from that —
-**every change to default behaviour is a breaking change for someone.** When
-in doubt, add a toggle and default to the existing behaviour.
+**every change to default behaviour is a breaking change for someone.** See
+[Updating modules](../docs/cms/code-guidelines.md#updating-modules).
 
 ## Site types — the variability model
 
-A library can be running this codebase under one of these "site types":
-
-- **Core** — pristine defaults, used in dev / CI.
-- **Editor** — UI configuration only, picking from predefined options.
-  Most production sites.
-- **Webmaster** — library may install additional approved modules.
-
-Don't assume any particular module is enabled. When integrating with one,
-check via `moduleHandler()->moduleExists(...)` first.
+A library runs this codebase as one of several site types, with different
+freedom to change its setup. See
+[Site types](../docs/cms/configuration-management.md#site-types).
 
 ## Configuration management — the highest-risk area
 
@@ -40,26 +34,24 @@ where all data-attribute props (text strings, configs, service URLs) for the
 embedded apps are declared. If a React-side change relies on a new prop, the
 matching CMS-side entry is part of the work.
 
-## Translations
+## Code guidelines
 
-All UI source strings are English. Localisation happens at runtime via PO
-files distributed through GitHub — not through the admin UI — with strings
-extracted from the codebase by potx (see ADR-018). Every `t()` /
-`$this->t()` / `formatPlural()` must include a `context` argument *inline*;
-the scanner matches on a flat token stream and cannot follow variables. The
-default context is the module machine name.
-
-## Patches, not forks
-
-Contrib modules are patched via `cweagans/composer-patches`, with the patch
-under `cms/patches/` and a reference in `composer.json`'s `extra.patches`.
-Before debugging a contrib quirk, check `patches/` — it may already be
-known.
+Read [the CMS code guidelines](../docs/cms/code-guidelines.md) before writing
+code. Besides coding standards and naming they cover
+[optional modules](../docs/cms/code-guidelines.md#optional-modules),
+[translations](../docs/cms/code-guidelines.md#translations),
+[patching contrib modules](../docs/cms/code-guidelines.md#patching-contrib-modules),
+[external services](../docs/cms/code-guidelines.md#external-services),
+[the REST API](../docs/cms/code-guidelines.md#rest-api),
+[error handling and logging](../docs/cms/code-guidelines.md#error-handling-and-logging),
+[caching](../docs/cms/code-guidelines.md#caching) and
+[tests](../docs/cms/code-guidelines.md#tests).
 
 ## Where to learn more
 
-- [`../docs/cms/`](../docs/cms/) — long-form docs (configuration management,
-  API development, logging, translation, webmaster modules, …).
+- [`../docs/cms/`](../docs/cms/) — long-form docs (code guidelines,
+  configuration management, API development, logging, translation, webmaster
+  modules, …).
 - [`../docs/cms/architecture/`](../docs/cms/architecture/) — ADRs.
 - `composer.json`, `patches/`, `web/modules/custom/`, `web/themes/custom/`,
   `config/sync/` — sources of truth for current state.
@@ -67,10 +59,13 @@ known.
 - `openapi.json` — generated, checked-in REST surface (Swagger 2.0). When a
   REST resource changes, this needs regenerating and committing alongside.
 
+## Caching — assume every response is cached somewhere
+
+A response that depends on who is asking, but does not say so, gets cached and
+served to the wrong person. Before you write or change code that returns a
+response, read
+[the caching guidelines](../docs/cms/code-guidelines.md#caching).
+
 ## Gotchas worth knowing up front
 
-- **Multi-site BNF.** A secondary site lives behind `docker-compose.bnf.yml`
-  with `:bnf` variants of many Task targets. If something works in default
-  but breaks in BNF, start there.
-- **`docker-compose.yml` here is *not* production.** Production compose
-  lives in the sibling `dpl-platform` repo. Don't expect parity.
+Read [the gotchas](../docs/cms/README.md#gotchas-worth-knowing-up-front) before you start.

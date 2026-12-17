@@ -1,5 +1,4 @@
 import { first, orderBy, uniq } from "lodash";
-import { vi } from "vitest";
 import { CoverProps } from "../../../components/cover/cover";
 import { UseTextFunction } from "../text";
 import configuration, {
@@ -307,7 +306,7 @@ export const tallyUpFees = (fees: FeeV2[]) => {
 };
 
 export const getMaterialTypes = (
-  manifestations: Manifestation[],
+  manifestations: Pick<Manifestation, "materialTypes">[],
   onlyFirstType = true
 ) => {
   // If the manifestation has several types we only are interested in the first one.
@@ -519,7 +518,7 @@ export const isEnterOrSpacePressed = (key: string): boolean => {
 
 /* ********************************* Vitest Section  ********************************* */
 if (import.meta.vitest) {
-  const { describe, expect, it } = import.meta.vitest;
+  const { describe, expect, it, vi } = import.meta.vitest;
 
   describe("getMaterialTypes", () => {
     const manifestations = [

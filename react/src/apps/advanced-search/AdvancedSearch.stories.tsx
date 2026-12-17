@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import serviceUrlArgs, {
   argTypes as serviceUrlArgTypes
 } from "../../core/storybook/serviceUrlArgs";
@@ -81,10 +81,6 @@ const meta: Meta<typeof AdvancedSearchEntry> = {
     },
     numberDescriptionText: {
       description: "Number description",
-      control: { type: "text" }
-    },
-    inSeriesText: {
-      description: "In series",
       control: { type: "text" }
     },
     searchShowingMaterialsText: {
@@ -403,7 +399,6 @@ export const Primary: Story = {
     resultPagerStatusText: "Showing @itemsShown out of @hitcount results",
     advancedSearchInputLabelText: "Input field @inputNumber",
     numberDescriptionText: "Nr.",
-    inSeriesText: "in series",
     searchShowingMaterialsText: "Showing materials (@hitcount)",
     noSearchResultText: "Your search has 0 results",
     blacklistedPickupBranchesConfig:

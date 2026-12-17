@@ -11,6 +11,7 @@ import {
 import { isAnonymous } from "../../core/utils/helpers/user";
 import { ReservationType } from "../../core/utils/types/reservation-type";
 import { ContentLoanStatusEnum } from "../../core/publizon/model";
+import { publizonIdentifier } from "./__vitest_data__/publizon-identifier";
 
 /**
  * TEMPORARY: the Publizon reservation queue standing still while Biblio
@@ -30,6 +31,10 @@ vi.mock("../../core/publizon/publizon", () => ({
 vi.mock("../../core/utils/helpers/user", () => ({ isAnonymous: vi.fn() }));
 vi.mock("../../core/utils/usePublizonReservationsClosed", () => ({
   default: vi.fn()
+}));
+// The freeze only matters while the library still lends through Publizon.
+vi.mock("../../core/utils/useBiblioAdapter", () => ({
+  default: () => false
 }));
 
 const IDENTIFIER = "9788727319346";
@@ -69,7 +74,7 @@ const given = ({
 const renderState = () =>
   renderHook(() =>
     usePublizonReaderPlayerState({
-      identifier: IDENTIFIER,
+      identifier: publizonIdentifier(IDENTIFIER),
       canAcquire: true
     })
   ).result.current;

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import React from "react";
 import serviceUrlArgs from "../../core/storybook/serviceUrlArgs";
 import { withConfig } from "../../core/utils/config";
@@ -8,6 +8,7 @@ import { AvailabilityLabel } from "./availability-label";
 import globalTextArgs from "../../core/storybook/globalTextArgs";
 import globalConfigArgs from "../../core/storybook/globalConfigArgs";
 import { AccessTypeCodeEnum } from "../../core/dbc-gateway/generated/graphql";
+import { PublizonIdentifier } from "../../core/utils/types/ids";
 
 // The configuration below addresses the different variables,
 // their default values, and how they translate into storybook
@@ -107,7 +108,7 @@ export const Unavailable: Story = {
 
 export const EBogPrinsenHarry: Story = {
   args: {
-    identifier: "9788763844123",
+    identifier: "9788763844123" as PublizonIdentifier,
     manifestText: "ebog",
     accessTypes: [AccessTypeCodeEnum.Online]
   }

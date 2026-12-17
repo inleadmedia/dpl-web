@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import PatronPage from "./PatronPage.entry";
 import serviceUrlArgs, {
   argTypes as serviceUrlArgTypes
@@ -94,9 +94,6 @@ const meta: Meta<typeof PatronPage> = {
       control: { type: "text" }
     },
     patronPageBasicFriendlyCardNumberLabelText: {
-      control: { type: "text" }
-    },
-    patronPageBasicDetailsAddressLabelText: {
       control: { type: "text" }
     },
     patronContactInfoHeaderText: {
@@ -240,7 +237,6 @@ const meta: Meta<typeof PatronPage> = {
     patronPageBasicDetailsHeaderText: "Basic details",
     patronPageBasicDetailsNameLabelText: "Name",
     patronPageBasicFriendlyCardNumberLabelText: "Card number",
-    patronPageBasicDetailsAddressLabelText: "Address",
     patronContactInfoHeaderText: "Contact information",
     patronContactPhoneLabelText: "Phone number",
     patronContactPhoneCheckboxText:

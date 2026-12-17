@@ -21,13 +21,15 @@ export type MaterialGridLinkAutomaticProps = {
   title?: string;
   description?: string;
   requestedAmount: number;
+  useShowAllButton?: boolean;
 };
 
 const MaterialGridLinkAutomatic: React.FC<MaterialGridLinkAutomaticProps> = ({
   link,
   title,
   description,
-  requestedAmount
+  requestedAmount,
+  useShowAllButton
 }) => {
   const t = useText();
   const buttonText = t("buttonText");
@@ -78,6 +80,8 @@ const MaterialGridLinkAutomatic: React.FC<MaterialGridLinkAutomaticProps> = ({
         title={title}
         materials={materials}
         description={description}
+        useShowAllButton={useShowAllButton}
+        initialMaximumDisplay={useShowAllButton ? undefined : materials.length}
         buttonText={buttonText}
         buttonLink={buttonLink}
       />

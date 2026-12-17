@@ -78,6 +78,31 @@ temporarily through a task:
 4. When you are finished, hit `enter` in the terminal where you enabled XDebug.
    This will disable XDebug
 
+### Run the Cypress tests
+
+The Cypress tests run in Docker against the CI setup of the site, where
+WireMock stands in for the external services. Run the tasks from `cms/`:
+
+1. Set up the CI site with `task ci:reset`. It replaces your local site.
+2. Run a group of tests, for example the tests of the endpoints the mobile
+   apps use, with `task ci:cypress:mobile-app`. `task --list | grep
+   ci:cypress` lists the groups, and `task ci:cypress` runs all of them.
+3. Run a single spec with `task dev:cypress:run --
+   cypress/e2e/mobile-app/mobile-app-events.cy.ts`. The specs run
+   independently, but they need the WireMock mappings, so create them first
+   with `task ci:wiremock:create-mappings`.
+
+The site and the Cypress container read their secrets, such as the password
+of the mobile GraphQL consumer, from the `.env` at the root of the repository
+directory. `task ci:reset` creates one if it is missing. Run the tests from the
+same directory you ran `task ci:reset` in. Switching branches there is fine,
+but if you work in several clones or git worktrees, each has its own `.env`,
+and running the tests from another one than the site was set up from makes the
+mobile app tests fail with `403 Forbidden`.
+
+To follow the tests in the Cypress app instead, run `task ci:cypress:local`.
+It adds the WireMock hosts to `/etc/hosts`, which asks for your password.
+
 ### Download database and files from Lagoon
 
 #### Retrieve the latest backup of database and files from Lagoon
@@ -108,7 +133,7 @@ database, not any files from the site.
    "[How do I download a database dump?](https://docs.lagoon.sh/lagoon/resources/tutorials-and-webinars#how-do-i-download-a-database-dump)"
    guide in the official Lagoon. Skip this step if you already have a
    database-dump.
-2. Place the dump in the [cms/restore/database](../../cms/restore/database) directory, be aware
+2. Place the dump in the [cms/restore/database](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/cms/restore/database) directory, be aware
    that the directory is only allowed to contain a single `.sql` file.
 3. Start a local environment using `task dev:reset:clean`
 4. Import the database by running `task dev:restore:database`
@@ -139,7 +164,7 @@ If you need to get new backup files from the remote site:
 
 Replace files locally:
 
-1. Place the files dump in the [cms/restore/files](../../cms/restore/files) directory, be aware
+1. Place the files dump in the [cms/restore/files](https://github.com/danskernesdigitalebibliotek/dpl-web/tree/develop/cms/restore/files) directory, be aware
    that the directory is only allowed to contain a single `.tar.gz` file.
 2. Start a local environment using `task dev:reset:clean`
 3. Restore the files by running `task dev:restore:files`

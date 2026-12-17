@@ -177,6 +177,10 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
       tags: subjectsList,
       cy: "material-description-identifier"
     },
+    [t("genreAndFormText")]: {
+      label: t("genreAndFormText"),
+      tags: genreAndFormList
+    },
     [t("fictionNonfictionText")]: {
       label: t("fictionNonfictionText"),
       tags: fictionNonfictionList,
@@ -233,7 +237,6 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
             </>
             : null
         }
-
         {bestRepresentationContents && (
           <MaterialContents contents={bestRepresentationContents} />
         )}
@@ -243,18 +246,18 @@ const MaterialDescription: React.FC<MaterialDescriptionProps> = ({ work, customF
             searchUrl={searchUrl}
             seriesUrl={seriesUrl}
             t={t}
-            workId={work.workId}
             dataCy="material-description-series"
           />
-
-          {descriptionTermFields.map((customField: any) => (
-            <HorizontalTermLine
-              key={customField.label}
-              title={customField.label}
-              linkList={customField.tags}
-              dataCy={customField.cy || "material-description-custom"}
-            />
-          ))}
+          {
+            descriptionTermFields.map((customField: any) => {
+              return <HorizontalTermLine
+                key={ customField.label }
+                title={ customField.label }
+                linkList={ customField.tags }
+                dataCy={ customField.cy || "material-description-custom" }
+              />
+            })
+          }
         </div>
         {showShareButtons && <ButtonShare className="mt-64" />}
       </>

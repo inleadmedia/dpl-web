@@ -32,6 +32,7 @@ export type MaterialGridAutomaticProps = {
   sort?: string;
   firstaccessiondateitem?: string;
   materialType?: ManifestationMaterialType;
+  useShowAllButton?: boolean;
 };
 
 const MaterialGridAutomatic: React.FC<MaterialGridAutomaticProps> = ({
@@ -46,12 +47,14 @@ const MaterialGridAutomatic: React.FC<MaterialGridAutomaticProps> = ({
   description,
   requestedAmount,
   firstaccessiondateitem,
-  materialType
+  materialType,
+  useShowAllButton
 }) => {
   const t = useText();
   const buttonText = t("buttonText");
   const config = useConfig();
   const buttonLink = config("showAllLinkConfig");
+
   const cleanBranches = useGetSearchBranches();
   const physicalHoldingsFilters = useGetPhysicalHoldingsFilters();
 
@@ -106,6 +109,8 @@ const MaterialGridAutomatic: React.FC<MaterialGridAutomaticProps> = ({
       title={title}
       materials={materials}
       description={description}
+      useShowAllButton={useShowAllButton}
+      initialMaximumDisplay={useShowAllButton ? undefined : materials.length}
       buttonText={buttonText}
       buttonLink={buttonLink}
     />

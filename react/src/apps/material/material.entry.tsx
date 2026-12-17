@@ -79,7 +79,6 @@ interface MaterialEntryTextProps {
   reservationDetailsNoInterestAfterTitleText: string;
   identifierText: string;
   inSameSeriesText: string;
-  inSeriesText: string;
   instantLoanSubTitleText: string;
   instantLoanTitleText: string;
   instantLoanUnderlineDescriptionText: string;
@@ -125,8 +124,6 @@ interface MaterialEntryTextProps {
   onlineInternalResponseErrorTitleText: string;
   onlineInternalResponseLoanedSubtitleText: string;
   onlineInternalResponseLoanedTitleText: string;
-  onlineInternalResponseReservedSubtitleText: string;
-  onlineInternalResponseReservedTitleText: string;
   onlineInternalErrorsText: string;
   onlineInternalSuccessLoanedText: string;
   onlineInternalSuccessManualBorrowingNoticeText: string;

@@ -1,10 +1,8 @@
-import { Manifestation } from "./types/entities";
-import { getManifestationDigitalIdentifier } from "../../apps/material/helper";
-import { getReaderPlayerType } from "../../components/reader-player/helper";
 import useBiblioAdapter from "./useBiblioAdapter";
 import { DigitalProvider } from "./types/digital-provider";
 import useDigitalReaderPlayerState from "./useDigitalReaderPlayerState";
 import usePublizonReaderPlayerState from "./usePublizonReaderPlayerState";
+import { PublizonIdentifier } from "./types/ids";
 
 /**
  * Everything the material page needs to offer one digital material. Two
@@ -13,19 +11,14 @@ import usePublizonReaderPlayerState from "./usePublizonReaderPlayerState";
  * - **Acquiring** follows the library's chosen provider, with no falling back:
  *   a material the adapter cannot lend is not offered, because borrowing it
  *   from Publizon would keep pulling new loans into the service being left.
- * - **Holding** follows whoever holds it: a Publizon loan from before the
- *   switch keeps its old reader and player.
+ * - **Holding** follows whoever holds it, but Publizon is no longer asked once
+ *   a library has switched: PubHub is shut down.
  *
  * When Publizon goes away, delete `usePublizonReaderPlayerState` and return
  * the service layer state directly.
  */
-const useReaderPlayer = (manifestation: Manifestation | null) => {
+const useReaderPlayer = (identifier: PublizonIdentifier) => {
   const viaBiblioAdapter = useBiblioAdapter();
-
-  const type = getReaderPlayerType(manifestation);
-  const identifier = manifestation
-    ? getManifestationDigitalIdentifier(manifestation)
-    : null;
 
   const serviceLayer = useDigitalReaderPlayerState({
     identifier,
@@ -34,8 +27,8 @@ const useReaderPlayer = (manifestation: Manifestation | null) => {
 
   const publizon = usePublizonReaderPlayerState({
     identifier,
-    // Publizon is always asked what the user already holds, but it may only
-    // decide on a new loan while it is still the lending provider.
+    // Publizon may only decide on a new loan while it is still the lending
+    // provider.
     canAcquire: !viaBiblioAdapter
   });
 
@@ -57,8 +50,6 @@ const useReaderPlayer = (manifestation: Manifestation | null) => {
       : null;
 
   return {
-    type,
-    identifier,
     canBeLoaned: acquisition.canBeLoaned,
     canBeReserved: acquisition.canBeReserved,
     // TEMPORARY: why the reservation is refused, so the page can say so -

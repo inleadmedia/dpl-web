@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
+import SearchResultEntry from "./SearchResult.entry";
 import serviceUrlArgs, {
   argTypes as serviceUrlArgTypes
 } from "../../core/storybook/serviceUrlArgs";
@@ -73,7 +74,6 @@ export const Default: Story = {
     searchUrl: "/search",
     seriesUrl: "/serie/:seriesid",
     byAuthorText: "By",
-    inSeriesText: "in series",
     showMoreText: "show more",
     resultPagerStatusText: "Showing @itemsShown out of @hitcount results",
     searchShowingMaterialsText: "@hitcount materials",

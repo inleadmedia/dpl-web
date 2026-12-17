@@ -20,7 +20,8 @@ export const appendQueryParametersToUrl = (
     }
     // Pass raw values: URLSearchParams encodes on its own, and layering
     // encodeURI on top double-encodes. See docs ADR-013.
-    processedUrl.searchParams.set(key, parameters[key]);
+    if (parameters[key] !== undefined)
+      processedUrl.searchParams.set(key, encodeURI(parameters[key]));
   });
 
   return processedUrl;
@@ -160,6 +161,12 @@ export const constructGenreAndFormSearchUrl = (
   searchUrl: URL,
   genreAndForm: string
 ) => constructFacetSearchUrl(searchUrl, "genreAndForm", genreAndForm);
+
+export const constructAdvancedSearchUrl = (advancedSearchUrl: URL, q: string, branchId?: string) =>
+  appendQueryParametersToUrl(advancedSearchUrl, {
+    advancedSearchCql: q,
+    branchId
+  });
 
 // Type for facet state in URL (matches search-result-v2 format)
 type FacetUrlState = {

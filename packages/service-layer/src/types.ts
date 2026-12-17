@@ -24,7 +24,7 @@ export type ServiceLayerConfig = {
   // holds a real Adgangsplatformen token. The digital hooks gate on this;
   // falls back to isPatronAuthenticated when omitted (the React apps, where a
   // Unilogin user is anonymous). Defaults to true when both are omitted.
-  isDigitalLoanAuthenticated?: boolean
+  canUseDigitalLoans?: boolean
 }
 
 export type Patron = {
@@ -37,9 +37,8 @@ export type Patron = {
 }
 
 // Availability for one edition, summed across the kommune's branches.
-// `reservable` is FBS's own verdict and is independent of the counts: a
-// lent-out edition stays reservable, and so can one the kommune holds no
-// copies of.
+// `reservable` is FBS's own verdict and is independent of the counts.
+// See docs/go/material-availability.md
 export type RecordAvailability = {
   recordId: string
   totalCopies: number

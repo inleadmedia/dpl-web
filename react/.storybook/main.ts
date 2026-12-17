@@ -1,10 +1,10 @@
 // Same singleton aliasing as webpack.config.js: without it the service layer
 // resolves its own copy of react-query and its hooks cannot see the
 // QueryClientProvider this project mounts.
-const { moduleAliases } = require("../webpack.helpers");
+import { moduleAliases } from "../webpack.helpers.js";
 
 const config = {
-  env: (config) => {
+  env: (config: any) => {
     let _env = { ...config };
     [
       "CMS_BASEURL",
@@ -21,24 +21,17 @@ const config = {
 
     return _env;
   },
+
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
   addons: [
-    "@storybook/addon-essentials",
     "@storybook/addon-queryparams",
-    "@storybook/addon-webpack5-compiler-babel",
-    "@chromatic-com/storybook"
+    "@storybook/addon-webpack5-compiler-babel"
   ],
 
   typescript: {
     check: true,
-    checkOptions: {},
-    reactDocgen: "react-docgen-typescript",
-    reactDocgenTypescriptOptions: {
-      shouldExtractLiteralValuesFromEnum: true,
-      propFilter: (prop) =>
-        prop.parent ? !/node_modules/.test(prop.parent.fileName) : true
-    }
+    checkOptions: {}
   },
 
   framework: {
@@ -51,13 +44,15 @@ const config = {
   },
 
   staticDirs: [{ from: "../public", to: "/modules/custom/eonext_translation/assets" }],
-  
-  webpackFinal: async (config) => {
+
+  webpackFinal: async (config: any) => {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
       ...config.resolve.alias,
-      ...moduleAliases
+      ...moduleAliases,
+      rolldown: false,
     };
+
     return config;
   }
 };
