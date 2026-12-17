@@ -9814,6 +9814,10 @@
                 "Actively maintained",
                 "Integrations"
             ],
+            "keywords": [
+                "Actively maintained",
+                "Integrations"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/webform",
                 "issues": "https://www.drupal.org/project/issues/webform?version=8.x",
