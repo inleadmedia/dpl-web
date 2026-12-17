@@ -1,0 +1,10 @@
+name: EO Next Boggenerator
+type: module
+description: Mood and facet based book generator with live FBI search results.
+package: EO next
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:block
+  - drupal:dpl_fbi
+  - drupal:dpl_library_token
+  - drupal:dpl_library_agency

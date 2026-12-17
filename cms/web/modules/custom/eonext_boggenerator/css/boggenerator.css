@@ -1,0 +1,46 @@
+.eonext-boggenerator .eonext-boggenerator__section h2 {
+  margin-top: 1.5rem;
+}
+
+.eonext-boggenerator #stemning,
+.eonext-boggenerator #materialetype {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.eonext-boggenerator #stemning div,
+.eonext-boggenerator #materialetype div {
+  min-width: 260px;
+}
+
+.eonext-boggenerator .paragraphs__item--material_grid_automatic.fbiapi {
+  position: sticky;
+  background: rgba(246, 245, 240, 0.8);
+  padding-top: 30px;
+}
+
+.eonext-boggenerator__loader {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.eonext-boggenerator__loader.is-active {
+  display: flex;
+}
+
+.eonext-boggenerator__loader-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid #ccc;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: eonext-boggenerator-spin 0.8s linear infinite;
+}
+
+@keyframes eonext-boggenerator-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
