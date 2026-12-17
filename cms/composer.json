@@ -18,79 +18,7 @@
             "url": "https://asset-packagist.org"
         },
         {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-            "type": "package",
-            "package": {
-                "name": "inleadmedia/dpl-react",
-                "version": "0.0.2-dev",
-                "type": "drupal-library",
-                "dist": {
-                    "url": "https://github.com/inleadmedia/dpl-web/releases/download/branch-eonext-242-release/dist-react.zip",
-                    "type": "zip"
-                },
-                "require": {
-                    "composer/installers": "^1.2.0"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "inleadmedia/dpl-design-system",
-                "type": "drupal-library",
-                "version": "0.0.2-dev",
-                "dist": {
-                    "url": "https://github.com/inleadmedia/dpl-web/releases/download/branch-eonext-242-release/dist-design-system.zip",
-                    "type": "zip"
-                }
-            }
-        },
-        {
-<<<<<<< HEAD
-=======
->>>>>>> d50109a0a2 (EONEXT-212: Build process for react apps.)
             "type": "path",
-<<<<<<< HEAD
-            "url": "../react/dist",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "inleadmedia/dpl-react": "0.0.2-dev"
-=======
-=======
->>>>>>> 00dbadd715 (EONEXT-212: Build process for react.)
-            "type": "path",
-            "url": "../react/dist",
-            "options": {
-                "symlink": true,
-                "versions": {
-<<<<<<< HEAD
-                    "inleadmedia/dpl-react": "dev-local"
->>>>>>> 579fc52b63 (EONEXT-242: Update dpl react and dpl design system.)
-=======
-                    "inleadmedia/dpl-react": "0.0.2-dev"
->>>>>>> 00dbadd715 (EONEXT-212: Build process for react.)
-                }
-            }
-        },
-        {
-            "type": "path",
-            "url": "../design-system/build",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "inleadmedia/dpl-design-system": "0.0.2-dev"
-                }
-            }
-        },
-        {
->>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
-            "type": "path",
-=======
->>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
             "url": "packages/fbs-client",
             "options": {
                 "versions": {
@@ -131,11 +59,7 @@
         "danskernesdigitalebibliotek/fbs-client": "*",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
         "deoliveiralucas/array-keys-case-transform": "^1.1",
-<<<<<<< HEAD
         "doctrine/annotations": "^2",
-=======
-        "doctrine/annotations": "^2.0",
->>>>>>> 4e51aa2dfe (Require doctrine/annotations for Core 10.6 support. DDF-322)
         "drupal/address": "^2.0",
         "drupal/admin_toolbar": "^3.6",
         "drupal/admin_user_language": "^1.1",
@@ -150,7 +74,6 @@
         "drupal/config_perms": "^2.3",
         "drupal/config_translation_po": "^2.0",
         "drupal/consumers": "^1.19",
-<<<<<<< HEAD
         "drupal/content_lock": "^3.0",
         "drupal/cookieinformation": "^2.1",
         "drupal/core": "~11.4.0",
@@ -158,22 +81,6 @@
         "drupal/core-recommended": "~11.4.0",
         "drupal/core-vendor-hardening": "~11.4.0",
         "drupal/date_range_formatter": "^4",
-=======
-        "drupal/content_lock": "^2.4",
-        "drupal/convert_bundles": "^3.0@alpha",
-        "drupal/cookieinformation": "^2.1",
-<<<<<<< HEAD
-        "drupal/core": "^10",
-        "drupal/core-composer-scaffold": "^10",
-        "drupal/core-recommended": "^10",
-        "drupal/css_editor": "^2.0",
-=======
-        "drupal/core": "10.6.9",
-        "drupal/core-composer-scaffold": "10.6.9",
-        "drupal/core-recommended": "10.6.9",
->>>>>>> 808e7ce4f2 (Update Drupal to 10.6. DDF-322)
-        "drupal/date_range_formatter": "^4.0",
->>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
         "drupal/default_content": "^2.0@alpha",
         "drupal/devel": "^5.1",
         "drupal/dk_address": "^1",
@@ -240,67 +147,46 @@
         "drupal/simple_menu_permissions": "^3.0",
         "drupal/simple_oauth": "^6",
         "drupal/simple_sitemap": "^4.2",
-        "drupal/sparkpost": "^3.0@alpha",
         "drupal/state_log": "^2.2",
         "drupal/taxonomy_unique": "^2.5",
         "drupal/telephone_formatter": "^1.2",
         "drupal/theme_permission": "^2.0",
         "drupal/twig_tweak": "^3.2.1",
-<<<<<<< HEAD
         "drupal/upgrade_status": "^5.0",
-=======
-        "drupal/ultimate_cron": "^2.0@beta",
-        "drupal/upgrade_status": "^4.0",
->>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
         "drupal/uuid_url": "^1.3",
         "drupal/varnish_purge": "^2.2",
         "drupal/verf": "^2.0",
         "drupal/view_unpublished": "^1.1",
         "drupal/views_infinite_scroll": "^2.0",
         "drupal/webform": "^6.2",
-        "drupal/webform_mailerlite": "^1.0",
         "drush/drush": "^13",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        "inleadmedia/dpl-design-system": "0.0.2-dev",
-        "inleadmedia/dpl-react": "0.0.2-dev",
-=======
-        "inleadmedia/dpl-design-system": "0.0.1-dev",
-        "inleadmedia/dpl-react": "0.0.0-dev",
->>>>>>> 579fc52b63 (EONEXT-242: Update dpl react and dpl design system.)
-=======
-        "inleadmedia/dpl-design-system": "0.0.2-dev",
-        "inleadmedia/dpl-react": "0.0.2-dev",
->>>>>>> ace7f1188e (EONEXT-242: React build fix. update react and dpl system)
-=======
-        "inleadmedia/easyemail": "dev-development",
-        "inleadmedia/eonext_editorial_search": "dev-development",
-        "inleadmedia/eonext_servicebanner": "dev-development",
->>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
         "mnsami/composer-custom-directory-installer": "^2.0",
         "myclabs/php-enum": "^1.8",
         "npm-asset/flatpickr": "^4.6.13",
         "npm-asset/select2": "^4.0",
         "oomphinc/composer-installers-extender": "^2.0",
-<<<<<<< HEAD
         "phpdocumentor/reflection-docblock": "^6.0",
         "promphp/prometheus_client_php": "^2.15",
-=======
-        "php-http/message": "^1.16",
-        "php-http/message-factory": "^1.1",
-        "phpdocumentor/reflection-docblock": "^5.3",
->>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
         "spatie/color": "^2.0",
         "spawnia/sailor": "^2.0.0",
         "symfony/property-access": "^8.1",
         "symfony/property-info": "^8.1",
         "thecodingmachine/safe": "^2.5.0",
         "webmozart/assert": "^2.1",
-        "zaporylie/composer-drupal-optimizations": "1.2.0"
+        "zaporylie/composer-drupal-optimizations": "1.2.0",
+        "drupal/autowire_plugin_trait": "^1.0",
+        "drupal/convert_bundles": "^3.0@alpha",
+        "drupal/css_editor": "^2.0",
+        "drupal/sparkpost": "^3.0@alpha",
+        "drupal/ultimate_cron": "^2.0@beta",
+        "drupal/webform_mailerlite": "^1.0",
+        "inleadmedia/easyemail": "dev-development",
+        "inleadmedia/eonext_editorial_search": "dev-development",
+        "inleadmedia/eonext_servicebanner": "dev-development",
+        "php-http/message": "^1.16",
+        "php-http/message-factory": "^1.1"
     },
     "require-dev": {
-<<<<<<< HEAD
         "drupal/core-dev": "~11.4.0",
         "jangregor/phpstan-prophecy": "^2.3",
         "mglaman/phpstan-drupal": "^2.1",
@@ -312,19 +198,6 @@
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",
         "phpunit/phpunit": "^11.5",
-=======
-        "drupal/core-dev": "10.6.9",
-        "jangregor/phpstan-prophecy": "^1",
-        "mglaman/phpstan-drupal": "^1.2",
-        "palantirnet/drupal-rector": "^0.21.0",
-        "php-mock/php-mock": "^2.3",
-        "phpspec/prophecy-phpunit": "^2",
-        "phpstan/extension-installer": "^1.3",
-        "phpstan/phpstan": "^1.12.4",
-        "phpstan/phpstan-phpunit": "^1.3",
-        "phpstan/phpstan-webmozart-assert": "^1.2",
-        "phpunit/phpunit": "^9.6",
->>>>>>> 808e7ce4f2 (Update Drupal to 10.6. DDF-322)
         "thecodingmachine/phpstan-safe-rule": "^1.0",
         "timeweb/phpstan-enum": "^4.0",
         "vincentlanglet/twig-cs-fixer": "^4.0.1"
@@ -335,18 +208,7 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "autoload": {
-        "psr-4": {
-            "Drupal\\dpl_metrics\\": "web/modules/custom/dpl_metrics/src/"
-        }
-    },
     "config": {
-        "github-protocols": ["https", "ssh"],
-        "preferred-install": {
-            "inleadmedia/easyemail": "source",
-            "inleadmedia/eonext_editorial_search": "source",
-            "inleadmedia/eonext_servicebanner": "source"
-        },
         "sort-packages": true,
         "allow-plugins": {
             "composer/installers": true,
@@ -380,15 +242,6 @@
             "npm-asset"
         ],
         "installer-paths": {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-            "web/themes/custom/novel/assets/{$name}": [
-                "inleadmedia/dpl-design-system"
-            ],
->>>>>>> 948d4d503b (EONEXT-212: Migrate custom modules, composer files and tasks.)
-=======
->>>>>>> 126cfb620b (EONEXT-430: Taskfile update.)
             "web/core": [
                 "type:drupal-core"
             ],
@@ -410,16 +263,16 @@
             "drush/Commands/contrib/{$name}": [
                 "type:drupal-drush"
             ],
-            "web/modules/inlead/{$name}": [
-                "inleadmedia/easyemail",
-                "inleadmedia/eonext_editorial_search",
-                "inleadmedia/eonext_servicebanner"
-            ],
             "web/modules/custom/{$name}": [
                 "type:drupal-custom-module"
             ],
             "web/themes/custom/{$name}": [
                 "type:drupal-custom-theme"
+            ],
+            "web/modules/inlead/{$name}": [
+                "inleadmedia/easyemail",
+                "inleadmedia/eonext_editorial_search",
+                "inleadmedia/eonext_servicebanner"
             ]
         },
         "drupal-scaffold": {
@@ -539,20 +392,13 @@
                 "Fix event validation": "patches/recurring_events-fix_event_validation.patch"
             },
             "drupal/theme_permission": {
-<<<<<<< HEAD
                 "3105637: Edit, install and uninstall permission": "patches/vendor/theme-permission-edit-install-uninstall-3105637-7.patch"
             },
             "webonyx/graphql-php": {
                 "Backport GHSA-r7cg-qjjm-xhqq, GHSA-fc86-6rv6-2jpm and GHSA-68jq-c3rv-pcrr fixes from 15.x": "patches/graphql-php-14-security-backport.patch"
-=======
-                "3105637: Edit, install and uninstall permission": "https://www.drupal.org/files/issues/2024-02-01/theme-permission-edit-install-uninstall-3105637-7.patch"
             },
             "sparkpost/sparkpost": {
                 "212: Compatibility with psr/http-message 2.0": "patches/sparkpost-psr-http-message-v2.patch"
-<<<<<<< HEAD
->>>>>>> d50109a0a2 (EONEXT-212: Build process for react apps.)
-=======
->>>>>>> 579fc52b63 (EONEXT-242: Update dpl react and dpl design system.)
             }
         },
         "drupal-core-vendor-hardening": {

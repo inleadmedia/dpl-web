@@ -253,7 +253,20 @@ tasks:
       # every drush.services.yml command. sql:query bootstraps only to
       # DATABASE, so it still works when the cached container is stale.
       - ${DRUSH_EXEC} sql:query "TRUNCATE cache_container; TRUNCATE cache_bootstrap; TRUNCATE cache_discovery;"
-      - ${DRUSH_EXEC} en varnish_purger -y
+      # drush en varnish_purger fails right after cache truncation: Purge loads
+      # purger plugins before varnishpurgersettings is discoverable. Toggle via
+      # core.extension, then rebuild caches.
+      - |
+        ${DRUSH_EXEC} php:eval '
+        if (!\Drupal::moduleHandler()->moduleExists("varnish_purger")) {
+          $config = \Drupal::configFactory()->getEditable("core.extension");
+          $modules = $config->get("module");
+          $modules["varnish_purger"] = 0;
+          ksort($modules);
+          $config->set("module", $modules)->save();
+        }
+        '
+      - ${DRUSH_EXEC} cr -y
       - ${DRUSH_EXEC} updb -y
       - ${DRUSH_EXEC} cim -y
       - ${DRUSH_EXEC} deploy:hook -y
