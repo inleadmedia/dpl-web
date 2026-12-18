@@ -18,7 +18,7 @@ export const appendQueryParametersToUrl = (
     // Pass raw values: URLSearchParams encodes on its own, and layering
     // encodeURI on top double-encodes. See docs ADR-013.
     if (parameters[key] !== undefined)
-      processedUrl.searchParams.set(key, encodeURI(parameters[key]));
+      processedUrl.searchParams.set(key, parameters[key]);
   });
 
   return processedUrl;
