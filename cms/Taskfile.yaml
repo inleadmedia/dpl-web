@@ -50,6 +50,9 @@ tasks:
       - |
         set -eu
         export CI=true
+        # go/lagoon/stage1.dockerfile + cms/lagoon/*.dockerfile — skip browser binaries.
+        export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+        export CYPRESS_INSTALL_BINARY=0
         if [ -z "${WEDOBOOKS_NPM_TOKEN:-}" ] && ! grep -q "^//npm.pkg.wedobooks.io/:_authToken" "${HOME}/.npmrc" 2>/dev/null; then
           echo "warning: no WeDoBooks npm credential — WEDOBOOKS_NPM_TOKEN missing from ../.env and none in ~/.npmrc. See packages/wedobooks/README.md." >&2
         fi
@@ -60,6 +63,9 @@ tasks:
         export REACT_LIB="${CMS_ROOT}/web/libraries/dpl-react"
         LINK_SCRIPT='
           set -eu
+          export CI=true
+          export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+          export CYPRESS_INSTALL_BINARY=0
           use_monorepo_node() {
             if [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
               # shellcheck disable=SC1090
@@ -318,6 +324,8 @@ tasks:
         # Non-interactive install: go/lagoon/stage1.dockerfile (ENV CI=true) and
         # cms drupal:build-react (CI=true task dev:react:setup).
         export CI=true
+        export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+        export CYPRESS_INSTALL_BINARY=0
         ROOT_ENV="$(cd .. && pwd)/.env"
         if [ -z "${WEDOBOOKS_NPM_TOKEN:-}" ] && [ -f "${ROOT_ENV}" ]; then
           WEDOBOOKS_NPM_TOKEN="$(grep -E '^WEDOBOOKS_NPM_TOKEN=' "${ROOT_ENV}" | cut -d= -f2- | tr -d '"' | head -1)"
@@ -330,6 +338,9 @@ tasks:
         export REPO_ROOT="$(cd .. && pwd)"
         GO_BUILD='
           set -eu
+          export CI=true
+          export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+          export CYPRESS_INSTALL_BINARY=0
           if [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
             . "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
             cd "${REPO_ROOT}" && nvm install && nvm use
@@ -348,11 +359,28 @@ tasks:
           fi
           # Upstream removed this route in 2026.44.1; non-delete deploy sync can leave it behind.
           rm -rf "app/(routes)/api/getBase64" 2>/dev/null || true
+          # Upstream moved preview out of (pages) in 2026.44.1; rsync deploys can keep both.
+          rm -rf "app/(pages)/preview" 2>/dev/null || true
           unset DPL_CMS_BASE_URL DPL_GO_BASE_URL \
             NEXT_PUBLIC_GO_GRAPHQL_CONSUMER_USER_NAME \
             NEXT_PUBLIC_GO_GRAPHQL_CONSUMER_USER_PASSWORD 2>/dev/null || true
           corepack pnpm install --frozen-lockfile
           corepack pnpm run build
+          # go/lagoon/stage2.dockerfile — prune from each workspace package dir (not repo root).
+          corepack pnpm prune --prod
+          if [ -d "${REPO_ROOT}/packages/service-layer" ]; then
+            cd "${REPO_ROOT}/packages/service-layer"
+            corepack pnpm prune --prod
+          fi
+          if [ -d "${REPO_ROOT}/packages/wedobooks" ]; then
+            cd "${REPO_ROOT}/packages/wedobooks"
+            corepack pnpm prune --prod
+          fi
+          cd "${REPO_ROOT}/go"
+          test -x node_modules/.bin/next
+          node -e "require('"'"'sharp'"'"')"
+          test ! -e node_modules/cypress
+          test ! -e "${REPO_ROOT}/packages/service-layer/node_modules/vitest"
         '
         if [ -n "${WEDOBOOKS_NPM_TOKEN:-}" ]; then
           env "npm_config_//npm.pkg.wedobooks.io/:_authToken=${WEDOBOOKS_NPM_TOKEN}" bash -lc "${GO_BUILD}"
