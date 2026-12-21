@@ -14,6 +14,42 @@ eonext_boggenerator.page_short:
   requirements:
     _access: 'TRUE'
 
+eonext_boggenerator.page_v2:
+  path: '/litteratur/bogjagten-v2'
+  defaults:
+    _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
+    _title: 'Bogjagten'
+    variant: v2
+  requirements:
+    _access: 'TRUE'
+
+eonext_boggenerator.page_v2_short:
+  path: '/bogjagten-v2'
+  defaults:
+    _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
+    _title: 'Bogjagten'
+    variant: v2
+  requirements:
+    _access: 'TRUE'
+
+eonext_boggenerator.page_v3:
+  path: '/litteratur/bogjagten-v3'
+  defaults:
+    _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
+    _title: 'Bogjagten'
+    variant: v3
+  requirements:
+    _access: 'TRUE'
+
+eonext_boggenerator.page_v3_short:
+  path: '/bogjagten-v3'
+  defaults:
+    _controller: '\Drupal\eonext_boggenerator\Controller\PageController::page'
+    _title: 'Bogjagten'
+    variant: v3
+  requirements:
+    _access: 'TRUE'
+
 eonext_boggenerator.search:
   path: '/eonext/bogjagten/search'
   defaults:

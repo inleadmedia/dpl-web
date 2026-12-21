@@ -45,6 +45,7 @@ final class FbiSearchClient {
           titles { main }
           abstract
           creators { display }
+          subjects { all { display type } }
           series { title numberInSeries }
           manifestations {
             latest { cover { detail_207 } }
@@ -240,6 +241,7 @@ final class FbiSearchClient {
       'types' => $types,
       'series' => $series_title,
       'seriesNumber' => $series_number,
+      'appeal' => AppealProfileMapper::fromSubjects($work['subjects']['all'] ?? []),
     ];
   }
 

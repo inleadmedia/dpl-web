@@ -19,3 +19,29 @@ boggenerator:
     - core/drupal
     - core/drupalSettings
     - core/once
+
+bogjagten_v2:
+  css:
+    theme:
+      css/bogjagten-v2.css: {}
+      css/bogjagten-prototype.css: {}
+  js:
+    js/bogjagten-api.js: {}
+    js/bogjagten-v2.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+bogjagten_v3:
+  css:
+    theme:
+      css/bogjagten-v3.css: {}
+      css/bogjagten-prototype.css: {}
+  js:
+    js/bogjagten-api.js: {}
+    js/bogjagten-v3.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

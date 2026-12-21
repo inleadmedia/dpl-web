@@ -28,14 +28,17 @@ final class PageController extends ControllerBase {
 
   /**
    * Full page with article header and facet accordions only.
+   *
+   * @param string|null $variant
+   *   Optional UI variant (v2, v3) from route defaults.
    */
-  public function page(): array {
-    $build = $this->viewBuilder->build();
+  public function page(?string $variant = NULL): array {
+    $build = $this->viewBuilder->build($variant);
     $attached = $build['#attached'] ?? [];
     unset($build['#attached']);
     $build['#cache'] = ['max-age' => 0];
 
-    if ($this->viewBuilder->usesLitteraturfinderTemplate()) {
+    if ($this->viewBuilder->usesPrototypeLayout($variant)) {
       return [
         '#type' => 'container',
         '#attributes' => ['class' => ['eonext-boggenerator-root']],

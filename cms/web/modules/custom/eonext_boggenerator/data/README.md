@@ -15,6 +15,15 @@ cp "/Users/dinu/Desktop/litteraturfinder (1).html" \
 
 Then run `drush cr`.
 
+### Bogjagten v2 / v3 (coloured appeal-word prototypes)
+
+- `bogjagten-v2.html` / `bogjagten-v3.html` — UI from the v2/v3 concept HTML
+- `js/bogjagten-v2.js` / `js/bogjagten-v3.js` — extracted behaviour (mock search + optional adapter)
+
+Routes: `/bogjagten-v2`, `/bogjagten-v3` (and `/litteratur/bogjagten-v2`, `/litteratur/bogjagten-v3`).
+
+v2/v3 use the same FBI backend as `/bogjagten` (`POST /eonext/bogjagten/search` via `js/bogjagten-api.js`). Appeal sliders map to the litteraturfinder chip/slider payload (`ProfileCqlMapper`).
+
 The module strips `<script>` tags and uses Drupal JS for FBI search. Keep:
 
 - `data-eonext-boggenerator` on the page root (or it will be added automatically)

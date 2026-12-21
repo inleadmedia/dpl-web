@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="da">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bogjagten – farvede appelord</title>
+
+
+<header>
+  <small>DIT BIBLIOTEK / DEN GRØNNE STI</small>
+  <h1>Bogjagten</h1>
+  <p>Gå på opdagelse. Lad dit humør vise vejen.</p>
+  <nav id="profiles" aria-label="Læseprofiler"></nav>
+</header>
+
+<main>
+  <div class="resultsbar"><h2>Bøger til dig</h2><span id="count" role="status"></span></div>
+  <div class="grid" id="books"></div>
+</main>
+
+<aside class="panel" id="panel" aria-label="Din læseprofil">
+  <div class="panelhead">
+    <h2>Din læseprofil</h2>
+    <button id="side" aria-label="Flyt panel til den anden side" title="Flyt panel">⇄</button>
+    <button id="mini" aria-label="Kompakt panel" title="Kompakt">▁</button>
+    <button id="hide" aria-label="Luk panel" title="Luk">✕</button>
+  </div>
+  <p class="hint muted">Træk i felterne eller klik på et appelord</p>
+  <div id="axes"></div>
+  <div class="extra">
+    <strong>Materialetype</strong>
+    <div class="checks" id="formats"></div>
+    <label class="switch"><input type="checkbox" id="available"> Kun hjemme</label>
+  </div>
+  <div class="panelfoot"><button id="reset">Nulstil</button><button id="surprise">🎲 Overrask mig</button></div>
+</aside>
+<button class="launch" id="launch" hidden>☷ Din læseprofil</button>
+
+<footer>Konceptprototype · Simulerede appeldata og beholdning · <button id="dev">Udviklerpanel</button></footer>
+
+<dialog id="detail"></dialog>
+<dialog id="developer">
+  <div class="bar"><h2>FBI-integration</h2><button onclick="this.closest('dialog').close()">Luk</button></div>
+  <p>Live mode kræver en server-side adapter. Ingen hemmeligheder i browseren.</p>
+  <label>Adapter URL<input type="url" id="endpoint" placeholder="https://server.example/api"></label>
+  <p><button id="live">Tilslut adapter</button> <button id="mock">Mock mode</button></p>
+  <p id="status"></p>
+  <strong>Aktuel normaliseret forespørgsel</strong><pre id="query"></pre>
+  <strong>Mapping (demo, ikke valideret DBC-vokabular)</strong><pre id="mapping"></pre>
+</dialog>
+
+<script>
+const axes=[['Stemning','☀','☾','Lys','Dyster','moods'],['Tempo','◷','ϟ','Dvælende','Hæsblæsende','TEMPO'],['Univers','⌂','✧','Realistisk','Fantastisk','REALITY'],['Sprog','Aa','¶','Let','Krævende','STYLE'],['Følelser','○','♡','Nøgtern','Følelsesladet','moods'],['Humor','−','☺','Alvorlig','Humoristisk','moods']];
+const colors=['#8061A8','#B66B20','#287E73','#487DB6','#BD5876','#887323'];
+const words=[['Lys','Opløftende','Nuanceret','Melankolsk','Dyster'],['Dvælende','Roligt','Afbalanceret','Tempofyldt','Hæsblæsende'],['Realistisk','Virkelighedsnært','Spekulativt','Eventyrligt','Fantastisk'],['Let','Enkelt','Flydende','Litterært','Krævende'],['Nøgtern','Behersket','Indlevende','Rørende','Følelsesladet'],['Alvorlig','Underspillet','Lun','Vittig','Humoristisk']];
+const demoMapping=axes.map((a,i)=>({field:a[5],positions:words[i].map(w=>[w])}));
+let mapping=demoMapping,vocabulary=[],values=axes.map(()=>2),formats=['Bog','E-bog','Lydbog'],chosen=[...formats],provider,timer,controller,seq=0;
+const raw=[['Kvinden i buret','Jussi Adler-Olsen','9788740015044',4,4,0,1,2,0],['En mand der hedder Ove','Fredrik Backman','9788771374318',0,1,0,0,4,4],['Hvor flodkrebsene synger','Delia Owens','9788740055934',2,1,0,1,4,0],['1984','George Orwell','',4,2,3,3,2,0],['Piranesi','Susanna Clarke','',2,1,4,3,2,1],['Stoner','John Williams','',3,0,0,2,3,0],['Klara og solen','Kazuo Ishiguro','',2,1,3,2,3,0],['Den hemmelige historie','Donna Tartt','',4,2,0,3,3,0],['Profeterne i Evighedsfjorden','Kim Leine','',4,1,0,4,3,0],['Hundredeåringen','Jonas Jonasson','',0,4,1,0,1,4],['Harry Potter og De Vises Sten','J.K. Rowling','',1,4,4,0,3,3],['Mesteren og Margarita','Mikhail Bulgakov','',3,2,4,4,2,4],['Normal People','Sally Rooney','',2,1,0,1,4,1],['Dune','Frank Herbert','',3,3,4,4,2,0],['Hobbitten','J.R.R. Tolkien','',1,3,4,1,2,3],['Pachinko','Min Jin Lee','',3,1,0,2,4,0],['Et lille liv','Hanya Yanagihara','',4,1,0,3,4,0],['Den gamle mand og havet','Ernest Hemingway','',2,0,0,1,2,0],['Emma','Jane Austen','',0,1,0,2,3,4],['Rebecca','Daphne du Maurier','',4,3,0,2,3,0],['Never Let Me Go','Kazuo Ishiguro','',4,1,3,2,4,0],['Mio, min Mio','Astrid Lindgren','',1,3,4,0,4,1],['Den fremmede','Albert Camus','',4,1,0,3,0,0],['Gilead','Marilynne Robinson','',1,0,0,4,3,0],['Matilda','Roald Dahl','',0,3,3,0,2,4],['Jane Eyre','Charlotte Brontë','',3,2,0,3,4,1],['Orlando','Virginia Woolf','',1,1,4,4,2,3],['Sult','Knut Hamsun','',4,2,0,4,3,0],['Solaris','Stanislaw Lem','',4,1,4,4,2,0],['Brødrene Løvehjerte','Astrid Lindgren','',3,3,4,0,4,1]];
+const data=raw.map((r,i)=>({id:String(i),title:r[0],creator:r[1],cover:null,profile:r.slice(3),formats:formats.filter((_,j)=>j===0||(i+j)%3!==0),available:i%4!==0,appeal:r.slice(3).map((v,j)=>({field:axes[j][5],value:words[j][v]})),color:['#33565b','#b07839','#557c67','#a34d43','#796c91','#697b49'][i%6]}));
+const mockProvider={async search(q){return data.filter(b=>q.formats.some(f=>b.formats.includes(f))&&(!q.available||b.available)).map(b=>({...b,score:values.reduce((s,v,i)=>s+Math.abs(v-b.profile[i]),0)})).sort((a,b)=>a.score-b.score)}};
+// Adapter contract: GET /appeal returns {vocabulary, mapping}; POST /search receives normalized preferences and returns {items}. Server translates to verified FBI GraphQL operations and handles OAuth. No guessed GraphQL fields are sent.
+class FbiProvider{constructor(url){this.url=url.replace(/\/$/,'')}async call(path,opts){const r=await fetch(this.url+path,opts);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}async init(){const x=await this.call('/appeal');if(!Array.isArray(x.vocabulary)||!Array.isArray(x.mapping)||x.mapping.length!==axes.length||!x.mapping.every(m=>typeof m.field==='string'&&Array.isArray(m.positions)&&m.positions.length===5&&m.positions.every(p=>Array.isArray(p)&&p.every(t=>typeof t==='string'))))throw Error('Ugyldig appelordsmapping');return x}async search(q,signal){const x=await this.call('/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q),signal});if(!Array.isArray(x.items))throw Error('Ugyldigt materialerespons');return x.items}}
+provider=mockProvider;
+
+const $=id=>document.getElementById(id);
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function query(){return{preferences:mapping.map((m,i)=>({field:m.field,terms:m.positions[values[i]],position:values[i]})).filter(m=>m.terms.length),formats:chosen,available:$('available').checked,limit:60}}
+function schedule(){clearTimeout(timer);timer=setTimeout(refresh,250);markProfile()}
+async function refresh(){const id=++seq;controller?.abort();controller=new AbortController();const q=query();$('query').textContent=JSON.stringify(q,null,2);$('mapping').textContent=JSON.stringify(mapping,null,2);try{const items=await provider.search(q,controller.signal);if(id!==seq)return;render(items);$('status').textContent=provider===mockProvider?'Mock mode':'Live adapter aktiv'}catch(e){if(id===seq&&e.name!=='AbortError'){$('count').textContent='Kunne ikke hente materialer';$('status').textContent=e.message}}}
+
+function render(items){
+  $('count').textContent=items.length+' forslag';
+  const grid=$('books');grid.replaceChildren();
+  if(!items.length){grid.append(el('p','Ingen materialer matcher. Prøv at slå flere materialetyper til eller fjerne “Kun hjemme”.','muted'));return}
+  for(const [rank,b] of items.entries()){
+    const card=el('article',undefined,'book');
+    const c=el('div',undefined,'cover');c.style.setProperty('--c',b.color||'#45665a');c.append(el('strong',b.title),el('span',b.creator||''));
+    if(b.cover){const im=el('img');im.src=b.cover;im.alt='Forside: '+b.title;im.onerror=()=>im.remove();c.append(im)}
+    const info=el('div',undefined,'bookinfo'),meta=el('div',undefined,'bookmeta');
+    const valid=Array.isArray(b.profile)&&b.profile.length===axes.length&&b.profile.every(v=>Number.isInteger(v)&&v>=0&&v<=4);
+    const score=el('div',undefined,'score');
+    if(valid){
+      const p=Math.round(100*(1-values.reduce((s,v,i)=>s+Math.abs(v-b.profile[i]),0)/24));
+      score.append(el('b',p+'%'),el('span','match · #'+(rank+1)));
+      const bar=el('div',undefined,'scorebar'),fill=el('i');fill.style.width=p+'%';bar.append(fill);
+      info.append(score,bar);
+      axes.forEach((a,i)=>{const close=Math.round(100*(1-Math.abs(values[i]-b.profile[i])/4));
+        const line=el('div',undefined,'matchline'+(close<50?' far':''));line.style.setProperty('--axis',colors[i]);
+        const w=words[i][b.profile[i]];const pill=el('span',w);pill.title=w;
+        line.append(el('b',a[0]),pill,el('small',close+'%','muted'));info.append(line)});
+    }else{score.append(el('span','#'+(rank+1)+' · Match ikke tilgængeligt'));info.append(score)}
+    if(Array.isArray(b.formats)||typeof b.available==='boolean'){
+      const f=el('p',undefined,'facts'+(b.available===false?' out':''));
+      if(typeof b.available==='boolean')f.append(el('i'));
+      f.append(document.createTextNode([typeof b.available==='boolean'?(b.available?'Hjemme':'Udlånt'):null,Array.isArray(b.formats)?b.formats.join(', '):null].filter(Boolean).join(' · ')));
+      meta.append(f);
+    }
+    const reserve=el('button','Reservér (demo)');reserve.onclick=()=>{reserve.textContent='Demo – ingen reservation foretaget';reserve.disabled=true};meta.append(reserve);
+    if(valid){const use=el('button','Brug bogens appelprofil');use.onclick=()=>{values=[...b.profile];controls();schedule()};meta.append(use)}
+    const more=el('details');more.append(el('summary','Læs mere'),el('p','Indholdsbeskrivelse, indholdsfortegnelse og vurderinger er ikke tilgængelige i denne demo.'));meta.append(more);
+    card.append(c,info,meta);grid.append(card);
+  }
+}
+
+function controls(){
+  $('axes').replaceChildren();
+  axes.forEach((a,i)=>{
+    const div=el('div',undefined,'axis');div.style.setProperty('--axis',colors[i]);
+    const label=el('label',a[0]);label.htmlFor='axis'+i;
+    const track=el('div',undefined,'wordtrack');
+    const ticks=el('div',undefined,'ticks');for(let j=0;j<5;j++){const t=el('span');t.style.left=(21+j*14.5)+'%';ticks.append(t)}
+    const input=el('input');Object.assign(input,{type:'range',min:0,max:4,step:1,value:values[i],id:'axis'+i});
+    const thumb=el('div',undefined,'wordthumb');
+    const list=el('div',undefined,'wordlist');
+    const terms=mapping[i].positions.map((p,j)=>p.join(' / ')||words[i][j]);
+    const buttons=terms.map((word,j)=>{const b=el('button',word);b.type='button';b.tabIndex=-1;b.onclick=()=>{input.value=j;update()};list.append(b);return b});
+    function paint(){const v=values[i];thumb.textContent=terms[v];thumb.style.left=(v*14.5)+'%';input.setAttribute('aria-valuetext',terms[v]);buttons.forEach((b,j)=>b.classList.toggle('active',j===v))}
+    function update(){values[i]=+input.value;paint();schedule()}
+    input.oninput=update;
+    track.append(ticks,thumb,input);div.append(label,track,list);$('axes').append(div);paint();
+  });
+  $('formats').replaceChildren();
+  formats.forEach(f=>{const b=el('button',f);b.type='button';b.setAttribute('aria-pressed',chosen.includes(f));
+    b.onclick=()=>{if(chosen.includes(f)){if(chosen.length===1)return;chosen=chosen.filter(x=>x!==f)}else chosen=[...chosen,f];b.setAttribute('aria-pressed',chosen.includes(f));schedule()};
+    $('formats').append(b)});
+}
+
+const profiles=[['Til dig',[2,2,2,2,2,2]],['Hyggelæsning',[0,1,2,0,3,3]],['Nervepirrende',[4,4,2,2,2,2]],['Noget at tænke over',[3,1,2,4,2,2]],['Eventyr',[2,3,4,1,2,2]]];
+const profileButtons=profiles.map(([n,v])=>{const b=el('button',n);b.onclick=()=>{values=[...v];controls();schedule()};$('profiles').append(b);return b});
+function markProfile(){profiles.forEach(([,v],k)=>profileButtons[k].setAttribute('aria-pressed',v.every((x,i)=>x===values[i])))}
+
+/* Panel state: keep the grid clear of the panel and show the launch button only when the panel is closed */
+const panel=$('panel');
+function panelState(){document.body.classList.toggle('panel-off',panel.hidden);document.body.classList.toggle('panel-left',panel.classList.contains('left'));document.body.classList.toggle('panel-compact',panel.classList.contains('compact'));$('launch').hidden=!panel.hidden;$('mini').textContent=panel.classList.contains('compact')?'▢':'▁';$('mini').setAttribute('aria-label',panel.classList.contains('compact')?'Fuldt panel':'Kompakt panel')}
+$('side').onclick=()=>{panel.classList.toggle('left');panelState()};
+$('mini').onclick=()=>{panel.classList.toggle('compact');panelState()};
+$('hide').onclick=()=>{panel.hidden=true;panelState();$('launch').focus()};
+$('launch').onclick=()=>{panel.hidden=false;panelState();$('axis0')?.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&matchMedia('(max-width:650px)').matches){panel.hidden=true;panelState()}});
+
+$('reset').onclick=()=>{values=axes.map(()=>2);chosen=[...formats];$('available').checked=false;controls();schedule()};
+$('surprise').onclick=()=>{values=axes.map(()=>Math.floor(Math.random()*5));controls();schedule()};
+$('available').onchange=schedule;
+$('dev').onclick=()=>$('developer').showModal();
+$('live').onclick=async()=>{try{const p=new FbiProvider($('endpoint').value);const x=await p.init();mapping=x.mapping;vocabulary=x.vocabulary;provider=p;controls();refresh()}catch(e){$('status').textContent='Ikke tilsluttet: '+e.message}};
+$('mock').onclick=()=>{provider=mockProvider;mapping=demoMapping;controls();refresh()};
+
+if(matchMedia('(max-width:650px)').matches)panel.hidden=true; // on phones, start with books visible
+panelState();controls();markProfile();refresh();
+</script>
+</html>

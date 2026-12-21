@@ -36,7 +36,11 @@ function eonext_boggenerator_theme(array $existing, string $type, string $theme,
  */
 function eonext_boggenerator_page_attachments(array &$attachments): void {
   $route = \Drupal::routeMatch()->getRouteName();
-  if (!in_array($route, ['eonext_boggenerator.page', 'eonext_boggenerator.page_short'], TRUE)) {
+  $default_page_routes = [
+    'eonext_boggenerator.page',
+    'eonext_boggenerator.page_short',
+  ];
+  if (!in_array($route, $default_page_routes, TRUE)) {
     return;
   }
 

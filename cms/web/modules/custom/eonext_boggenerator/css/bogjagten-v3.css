@@ -1,0 +1,103 @@
+/* Scoped from the v3 prototype so it cannot restyle the site shell. */
+.eonext-bogjagten-prototype--v3{--bg:#f4f2ec;--ink:#233c34;--muted:#64736b;--line:#dfe4dc;--accent:#234c43;--soft:#dce8df;--card:#fffefa}
+.eonext-bogjagten-prototype--v3,.eonext-bogjagten-prototype--v3 *{box-sizing:border-box}
+.eonext-bogjagten-prototype--v3{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+.eonext-bogjagten-prototype--v3 small,.eonext-bogjagten-prototype--v3 .muted{color:var(--muted)}
+.eonext-bogjagten-prototype--v3 button,.eonext-bogjagten-prototype--v3 select{font:inherit;cursor:pointer;border:1px solid #aebdb4;border-radius:20px;padding:8px 14px;background:#fff;color:var(--ink)}
+.eonext-bogjagten-prototype--v3 button:hover{background:var(--soft)}
+.eonext-bogjagten-prototype--v3 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eonext-bogjagten-prototype--v3 button[aria-pressed=true],.eonext-bogjagten-prototype--v3 button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.eonext-bogjagten-prototype--v3 header{padding:28px 4% 8px}
+.eonext-bogjagten-prototype--v3 header small{letter-spacing:.08em;font-size:11px}
+.eonext-bogjagten-prototype--v3 h1{font:48px Georgia,serif;margin:10px 0 4px}
+.eonext-bogjagten-prototype--v3 header p{margin:0;color:var(--muted)}
+.eonext-bogjagten-prototype--v3 nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.eonext-bogjagten-prototype--v3 nav button{font-size:14px}
+.eonext-bogjagten-prototype--v3 main{padding:0 4% 100px}
+.eonext-bogjagten-prototype--v3 .resultsbar{display:flex;align-items:baseline;gap:12px;margin:18px 0 16px}
+.eonext-bogjagten-prototype--v3 .resultsbar h2{font:26px Georgia,serif;margin:0}
+.eonext-bogjagten-prototype--v3 #count{color:var(--muted);font-size:14px}
+.eonext-bogjagten-prototype--v3 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:22px;padding-right:390px;transition:padding .2s}
+.eonext-bogjagten-prototype--v3.panel-left .grid{padding-right:0;padding-left:390px}
+.eonext-bogjagten-prototype--v3.panel-off .grid,.eonext-bogjagten-prototype--v3.panel-compact .grid{padding:0}
+.eonext-bogjagten-prototype--v3 .book{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:16px;background:var(--card);border:1px solid #cfd8cf;border-radius:12px;padding:14px;box-shadow:0 2px 6px #233c340d}
+.eonext-bogjagten-prototype--v3 .cover{aspect-ratio:2/3;width:100%;position:relative;overflow:hidden;border-radius:3px 7px 7px 3px;box-shadow:3px 5px 12px #0002;background:var(--c);color:#fff8e9;display:flex;flex-direction:column;justify-content:space-between;padding:15px;text-align:center;font-family:Georgia,serif}
+.eonext-bogjagten-prototype--v3 .cover:before{content:'';position:absolute;inset:30% 12% 18%;border:1px solid #fff5;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 0 12px #fff1,0 0 0 24px #fff1}
+.eonext-bogjagten-prototype--v3 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eonext-bogjagten-prototype--v3 .cover strong{font-size:clamp(17px,1.8vw,24px);line-height:1.2;position:relative}
+.eonext-bogjagten-prototype--v3 .cover span{position:relative;font-size:13px;opacity:.9}
+.eonext-bogjagten-prototype--v3 .bookinfo{min-width:0}
+.eonext-bogjagten-prototype--v3 .score{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}
+.eonext-bogjagten-prototype--v3 .score b{font:600 26px Georgia,serif;color:var(--accent)}
+.eonext-bogjagten-prototype--v3 .score span{font-size:12px;color:var(--muted)}
+.eonext-bogjagten-prototype--v3 .scorebar{height:4px;border-radius:2px;background:#e7ebe5;margin-bottom:12px;overflow:hidden}
+.eonext-bogjagten-prototype--v3 .scorebar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.eonext-bogjagten-prototype--v3 .matchline{display:grid;grid-template-columns:62px minmax(0,1fr) 32px;align-items:center;gap:8px;font-size:12px;margin:6px 0;transition:opacity .2s}
+.eonext-bogjagten-prototype--v3 .matchline b{font-weight:500;color:var(--muted)}
+.eonext-bogjagten-prototype--v3 .matchline span{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:4px;padding:2px 7px;color:var(--axis);background:color-mix(in srgb,var(--axis) 12%,white);font-weight:600}
+.eonext-bogjagten-prototype--v3 .matchline small{text-align:right;font-size:11px}
+.eonext-bogjagten-prototype--v3 .matchline.far{opacity:.5}
+.eonext-bogjagten-prototype--v3 .bookmeta{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px}
+.eonext-bogjagten-prototype--v3 .bookmeta .facts{flex:1 1 100%;margin:0 0 2px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.eonext-bogjagten-prototype--v3 .bookmeta .facts i{width:8px;height:8px;border-radius:50%;background:#4f9a6b}
+.eonext-bogjagten-prototype--v3 .bookmeta .facts.out i{background:#c9a24a}
+.eonext-bogjagten-prototype--v3 .bookmeta button{font-size:12px;padding:5px 11px}
+.eonext-bogjagten-prototype--v3 .bookmeta details{flex:1 1 100%;font-size:12px;color:var(--muted)}
+.eonext-bogjagten-prototype--v3 .bookmeta summary{cursor:pointer;color:var(--ink);width:max-content}
+.eonext-bogjagten-prototype--v3 .bookmeta details p{margin:6px 0 0}
+.eonext-bogjagten-prototype--v3 .panel{position:fixed;right:24px;top:24px;width:360px;max-height:calc(100dvh - 48px);overflow-y:auto;overflow-x:hidden;background:rgba(250,249,244,.94);backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 12px 45px #182f3433;border-radius:20px;padding:16px 18px;z-index:5}
+.eonext-bogjagten-prototype--v3 .panel.left{left:24px;right:auto}
+.eonext-bogjagten-prototype--v3 .panelhead{display:flex;align-items:center;gap:4px}
+.eonext-bogjagten-prototype--v3 .panelhead h2{margin:0 auto 0 0;font:22px Georgia,serif}
+.eonext-bogjagten-prototype--v3 .panelhead button{border:0;background:none;width:32px;height:32px;padding:0;border-radius:50%;font-size:16px;color:var(--muted)}
+.eonext-bogjagten-prototype--v3 .panelhead button:hover{background:var(--soft);color:var(--ink)}
+.eonext-bogjagten-prototype--v3 .hint{font-size:12px;margin:2px 0 4px}
+.eonext-bogjagten-prototype--v3 .axis{margin:14px 0 0;min-width:0}
+.eonext-bogjagten-prototype--v3 .axis label{display:block;font-weight:600;font-size:13px;color:var(--axis);margin-bottom:5px}
+.eonext-bogjagten-prototype--v3 .wordtrack{position:relative;height:36px;border-radius:9px;background:color-mix(in srgb,var(--axis) 13%,white)}
+.eonext-bogjagten-prototype--v3 .wordtrack input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:2}
+.eonext-bogjagten-prototype--v3 .wordtrack:focus-within{outline:2px solid var(--axis);outline-offset:2px}
+.eonext-bogjagten-prototype--v3 .ticks span{position:absolute;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:color-mix(in srgb,var(--axis) 40%,white)}
+.eonext-bogjagten-prototype--v3 .wordthumb{position:absolute;top:3px;bottom:3px;width:42%;border-radius:7px;background:var(--axis);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:650;pointer-events:none;transition:left .14s ease;box-shadow:0 1px 4px #0002;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.eonext-bogjagten-prototype--v3 .wordlist{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 2px;margin-top:4px;min-width:0}
+.eonext-bogjagten-prototype--v3 .wordlist button{font-size:10.5px;padding:2px 3px;border:0;background:none;color:#7a8a82;border-radius:4px;white-space:nowrap}
+.eonext-bogjagten-prototype--v3 .wordlist button:hover{color:var(--axis);background:none;text-decoration:underline}
+.eonext-bogjagten-prototype--v3 .wordlist button.active{color:var(--axis);font-weight:700;background:none}
+.eonext-bogjagten-prototype--v3 .extra{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.eonext-bogjagten-prototype--v3 .extra strong{font-size:13px}
+.eonext-bogjagten-prototype--v3 .checks{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.eonext-bogjagten-prototype--v3 .checks button{font-size:13px;padding:5px 12px}
+.eonext-bogjagten-prototype--v3 .switch{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
+.eonext-bogjagten-prototype--v3 .switch input{accent-color:var(--accent);margin:0}
+.eonext-bogjagten-prototype--v3 .panelfoot{display:flex;justify-content:space-between;margin-top:14px}
+.eonext-bogjagten-prototype--v3 .panelfoot button{font-size:14px}
+.eonext-bogjagten-prototype--v3 .launch{position:fixed;bottom:22px;right:24px;z-index:6;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 5px 20px #0003}
+.eonext-bogjagten-prototype--v3 .launch:hover{background:#1a3b34}
+.eonext-bogjagten-prototype--v3 .panel.compact{top:auto;bottom:22px;width:min(860px,92vw);max-height:45vh}
+.eonext-bogjagten-prototype--v3 .panel.compact #axes{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+.eonext-bogjagten-prototype--v3 .panel.compact .wordlist,.eonext-bogjagten-prototype--v3 .panel.compact .extra,.eonext-bogjagten-prototype--v3 .panel.compact .hint{display:none}
+.eonext-bogjagten-prototype--v3 .panel.compact .axis{margin-top:8px}
+.eonext-bogjagten-prototype--v3 .panel.compact .panelfoot{margin-top:10px}
+.eonext-bogjagten-prototype--v3 dialog{border:0;border-radius:16px;padding:24px;max-width:min(650px,92vw);color:var(--ink)}
+.eonext-bogjagten-prototype--v3 dialog::backdrop{background:#172d3290}
+.eonext-bogjagten-prototype--v3 dialog .bar{display:flex;justify-content:space-between;align-items:center}
+.eonext-bogjagten-prototype--v3 dialog h2{margin:0;font:22px Georgia,serif}
+.eonext-bogjagten-prototype--v3 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;padding:12px;font-size:12px;border-radius:8px}
+.eonext-bogjagten-prototype--v3 input[type=url]{width:100%;font:inherit;padding:7px 9px;border:1px solid #aebdb4;border-radius:8px;margin-top:4px}
+.eonext-bogjagten-prototype--v3 footer{padding:20px 4%;font-size:12px;color:var(--muted)}
+.eonext-bogjagten-prototype--v3 footer button{font-size:12px;padding:4px 10px}
+@media(max-width:1000px){
+.eonext-bogjagten-prototype--v3 .grid,.eonext-bogjagten-prototype--v3.panel-left .grid{padding:0}
+}
+@media(max-width:650px){
+.eonext-bogjagten-prototype--v3 h1{font-size:34px}
+.eonext-bogjagten-prototype--v3 .book{grid-template-columns:40% 1fr;gap:12px;padding:12px}
+.eonext-bogjagten-prototype--v3 .cover{padding:9px}
+.eonext-bogjagten-prototype--v3 .cover strong{font-size:15px}
+.eonext-bogjagten-prototype--v3 .score b{font-size:22px}
+.eonext-bogjagten-prototype--v3 .matchline{grid-template-columns:54px minmax(0,1fr) 30px;gap:6px}
+.eonext-bogjagten-prototype--v3 .panel,.eonext-bogjagten-prototype--v3 .panel.left{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:75dvh}
+.eonext-bogjagten-prototype--v3 .panel.compact{width:auto;bottom:8px}
+.eonext-bogjagten-prototype--v3 .panel.compact #axes{grid-template-columns:repeat(2,1fr)}
+.eonext-bogjagten-prototype--v3 #side{display:none}
+}

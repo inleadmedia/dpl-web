@@ -1,0 +1,46 @@
+/**
+ * Shared shell for the Bogjagten v2/v3 prototypes embedded in the CMS page.
+ *
+ * The variant stylesheets (bogjagten-v2.css / bogjagten-v3.css) are scoped to
+ * their wrapper so they cannot restyle the site header, footer or buttons.
+ */
+.eonext-bogjagten-prototype {
+  --bj-top: 125px;
+  margin: 0;
+  padding: 0 0 2rem;
+  min-height: 60vh;
+}
+
+/* The floating panel must clear the sticky site header (offset set from JS). */
+@media (min-width: 651px) {
+  .eonext-bogjagten-prototype .panel:not(.compact) {
+    top: var(--bj-top);
+    max-height: calc(100dvh - var(--bj-top) - 24px);
+  }
+}
+
+/* FBI answers in a few seconds: show that something is happening. */
+.eonext-bogjagten-prototype #books {
+  transition: opacity 0.2s;
+}
+.eonext-bogjagten-prototype.is-loading #books {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.eonext-bogjagten-prototype.is-loading #count::after {
+  content: ' · henter fra kataloget …';
+  color: #64736b;
+}
+
+.eonext-bogjagten-prototype .bookmeta a,
+.eonext-bogjagten-prototype a.book-open {
+  font-size: 12px;
+  color: #234c43;
+}
+.eonext-bogjagten-prototype .cover a {
+  position: relative;
+  z-index: 0;
+  color: inherit;
+  text-decoration: none;
+  display: contents;
+}

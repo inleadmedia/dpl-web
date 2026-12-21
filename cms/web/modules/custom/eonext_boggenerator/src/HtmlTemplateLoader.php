@@ -17,10 +17,15 @@ final class HtmlTemplateLoader {
   ) {}
 
   /**
+   * Loads a static HTML prototype from the module data directory.
+   *
+   * @param string $template
+   *   Basename without extension (e.g. litteraturfinder, bogjagten-v2).
+   *
    * @return array{markup: \Drupal\Core\Render\Markup, attached: array<string, mixed>}|null
    */
-  public function load(): ?array {
-    $path = $this->moduleExtensionList->getPath('eonext_boggenerator') . '/data/litteraturfinder.html';
+  public function load(string $template = 'litteraturfinder'): ?array {
+    $path = $this->moduleExtensionList->getPath('eonext_boggenerator') . '/data/' . $template . '.html';
     if (!is_readable($path)) {
       return NULL;
     }
@@ -68,16 +73,23 @@ final class HtmlTemplateLoader {
       $raw = preg_replace('/<link[^>]+rel=["\']stylesheet["\'][^>]*>/i', '', $raw) ?? $raw;
     }
 
-    if (!str_contains($raw, 'data-eonext-boggenerator')) {
-      $raw = '<div data-eonext-boggenerator class="lf">' . $raw . '</div>';
+    $is_litteraturfinder = $template === 'litteraturfinder';
+    if ($is_litteraturfinder) {
+      if (!str_contains($raw, 'data-eonext-boggenerator')) {
+        $raw = '<div data-eonext-boggenerator class="lf">' . $raw . '</div>';
+      }
+      elseif (!str_contains($raw, 'class="lf"') && !str_contains($raw, "class='lf'")) {
+        $raw = preg_replace(
+          '/data-eonext-boggenerator/',
+          'data-eonext-boggenerator class="lf"',
+          $raw,
+          1,
+        ) ?? $raw;
+      }
     }
-    elseif (!str_contains($raw, 'class="lf"') && !str_contains($raw, "class='lf'")) {
-      $raw = preg_replace(
-        '/data-eonext-boggenerator/',
-        'data-eonext-boggenerator class="lf"',
-        $raw,
-        1,
-      ) ?? $raw;
+    elseif (!str_contains($raw, 'eonext-bogjagten-prototype')) {
+      $variant = str_starts_with($template, 'bogjagten-') ? substr($template, 10) : $template;
+      $raw = '<div class="eonext-bogjagten-prototype eonext-bogjagten-prototype--' . htmlspecialchars($variant, ENT_QUOTES) . '">' . $raw . '</div>';
     }
 
     return [
