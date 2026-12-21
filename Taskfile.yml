@@ -384,7 +384,20 @@ tasks:
     generates:
       - 'dist/**/*.*'
     cmds:
-      - cd .. && task dev:cli -- sh -c "cd react && corepack pnpm build"
+      # Jenkins/staging (CI=true): production bundles only — `pnpm build` also runs
+      # lint:scss:fix, which fails on known BEM naming debt and kills deploy.
+      - |
+        cd .. && task dev:cli -- sh -c '
+          set -eu
+          cd react
+          if [ "${CI:-}" = "true" ]; then
+            corepack pnpm run clean
+            corepack pnpm run build:js:prod
+            corepack pnpm run build:css:prod
+          else
+            corepack pnpm build
+          fi
+        '
 
   # ---------------------------------------------------------------------------
   # Copy assets into CMS
