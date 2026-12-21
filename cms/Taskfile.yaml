@@ -53,11 +53,16 @@ tasks:
         # go/lagoon/stage1.dockerfile + cms/lagoon/*.dockerfile — skip browser binaries.
         export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
         export CYPRESS_INSTALL_BINARY=0
+        export REPO_ROOT="$(cd .. && pwd)"
+        export CMS_ROOT="$(pwd)"
+        ROOT_ENV="${REPO_ROOT}/.env"
+        if [ -z "${WEDOBOOKS_NPM_TOKEN:-}" ] && [ -f "${ROOT_ENV}" ]; then
+          WEDOBOOKS_NPM_TOKEN="$(grep -E '^WEDOBOOKS_NPM_TOKEN=' "${ROOT_ENV}" | cut -d= -f2- | tr -d '"' | head -1)"
+          export WEDOBOOKS_NPM_TOKEN
+        fi
         if [ -z "${WEDOBOOKS_NPM_TOKEN:-}" ] && ! grep -q "^//npm.pkg.wedobooks.io/:_authToken" "${HOME}/.npmrc" 2>/dev/null; then
           echo "warning: no WeDoBooks npm credential — WEDOBOOKS_NPM_TOKEN missing from ../.env and none in ~/.npmrc. See packages/wedobooks/README.md." >&2
         fi
-        export REPO_ROOT="$(cd .. && pwd)"
-        export CMS_ROOT="$(pwd)"
         export DS_BUILD="${REPO_ROOT}/design-system/build"
         export DS_ASSETS="${CMS_ROOT}/web/themes/custom/novel/assets/dpl-design-system"
         export REACT_LIB="${CMS_ROOT}/web/libraries/dpl-react"
@@ -87,9 +92,12 @@ tasks:
             fi
           }
           use_monorepo_node
-          task dev:design-system:build
-          task dev:wedobooks:build
-          cd "${REPO_ROOT}/react" && corepack pnpm run clean && corepack pnpm run build:js:prod && corepack pnpm run build:css:prod
+          cd "${REPO_ROOT}"
+          # Always install: Task may skip init:pnpm when lockfiles are unchanged even if
+          # node_modules is empty or stripped (e.g. after go:deploy). Jenkins runs this
+          # before Go on the *next* deploy, so devDependencies must be present here.
+          task init:pnpm --force
+          task dev:react:setup
           rm -rf "${DS_ASSETS}" "${REACT_LIB}"
           mkdir -p "${DS_ASSETS}" "${REACT_LIB}"
           cp -r "${DS_BUILD}/css" "${DS_BUILD}/js" "${DS_BUILD}/icons" "${DS_BUILD}/fonts" "${DS_ASSETS}/"
@@ -366,16 +374,9 @@ tasks:
             NEXT_PUBLIC_GO_GRAPHQL_CONSUMER_USER_PASSWORD 2>/dev/null || true
           corepack pnpm install --frozen-lockfile
           corepack pnpm run build
-          # go/lagoon/stage2.dockerfile — prune from each workspace package dir (not repo root).
-          corepack pnpm prune --prod
-          if [ -d "${REPO_ROOT}/packages/service-layer" ]; then
-            cd "${REPO_ROOT}/packages/service-layer"
-            corepack pnpm prune --prod
-          fi
-          if [ -d "${REPO_ROOT}/packages/wedobooks" ]; then
-            cd "${REPO_ROOT}/packages/wedobooks"
-            corepack pnpm prune --prod
-          fi
+          # Do not pnpm prune on deploy hosts: the next drupal:update runs drupal:cms-link
+          # *before* this install and needs webpack/sass in react/ and design-system/.
+          # Lagoon/stage2.dockerfile still prunes inside the image build.
           cd "${REPO_ROOT}/go"
           test -x node_modules/.bin/next
           node -e "require('"'"'sharp'"'"')"
