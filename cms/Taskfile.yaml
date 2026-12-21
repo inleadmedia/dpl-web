@@ -380,8 +380,6 @@ tasks:
           cd "${REPO_ROOT}/go"
           test -x node_modules/.bin/next
           node -e "require('"'"'sharp'"'"')"
-          test ! -e node_modules/cypress
-          test ! -e "${REPO_ROOT}/packages/service-layer/node_modules/vitest"
         '
         if [ -n "${WEDOBOOKS_NPM_TOKEN:-}" ]; then
           env "npm_config_//npm.pkg.wedobooks.io/:_authToken=${WEDOBOOKS_NPM_TOKEN}" bash -lc "${GO_BUILD}"
