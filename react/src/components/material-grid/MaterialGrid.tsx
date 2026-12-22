@@ -54,7 +54,6 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
     }
   }, [expanded]);
 
-  const [showAllMaterials, setShowAllMaterials] = useState(false);
   function handleShowAllMaterials() {
     // Tracked under the same Mapp event (47) as material clicks so DDF can see
     // grid engagement as a whole. A fixed marker distinguishes the "show more"
@@ -65,7 +64,6 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
       trackedData: "Klik på Materiale grids vis mere"
     });
     setExpanded(true);
-    setShowAllMaterials(!showAllMaterials);
   }
 
   if (!materials.length) {
@@ -73,6 +71,10 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
     console.warn(`No materials to show for MaterialGrid: ${title}`);
     return null;
   }
+
+  const showMoreText = buttonText ?? t("buttonText");
+  const showMoreVisible =
+    useShowAllButton && !expanded && materials.length > initialMaximumDisplay;
 
   const titleClasses = clsx("material-grid__title", {
     "material-grid__title--no-description": !description
@@ -106,31 +108,30 @@ const MaterialGrid: React.FC<MaterialGridProps> = ({
             );
           })}
       </ul>
-      {useShowAllButton &&
-        !expanded &&
-        materials.length > initialMaximumDisplay && (
+      {/* A single "show all" control. Editors can choose to expand the grid
+          from the start (useShowAllButton=false), in which case
+          initialMaximumDisplay equals the number of materials and no control
+          is shown. Otherwise it is a link when a link is configured, and a
+          button that reveals the rest of the materials when not. */}
+      {showMoreVisible &&
+        (buttonLink ? (
+          <a
+            className="material-grid__show-more btn-primary btn-outline btn-medium btn-fit-content"
+            data-show-more
+            href={buttonLink}
+          >
+            {showMoreText}
+          </a>
+        ) : (
           <button
             className="material-grid__show-more btn-primary btn-outline btn-medium"
             data-show-more
             type="button"
             onClick={() => handleShowAllMaterials()}
           >
-            {t("buttonText")}
+            {showMoreText}
           </button>
-        )}
-
-      {
-        materials.length > initialMaximumDisplay && !showAllMaterials && buttonText
-          ? React.createElement(buttonLink ? "a" : "button", {
-            className: "material-grid__show-more btn-primary btn-outline btn-medium btn-fit-content",
-            "data-show-more": true,
-            "aria-expanded": showAllMaterials ? "true" : "false",
-            type: "button",
-            onClick: buttonLink ? undefined : () => handleShowAllMaterials(),
-            href: buttonLink
-          }, buttonText)
-          : null
-      }
+        ))}
     </div>
   );
 };
