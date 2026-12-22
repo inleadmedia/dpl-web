@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8ba52da616d620cc0ac3e4d1f73bde80",
+    "content-hash": "b0d5b72828d2484824b04d901a47bad1",
     "packages": [
         {
             "name": "amazeeio/drupal_integrations",
@@ -9814,10 +9814,6 @@
                 "Actively maintained",
                 "Integrations"
             ],
-            "keywords": [
-                "Actively maintained",
-                "Integrations"
-            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/webform",
                 "issues": "https://www.drupal.org/project/issues/webform?version=8.x",
@@ -10898,12 +10894,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:inleadmedia/eonext_editorial_search.git",
-                "reference": "7e6a2a265cd99cdf857714b428763447a43cd182"
+                "reference": "5817718bb29e303dc747604b7f822c6fe4c9743b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inleadmedia/eonext_editorial_search/zipball/7e6a2a265cd99cdf857714b428763447a43cd182",
-                "reference": "7e6a2a265cd99cdf857714b428763447a43cd182",
+                "url": "https://api.github.com/repos/inleadmedia/eonext_editorial_search/zipball/5817718bb29e303dc747604b7f822c6fe4c9743b",
+                "reference": "5817718bb29e303dc747604b7f822c6fe4c9743b",
                 "shasum": ""
             },
             "require": {
@@ -10930,7 +10926,7 @@
                 "source": "https://github.com/inleadmedia/eonext_editorial_search",
                 "issues": "https://github.com/inleadmedia/eonext_editorial_search/issues"
             },
-            "time": "2026-11-05T13:46:29+00:00"
+            "time": "2026-12-22T14:01:51+00:00"
         },
         {
             "name": "inleadmedia/eonext_servicebanner",
