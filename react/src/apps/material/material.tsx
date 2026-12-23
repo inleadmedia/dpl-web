@@ -63,6 +63,7 @@ function stripPunctuationAndSpaces(string: string) {
 
 // @ts-ignore-next-line
 const systemAgency = JSON.parse(document.querySelector("[data-agency-config]")?.getAttribute("data-agency-config") || "{}")?.id || "";
+const isEditorialSuggestionsEnabled = document.querySelector("[data-autosuggest-editorial]")?.getAttribute("data-autosuggest-editorial") === "true";
 
 function pointerToFilter(pointer: string) {
   if (pointer.includes("[") === false)
@@ -678,10 +679,14 @@ const Material: React.FC<MaterialProps> = ({ wid }) => {
             open={disclosureOpenStates.details}
           >
             <div className="autosuggest__editorial-suggestions-materials">
-              <AutosuggestEditorial
-                materialId={wid}
-                template="material-results"
-              />
+              {
+                isEditorialSuggestionsEnabled
+                  ? <AutosuggestEditorial
+                    materialId={wid}
+                    template="material-results"
+                  />
+                  : null
+              }
             </div>
           </MaterialDisclosure>
         </div>
