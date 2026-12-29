@@ -11312,6 +11312,7 @@ export const WorkSmallSearchFragmentDoc = new TypedDocumentString(`
   titles {
     full
     original
+    titlePlusLanguage
     tvSeries {
       title
       season {
@@ -14357,6 +14358,7 @@ fragment WorkSmall on Work {
   titles {
     full
     original
+    titlePlusLanguage
   }
   abstract
   creators {
