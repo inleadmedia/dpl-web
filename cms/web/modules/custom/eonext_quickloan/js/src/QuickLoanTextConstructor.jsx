@@ -24,7 +24,7 @@ export const QuickLoanTextConstructor = (React, externalLibraries) => {
     const quickLoanLibrariesMap = {};
     holdings.forEach((holding) => {
       if (
-        holding?.lmsPlacement?.sublocation?.sublocationId === "kvik"
+        holding?.lmsPlacement?.sublocation?.sublocationId === "favorit"
         && holding?.branch?.title
         && holding?.materials.some(material => material.available)
       ) {
@@ -38,7 +38,7 @@ export const QuickLoanTextConstructor = (React, externalLibraries) => {
 
     // Inline style is used to leave the Quick loan text component without the requirement to use external styles
     return <div className="mt-4 text-small-caption" style={{ width: "100%" }}>
-      { t("Kviklån - 14 dages lån:") } { quickLoanLibraries.join(", ") }
+      { t("Favorit - 30 dages lån:") } { quickLoanLibraries.join(", ") }
     </div>;
   };
 };

@@ -26,7 +26,7 @@ export const QuickLoanTextConstructor = (React, externalLibraries) => {
     const quickLoanLibrariesMap = {};
     holdings.forEach((holding) => {
       if (
-        holding?.lmsPlacement?.sublocation?.sublocationId === "kvik"
+        holding?.lmsPlacement?.sublocation?.sublocationId === "favorit"
         && holding?.branch?.title
         && holding?.materials.some(material => material.available)
       ) {
@@ -43,7 +43,7 @@ export const QuickLoanTextConstructor = (React, externalLibraries) => {
       <span className="quick-loan-text__text-wrapper text-small-caption">
         <img className="quick-loan-text__icon" src={aboutIcon} alt="About icon" />
 
-        { t("Hjemme som kviklån lige nu på") } { quickLoanLibraries.join(", ") }
+        { t("Hjemme som favorit lige nu på") } { quickLoanLibraries.join(", ") }
       </span>
     </div>;
   };
