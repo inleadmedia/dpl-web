@@ -30,7 +30,7 @@ final class PageController extends ControllerBase {
    * Full page with article header and facet accordions only.
    *
    * @param string|null $variant
-   *   Optional UI variant (v2, v3) from route defaults.
+   *   Optional UI variant (v2, v3, v4, v5) from route defaults.
    */
   public function page(?string $variant = NULL): array {
     $build = $this->viewBuilder->build($variant);

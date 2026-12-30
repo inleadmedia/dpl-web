@@ -46,7 +46,8 @@ final class FbiSearchClient {
           abstract
           creators { display }
           subjects { all { display type } }
-          series { title numberInSeries }
+          series { seriesId title numberInSeries }
+          universes { universeId key title }
           manifestations {
             latest { cover { detail_207 } }
             bestRepresentation { cover { detail_207 } }
@@ -214,6 +215,25 @@ final class FbiSearchClient {
     $series = $work['series'][0] ?? NULL;
     $series_title = is_array($series) ? (string) ($series['title'] ?? '') : '';
     $series_number = is_array($series) ? (string) ($series['numberInSeries'] ?? '') : '';
+    $series_id = is_array($series) ? (string) ($series['seriesId'] ?? '') : '';
+
+    $universe = $work['universes'][0] ?? NULL;
+    $universe_key = is_array($universe) ? (string) ($universe['key'] ?? '') : '';
+    $universe_id = is_array($universe) ? (string) ($universe['universeId'] ?? '') : '';
+    $universe_title = is_array($universe) ? (string) ($universe['title'] ?? '') : '';
+
+    $places = [];
+    foreach ($work['subjects']['all'] ?? [] as $subject) {
+      $type = strtoupper((string) ($subject['type'] ?? ''));
+      $display = trim((string) ($subject['display'] ?? ''));
+      if ($display === '' || !in_array($type, ['LOCATION', 'SETTING'], TRUE)) {
+        continue;
+      }
+      $places[] = [
+        'kind' => $type === 'SETTING' ? 'setting' : 'location',
+        'value' => $display,
+      ];
+    }
 
     $types = [];
     foreach ($work['manifestations']['all'] ?? [] as $manifestation) {
@@ -241,8 +261,589 @@ final class FbiSearchClient {
       'types' => $types,
       'series' => $series_title,
       'seriesNumber' => $series_number,
+      'seriesId' => $series_id,
+      'universeKey' => $universe_key,
+      'universeId' => $universe_id,
+      'universeTitle' => $universe_title,
+      'places' => $places,
       'appeal' => AppealProfileMapper::fromSubjects($work['subjects']['all'] ?? []),
     ];
+  }
+
+  /**
+   * @param string[] $tags
+   * @param string[] $plus
+   * @param string[] $minus
+   *
+   * @return array<int, array<string, mixed>>
+   */
+  public function moodTagRecommend(array $tags, array $plus, array $minus, int $limit = 24): array {
+    $tags = $this->normalizeMoodTags($tags);
+    $plus = $this->normalizeMoodTags($plus);
+    $minus = $this->normalizeMoodTags($minus);
+    if ($tags === []) {
+      $tags = $plus;
+    }
+    if ($tags === []) {
+      return [];
+    }
+
+    $query = <<<'GRAPHQL'
+      query BoggeneratorMoodTags(
+        $tags: [String!]!
+        $plus: [String!]
+        $minus: [String!]
+        $limit: Int
+      ) {
+        mood {
+          moodTagRecommend(tags: $tags, plus: $plus, minus: $minus, limit: $limit, hasCover: true) {
+            similarity
+            work {
+              workId
+              titles { main }
+              abstract
+              creators { display }
+              subjects { all { display type } }
+              series { seriesId title numberInSeries }
+              universes { universeId key title }
+              manifestations {
+                latest { cover { detail_207 } }
+                bestRepresentation { cover { detail_207 } }
+                all {
+                  materialTypes {
+                    materialTypeGeneral { display }
+                    materialTypeSpecific { display }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      GRAPHQL;
+
+    try {
+      $payload = $this->postGraphQl($query, [
+        'tags' => $tags,
+        'plus' => $plus !== [] ? $plus : $tags,
+        'minus' => $minus,
+        'limit' => max(1, min(40, $limit)),
+      ]);
+    }
+    catch (\Throwable $exception) {
+      $this->logger->error('Boggenerator moodTagRecommend failed: @message', [
+        '@message' => $exception->getMessage(),
+      ]);
+      return [];
+    }
+
+    return $this->mapRecommendList($payload['data']['mood']['moodTagRecommend'] ?? []);
+  }
+
+  /**
+   * @return array<int, array{term: string, type: string, work: array<string, mixed>|null}>
+   */
+  public function moodSuggest(string $q, int $limit = 8): array {
+    $q = trim($q);
+    if ($q === '') {
+      return [];
+    }
+
+    $query = <<<'GRAPHQL'
+      query BoggeneratorMoodSuggest($q: String!, $limit: Int) {
+        mood {
+          moodSuggest(q: $q, limit: $limit) {
+            response {
+              term
+              type
+              work {
+                workId
+                titles { main }
+                creators { display }
+                series { seriesId title numberInSeries }
+                universes { universeId key title }
+                manifestations {
+                  latest { cover { detail_207 } }
+                  bestRepresentation { cover { detail_207 } }
+                }
+              }
+            }
+          }
+        }
+      }
+      GRAPHQL;
+
+    try {
+      $payload = $this->postGraphQl($query, [
+        'q' => $q,
+        'limit' => max(1, min(12, $limit)),
+      ]);
+    }
+    catch (\Throwable $exception) {
+      $this->logger->error('Boggenerator moodSuggest failed: @message', [
+        '@message' => $exception->getMessage(),
+      ]);
+      return [];
+    }
+
+    $items = [];
+    foreach ($payload['data']['mood']['moodSuggest']['response'] ?? [] as $row) {
+      if (!is_array($row)) {
+        continue;
+      }
+      $work = is_array($row['work'] ?? NULL) ? $this->mapWork($row['work']) : NULL;
+      $items[] = [
+        'term' => (string) ($row['term'] ?? ''),
+        'type' => (string) ($row['type'] ?? ''),
+        'work' => ($work && $work['id'] !== '') ? $work : NULL,
+      ];
+    }
+
+    return $items;
+  }
+
+  /**
+   * @param string[] $likes
+   * @param string[] $dislikes
+   *
+   * @return array<int, array<string, mixed>>
+   */
+  public function moodWorkRecommend(array $likes, array $dislikes = [], int $limit = 12): array {
+    $likes = array_values(array_filter(array_map('strval', $likes)));
+    if ($likes === []) {
+      return [];
+    }
+
+    $query = <<<'GRAPHQL'
+      query BoggeneratorMoodWork(
+        $likes: [String!]!
+        $dislikes: [String!]
+        $limit: Int
+      ) {
+        mood {
+          moodWorkRecommend(likes: $likes, dislikes: $dislikes, limit: $limit, hasCover: true) {
+            similarity
+            work {
+              workId
+              titles { main }
+              abstract
+              creators { display }
+              subjects { all { display type } }
+              series { seriesId title numberInSeries }
+              universes { universeId key title }
+              manifestations {
+                latest { cover { detail_207 } }
+                bestRepresentation { cover { detail_207 } }
+                all {
+                  materialTypes {
+                    materialTypeGeneral { display }
+                    materialTypeSpecific { display }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      GRAPHQL;
+
+    try {
+      $payload = $this->postGraphQl($query, [
+        'likes' => $likes,
+        'dislikes' => array_values(array_filter(array_map('strval', $dislikes))),
+        'limit' => max(1, min(24, $limit)),
+      ]);
+    }
+    catch (\Throwable $exception) {
+      $this->logger->error('Boggenerator moodWorkRecommend failed: @message', [
+        '@message' => $exception->getMessage(),
+      ]);
+      return [];
+    }
+
+    return $this->mapRecommendList($payload['data']['mood']['moodWorkRecommend'] ?? []);
+  }
+
+  /**
+   * @return array<int, array<string, mixed>>
+   */
+  public function recommend(string $id, int $limit = 12): array {
+    if ($id === '') {
+      return [];
+    }
+
+    $query = <<<'GRAPHQL'
+      query BoggeneratorRecommend($id: String!, $limit: Int) {
+        recommend(id: $id, limit: $limit) {
+          result {
+            work {
+              workId
+              titles { main }
+              abstract
+              creators { display }
+              subjects { all { display type } }
+              series { seriesId title numberInSeries }
+              universes { universeId key title }
+              manifestations {
+                latest { cover { detail_207 } }
+                bestRepresentation { cover { detail_207 } }
+                all {
+                  materialTypes {
+                    materialTypeGeneral { display }
+                    materialTypeSpecific { display }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      GRAPHQL;
+
+    try {
+      $payload = $this->postGraphQl($query, [
+        'id' => $id,
+        'limit' => max(1, min(24, $limit)),
+      ]);
+    }
+    catch (\Throwable $exception) {
+      $this->logger->error('Boggenerator recommend failed: @message', [
+        '@message' => $exception->getMessage(),
+      ]);
+      return [];
+    }
+
+    $works = [];
+    foreach ($payload['data']['recommend']['result'] ?? [] as $row) {
+      if (!is_array($row['work'] ?? NULL)) {
+        continue;
+      }
+      $mapped = $this->mapWork($row['work']);
+      if ($mapped['id'] !== '') {
+        $works[] = $mapped;
+      }
+    }
+
+    return $works;
+  }
+
+  /**
+   * @return array<string, mixed>|null
+   */
+  public function getWork(string $id): ?array {
+    if ($id === '') {
+      return NULL;
+    }
+
+    $query = <<<'GRAPHQL'
+      query BoggeneratorWork($id: String!) {
+        work(id: $id) {
+          workId
+          titles { main }
+          abstract
+          creators { display }
+          subjects { all { display type } }
+          series { seriesId title numberInSeries }
+          universes { universeId key title }
+          manifestations {
+            latest { cover { detail_207 } }
+            bestRepresentation { cover { detail_207 } }
+            all {
+              materialTypes {
+                materialTypeGeneral { display }
+                materialTypeSpecific { display }
+              }
+            }
+          }
+        }
+      }
+      GRAPHQL;
+
+    try {
+      $payload = $this->postGraphQl($query, ['id' => $id]);
+    }
+    catch (\Throwable $exception) {
+      $this->logger->error('Boggenerator work lookup failed: @message', [
+        '@message' => $exception->getMessage(),
+      ]);
+      return NULL;
+    }
+
+    $work = $payload['data']['work'] ?? NULL;
+    if (!is_array($work)) {
+      return NULL;
+    }
+    $mapped = $this->mapWork($work);
+    return $mapped['id'] !== '' ? $mapped : NULL;
+  }
+
+  /**
+   * @return array{title: string, hitcount: int, works: array<int, array<string, mixed>>}
+   */
+  public function seriesShelf(string $series_id, string $series_title, int $limit = 16): array {
+    $title = $series_title;
+    $works = [];
+
+    if ($series_id !== '') {
+      $query = <<<'GRAPHQL'
+        query BoggeneratorSeries($id: String!, $limit: Int) {
+          series(seriesId: $id) {
+            title
+            hitcount
+            members(limit: $limit, offset: 0) {
+              numberInSeries
+              work {
+                workId
+                titles { main }
+                abstract
+                creators { display }
+                subjects { all { display type } }
+                series { seriesId title numberInSeries }
+                universes { universeId key title }
+                manifestations {
+                  latest { cover { detail_207 } }
+                  bestRepresentation { cover { detail_207 } }
+                  all {
+                    materialTypes {
+                      materialTypeGeneral { display }
+                      materialTypeSpecific { display }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        GRAPHQL;
+      try {
+        $payload = $this->postGraphQl($query, [
+          'id' => $series_id,
+          'limit' => max(1, min(24, $limit)),
+        ]);
+        $series = $payload['data']['series'] ?? NULL;
+        if (is_array($series)) {
+          $title = (string) ($series['title'] ?? $title);
+          foreach ($series['members'] ?? [] as $member) {
+            if (!is_array($member['work'] ?? NULL)) {
+              continue;
+            }
+            $mapped = $this->mapWork($member['work']);
+            if ($mapped['id'] === '') {
+              continue;
+            }
+            if (!empty($member['numberInSeries'])) {
+              $mapped['seriesNumber'] = (string) $member['numberInSeries'];
+            }
+            $works[] = $mapped;
+          }
+        }
+      }
+      catch (\Throwable $exception) {
+        $this->logger->error('Boggenerator series lookup failed: @message', [
+          '@message' => $exception->getMessage(),
+        ]);
+      }
+    }
+
+    $books = array_values(array_filter($works, fn(array $work): bool => $this->looksLikeBook($work)));
+    if ($books !== []) {
+      return [
+        'title' => $title,
+        'hitcount' => count($books),
+        'works' => $books,
+      ];
+    }
+
+    if ($series_title !== '') {
+      $safe = str_replace('"', '', $series_title);
+      $cql = 'term.series="' . $safe . '" AND dk5="sk"';
+      $search = $this->search($cql, $limit);
+      return [
+        'title' => $title !== '' ? $title : $series_title,
+        'hitcount' => $search['hitcount'],
+        'works' => $search['works'],
+      ];
+    }
+
+    return [
+      'title' => $title,
+      'hitcount' => count($works),
+      'works' => $works,
+    ];
+  }
+
+  /**
+   * @return array{title: string, description: string, hitcount: int, works: array<int, array<string, mixed>>}
+   */
+  public function universeShelf(string $key, string $universe_id, int $limit = 16): array {
+    if ($key === '' && $universe_id === '') {
+      return ['title' => '', 'description' => '', 'hitcount' => 0, 'works' => []];
+    }
+
+    $query = <<<'GRAPHQL'
+      query BoggeneratorUniverse($key: String, $id: String, $limit: Int) {
+        universe(key: $key, universeId: $id) {
+          title
+          description
+          content(limit: $limit, offset: 0) {
+            hitcount
+            entries {
+              __typename
+              ... on Work {
+                workId
+                titles { main }
+                abstract
+                creators { display }
+                subjects { all { display type } }
+                series { seriesId title numberInSeries }
+                universes { universeId key title }
+                manifestations {
+                  latest { cover { detail_207 } }
+                  bestRepresentation { cover { detail_207 } }
+                  all {
+                    materialTypes {
+                      materialTypeGeneral { display }
+                      materialTypeSpecific { display }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      GRAPHQL;
+
+    try {
+      $payload = $this->postGraphQl($query, [
+        'key' => $key !== '' ? $key : NULL,
+        'id' => $universe_id !== '' ? $universe_id : NULL,
+        'limit' => max(8, min(40, $limit * 2)),
+      ]);
+    }
+    catch (\Throwable $exception) {
+      $this->logger->error('Boggenerator universe lookup failed: @message', [
+        '@message' => $exception->getMessage(),
+      ]);
+      return ['title' => '', 'description' => '', 'hitcount' => 0, 'works' => []];
+    }
+
+    $universe = $payload['data']['universe'] ?? NULL;
+    if (!is_array($universe)) {
+      return ['title' => '', 'description' => '', 'hitcount' => 0, 'works' => []];
+    }
+
+    $works = [];
+    foreach ($universe['content']['entries'] ?? [] as $entry) {
+      if (!is_array($entry) || ($entry['__typename'] ?? '') !== 'Work') {
+        continue;
+      }
+      $mapped = $this->mapWork($entry);
+      if ($mapped['id'] !== '') {
+        $works[] = $mapped;
+      }
+      if (count($works) >= $limit) {
+        break;
+      }
+    }
+
+    return [
+      'title' => (string) ($universe['title'] ?? ''),
+      'description' => (string) ($universe['description'] ?? ''),
+      'hitcount' => (int) ($universe['content']['hitcount'] ?? count($works)),
+      'works' => $works,
+    ];
+  }
+
+  /**
+   * @return array{hitcount: int, works: array<int, array<string, mixed>>}
+   */
+  public function browsePlace(string $kind, string $value, int $limit = 16): array {
+    $value = trim($value);
+    if ($value === '') {
+      return ['hitcount' => 0, 'works' => []];
+    }
+    $safe = str_replace("'", "''", $value);
+    $cql = $kind === 'setting'
+      ? "phrase.setting='" . $safe . "' AND dk5='sk'"
+      : "phrase.subject='" . $safe . "' AND dk5='sk'";
+
+    return $this->search($cql, $limit);
+  }
+
+  /**
+   * Title search used by the book-first picker.
+   *
+   * @return array{hitcount: int, works: array<int, array<string, mixed>>}
+   */
+  public function searchTitles(string $q, int $limit = 8): array {
+    $q = trim($q);
+    if ($q === '') {
+      return ['hitcount' => 0, 'works' => []];
+    }
+    $safe = str_replace('"', '', $q);
+    $result = $this->search('phrase.title="' . $safe . '" AND dk5="sk"', $limit);
+    if ($result['hitcount'] > 0) {
+      return $result;
+    }
+
+    return $this->search('term.title="' . $safe . '" AND dk5="sk"', $limit);
+  }
+
+  /**
+   * @param array<int, mixed> $rows
+   *
+   * @return array<int, array<string, mixed>>
+   */
+  private function mapRecommendList(array $rows): array {
+    $works = [];
+    foreach ($rows as $row) {
+      if (!is_array($row) || !is_array($row['work'] ?? NULL)) {
+        continue;
+      }
+      $mapped = $this->mapWork($row['work']);
+      if ($mapped['id'] === '') {
+        continue;
+      }
+      if (isset($row['similarity']) && is_numeric($row['similarity'])) {
+        $mapped['similarity'] = round((float) $row['similarity'] * 100);
+      }
+      $works[] = $mapped;
+    }
+    return $works;
+  }
+
+  /**
+   * @param string[] $tags
+   *
+   * @return string[]
+   */
+  private function normalizeMoodTags(array $tags): array {
+    $clean = [];
+    foreach ($tags as $tag) {
+      if (!is_string($tag)) {
+        continue;
+      }
+      $tag = mb_strtolower(trim($tag));
+      if ($tag === '' || mb_strlen($tag) > 60) {
+        continue;
+      }
+      $clean[] = $tag;
+    }
+    return array_slice(array_values(array_unique($clean)), 0, 8);
+  }
+
+  /**
+   * @param array<string, mixed> $work
+   */
+  private function looksLikeBook(array $work): bool {
+    $types = array_map('mb_strtolower', $work['types'] ?? []);
+    foreach ($types as $type) {
+      if (str_contains($type, 'bog') || str_contains($type, 'lyd') || str_contains($type, 'e-bog')) {
+        return TRUE;
+      }
+    }
+    return $types === [];
   }
 
   /**

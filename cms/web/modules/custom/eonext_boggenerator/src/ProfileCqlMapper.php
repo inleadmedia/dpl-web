@@ -97,22 +97,6 @@ final class ProfileCqlMapper {
   }
 
   /**
-   * @param array<string, mixed> $payload
-   *
-   * @return string[]
-   *
-   * @deprecated Use structuredFromPayload(); kept for tests.
-   */
-  public function valuesFromPayload(array $payload): array {
-    $structured = $this->structuredFromPayload($payload);
-    return array_merge(
-      array_merge(...$structured['or_groups'] ?: [[]]),
-      $structured['and_facets'],
-      $structured['materials'],
-    );
-  }
-
-  /**
    * Ordered surprise attempts (broad → narrow) until FBI returns hits.
    *
    * @param array<string, mixed> $payload

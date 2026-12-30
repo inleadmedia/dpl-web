@@ -127,8 +127,37 @@
       color: pickColor(id || String(index)),
       profile: work.appeal?.profile || null,
       labels: work.appeal?.labels || null,
+      series: work.series || '',
+      seriesId: work.seriesId || '',
+      seriesNumber: work.seriesNumber || '',
+      universeKey: work.universeKey || '',
+      universeId: work.universeId || '',
+      universeTitle: work.universeTitle || '',
+      places: Array.isArray(work.places) ? work.places : [],
+      similarity: typeof work.similarity === 'number' ? work.similarity : null,
       workUrl: id ? `/work/${encodeURIComponent(id)}` : '',
     };
+  }
+
+  /**
+   * @param {string} url
+   * @param {object} payload
+   * @param {AbortSignal} [signal]
+   */
+  async function postJson(url, payload, signal) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal,
+    });
+    if (!response.ok) {
+      throw new Error(`Request failed (${response.status})`);
+    }
+    return response.json();
   }
 
   function escapeHtml(value) {
@@ -268,6 +297,7 @@
     pickColor,
     buildSearchPayload,
     runSearch,
+    postJson,
     normalizeWork,
     escapeHtml,
     profileFromServer,

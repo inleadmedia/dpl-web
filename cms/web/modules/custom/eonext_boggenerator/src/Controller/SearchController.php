@@ -52,7 +52,6 @@ final class SearchController extends ControllerBase {
       return new JsonResponse([
         'hitcount' => $result['hitcount'],
         'works' => $result['works'],
-        'cql' => $result['cql'],
         'surpriseProfile' => $result['surpriseProfile'],
         'resultGenres' => $result['resultGenres'] ?? [],
       ]);
@@ -64,7 +63,6 @@ final class SearchController extends ControllerBase {
     $response = [
       'hitcount' => $result['hitcount'],
       'works' => $result['works'],
-      'cql' => $result['cql'],
       'relaxed' => $result['relaxed'],
       'relaxedMessage' => $result['relaxedMessage'],
       'appliedProfile' => $result['appliedProfile'],

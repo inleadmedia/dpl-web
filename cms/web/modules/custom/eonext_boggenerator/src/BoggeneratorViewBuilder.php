@@ -27,11 +27,15 @@ final class BoggeneratorViewBuilder {
     $template = match ($variant) {
       'v2' => 'bogjagten-v2',
       'v3' => 'bogjagten-v3',
+      'v4' => 'bogjagten-v4',
+      'v5' => 'bogjagten-v5',
       default => 'litteraturfinder',
     };
     $library = match ($variant) {
       'v2' => 'eonext_boggenerator/bogjagten_v2',
       'v3' => 'eonext_boggenerator/bogjagten_v3',
+      'v4' => 'eonext_boggenerator/bogjagten_v4',
+      'v5' => 'eonext_boggenerator/bogjagten_v5',
       default => 'eonext_boggenerator/litteraturfinder',
     };
 
@@ -40,26 +44,16 @@ final class BoggeneratorViewBuilder {
       'drupalSettings' => [
         'eonextBoggenerator' => [
           'searchUrl' => '/eonext/bogjagten/search',
+          'moodUrl' => '/eonext/bogjagten/mood',
+          'suggestUrl' => '/eonext/bogjagten/suggest',
+          'exploreUrl' => '/eonext/bogjagten/explore',
+          'browseUrl' => '/eonext/bogjagten/browse',
         ],
       ],
     ];
 
     $loaded = $this->htmlTemplateLoader->load($template);
     if ($loaded !== NULL) {
-      if ($variant === NULL) {
-        $data_css = $this->moduleExtensionList->getPath('eonext_boggenerator') . '/data/litteraturfinder.css';
-        if (is_readable($data_css)) {
-          $loaded['attached']['html_head'][] = [
-            [
-              '#tag' => 'style',
-              '#value' => (string) file_get_contents($data_css),
-              '#attributes' => ['data-lf' => 'prototype'],
-            ],
-            'eonext_boggenerator_lf_prototype_css',
-          ];
-        }
-      }
-
       return [
         '#markup' => $loaded['markup'],
         '#attached' => array_merge_recursive($attached, $loaded['attached']),
@@ -99,7 +93,7 @@ final class BoggeneratorViewBuilder {
    * Whether the page should use the full-width prototype shell (no legacy page theme).
    */
   public function usesPrototypeLayout(?string $variant = NULL): bool {
-    if (in_array($variant, ['v2', 'v3'], TRUE)) {
+    if (in_array($variant, ['v2', 'v3', 'v4', 'v5'], TRUE)) {
       return is_readable($this->moduleExtensionList->getPath('eonext_boggenerator') . '/data/bogjagten-' . $variant . '.html');
     }
     return $this->usesLitteraturfinderTemplate();

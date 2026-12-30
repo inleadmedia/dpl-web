@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="da">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Læsekompas</title>
+<div class="bj-discover bj-discover--v4">
+  <header class="bj-discover__hero">
+    <p class="bj-discover__kicker">DIT BIBLIOTEK / LÆSEKOMPAS</p>
+    <h1>Hvad vil du have med fra bogen?</h1>
+    <p class="bj-discover__lead">Klik én gang for at ønske et ord. Klik igen for at undgå det. Kataloget finder titler, der ligner dit kompas.</p>
+    <nav class="bj-discover__modes" aria-label="Bogjagten-varianter">
+      <a href="/bogjagten">Profil</a>
+      <a href="/bogjagten-v3">Appelord</a>
+      <a href="/bogjagten-v4" aria-current="page">Læsekompas</a>
+      <a href="/bogjagten-v5">Hvis du kunne lide</a>
+    </nav>
+  </header>
+
+  <section class="bj-compass" aria-label="Valgte ord">
+    <div class="bj-compass__chosen" data-v4-chosen>
+      <p class="bj-compass__empty">Vælg mindst ét ord, du gerne vil have.</p>
+    </div>
+    <label class="bj-compass__search">
+      <span>Find et andet appelord</span>
+      <input type="search" data-v4-suggest placeholder="fx hyggelig, storby, hæsblæsende" autocomplete="off">
+    </label>
+    <div class="bj-compass__suggest" data-v4-suggest-list hidden></div>
+  </section>
+
+  <section class="bj-cloud" data-v4-cloud aria-label="Appelord"></section>
+
+  <section class="bj-results">
+    <div class="bj-results__bar">
+      <h2>Bøger der matcher</h2>
+      <span data-v4-count role="status"></span>
+    </div>
+    <div class="bj-grid" data-v4-books></div>
+  </section>
+</div>
+</html>

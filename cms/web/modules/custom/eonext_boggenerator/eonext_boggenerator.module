@@ -29,9 +29,6 @@ function eonext_boggenerator_theme(array $existing, string $type, string $theme,
 }
 
 /**
- * Implements template_preprocess_HOOK().
- */
-/**
  * Implements hook_page_attachments().
  */
 function eonext_boggenerator_page_attachments(array &$attachments): void {

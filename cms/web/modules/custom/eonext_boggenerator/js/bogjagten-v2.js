@@ -40,8 +40,6 @@
     let timer;
     let controller;
     let seq = 0;
-    let lastPayload = null;
-    let lastCql = '';
 
     function el(tag, txt) {
       const e = document.createElement(tag);
@@ -106,17 +104,6 @@
       controller = new AbortController();
 
       const payload = buildPayload(extra);
-      lastPayload = payload;
-
-      const queryPre = $('query');
-      const mappingPre = $('mapping');
-      const statusEl = $('status');
-      if (queryPre) {
-        queryPre.textContent = JSON.stringify(payload, null, 2);
-      }
-      if (mappingPre) {
-        mappingPre.textContent = lastCql || JSON.stringify(mapping, null, 2);
-      }
 
       try {
         const data = await api.runSearch(url, payload, controller.signal);
@@ -129,15 +116,6 @@
         }
         if (data.relaxed && data.appliedProfile) {
           applyServerProfile(data.appliedProfile);
-        }
-        lastCql = data.cql || '';
-        if (mappingPre && lastCql) {
-          mappingPre.textContent = lastCql;
-        }
-        if (statusEl) {
-          statusEl.textContent = data.relaxedMessage
-            ? `FBI · ${data.relaxedMessage}`
-            : `FBI · ${data.hitcount ?? 0} hit`;
         }
 
         const items = api.sortByMatch(
@@ -154,9 +132,6 @@
         const countEl = $('count');
         if (countEl) {
           countEl.textContent = 'Kunne ikke hente materialer';
-        }
-        if (statusEl) {
-          statusEl.textContent = e.message;
         }
       }
     }
@@ -392,20 +367,6 @@
         panel.hidden = !panel.hidden;
       }
     });
-
-    $('dev')?.addEventListener('click', () => $('developer')?.showModal());
-    $('mock')?.addEventListener('click', () => {
-      const statusEl = $('status');
-      if (statusEl) {
-        statusEl.textContent = 'FBI søgning (Drupal)';
-      }
-      refresh();
-    });
-
-    const liveBtn = $('live');
-    if (liveBtn) {
-      liveBtn.hidden = true;
-    }
 
     api.syncStickyOffset(root);
     controls();

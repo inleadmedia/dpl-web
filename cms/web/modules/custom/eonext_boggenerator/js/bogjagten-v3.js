@@ -40,7 +40,6 @@
     let timer;
     let controller;
     let seq = 0;
-    let lastCql = '';
 
     function el(tag, txt, cls) {
       const e = document.createElement(tag);
@@ -110,16 +109,6 @@
       controller = new AbortController();
       const payload = buildPayload(extra);
 
-      const queryPre = $('query');
-      const mappingPre = $('mapping');
-      const statusEl = $('status');
-      if (queryPre) {
-        queryPre.textContent = JSON.stringify(payload, null, 2);
-      }
-      if (mappingPre) {
-        mappingPre.textContent = lastCql || JSON.stringify(mapping, null, 2);
-      }
-
       try {
         const data = await api.runSearch(url, payload, controller.signal);
         if (id !== seq) {
@@ -131,15 +120,6 @@
         }
         if (data.relaxed && data.appliedProfile) {
           applyServerProfile(data.appliedProfile);
-        }
-        lastCql = data.cql || '';
-        if (mappingPre && lastCql) {
-          mappingPre.textContent = lastCql;
-        }
-        if (statusEl) {
-          statusEl.textContent = data.relaxedMessage
-            ? `FBI · ${data.relaxedMessage}`
-            : `FBI · ${data.hitcount ?? 0} hit`;
         }
 
         const items = api.sortByMatch(
@@ -156,9 +136,6 @@
         const countEl = $('count');
         if (countEl) {
           countEl.textContent = 'Kunne ikke hente materialer';
-        }
-        if (statusEl) {
-          statusEl.textContent = e.message;
         }
       }
     }
@@ -447,14 +424,6 @@
     });
 
     $('available')?.addEventListener('change', () => schedule());
-
-    $('dev')?.addEventListener('click', () => $('developer')?.showModal());
-    $('mock')?.addEventListener('click', () => refresh());
-
-    const liveBtn = $('live');
-    if (liveBtn) {
-      liveBtn.hidden = true;
-    }
 
     if (matchMedia('(max-width:650px)').matches && panel) {
       panel.hidden = true;

@@ -25,3 +25,5 @@ services:
   Drupal\eonext_boggenerator\FbiSearchClient:
     arguments:
       $logger: '@logger.channel.eonext_boggenerator'
+
+  Drupal\eonext_boggenerator\Controller\DiscoverController: {}

@@ -10,29 +10,6 @@ namespace Drupal\eonext_boggenerator;
 final class CqlBuilder {
 
   /**
-   * @param string[] $values
-   *   Raw checkbox values (name="lg[]") — legacy, all ANDed.
-   */
-  public function build(array $values): string {
-    $facets = [];
-    $materials = [];
-    foreach ($values as $value) {
-      if ($this->isMaterialValue($value)) {
-        $materials[] = $value;
-      }
-      else {
-        $facets[] = $value;
-      }
-    }
-
-    return $this->buildStructured(
-      $facets !== [] ? [$facets] : [],
-      [],
-      $materials,
-    );
-  }
-
-  /**
    * @param string[][] $or_groups
    *   Facet groups; values inside a group are ORed, groups are ANDed.
    * @param string[] $and_facets

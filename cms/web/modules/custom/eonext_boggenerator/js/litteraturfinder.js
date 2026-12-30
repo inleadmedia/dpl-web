@@ -38,7 +38,10 @@
         const cover = work.cover || '';
         const hasImage = Boolean(cover && !cover.includes('default-forsider.dbc.dk'));
         const color = pickColor(work.id || String(index));
-        const tags = tagsLabel || (work.types || []).slice(0, 3).join(' · ');
+        const appealTags = Array.isArray(work.appeal?.labels)
+          ? work.appeal.labels.filter(Boolean).slice(0, 3).join(' · ')
+          : '';
+        const tags = tagsLabel || appealTags || (work.types || []).slice(0, 3).join(' · ');
 
         return `
           <a class="lf__book" href="/work/${escapeHtml(work.id)}" target="_blank" rel="noreferrer">
@@ -184,6 +187,8 @@
     });
   }
 
+  const searchState = new WeakMap();
+
   async function runSearch(root, options = {}) {
     const settings = drupalSettings.eonextBoggenerator;
     if (!settings?.searchUrl) {
@@ -193,6 +198,12 @@
     const payload = { ...collectPayload(root, options), ...options };
     const results =
       root.querySelector('[data-lf-results]') || root.querySelector('.lf__books-track');
+
+    const previous = searchState.get(root) || { seq: 0, controller: null };
+    previous.controller?.abort();
+    const controller = new AbortController();
+    const seq = previous.seq + 1;
+    searchState.set(root, { seq, controller });
 
     if (results) {
       results.setAttribute('aria-busy', 'true');
@@ -206,6 +217,7 @@
           Accept: 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       if (!response.ok) {
@@ -213,6 +225,9 @@
       }
 
       const data = await response.json();
+      if (searchState.get(root)?.seq !== seq) {
+        return;
+      }
       if (data.surpriseProfile) {
         applySurpriseProfile(root, data.surpriseProfile);
       }
@@ -230,20 +245,18 @@
         // eslint-disable-next-line no-console
         console.error(syncError);
       }
-      const tagsFromSliders = Object.values(payload.sliders || {})
-        .filter((v) => v <= 33 || v >= 67)
-        .length
-        ? ''
-        : '';
-      renderBooks(results, data.works || [], tagsFromSliders);
+      renderBooks(results, data.works || [], '');
     } catch (error) {
+      if (error.name === 'AbortError' || searchState.get(root)?.seq !== seq) {
+        return;
+      }
       if (results) {
         results.innerHTML = '<p class="lf__empty">Kunne ikke hente bøger lige nu.</p>';
       }
       // eslint-disable-next-line no-console
       console.error(error);
     } finally {
-      if (results) {
+      if (results && searchState.get(root)?.seq === seq) {
         results.removeAttribute('aria-busy');
       }
     }

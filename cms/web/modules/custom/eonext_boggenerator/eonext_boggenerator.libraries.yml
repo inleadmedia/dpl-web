@@ -45,3 +45,27 @@ bogjagten_v3:
     - core/drupal
     - core/drupalSettings
     - core/once
+
+bogjagten_v4:
+  css:
+    theme:
+      css/bogjagten-discover.css: {}
+  js:
+    js/bogjagten-api.js: {}
+    js/bogjagten-v4.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
+
+bogjagten_v5:
+  css:
+    theme:
+      css/bogjagten-discover.css: {}
+  js:
+    js/bogjagten-api.js: {}
+    js/bogjagten-v5.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
