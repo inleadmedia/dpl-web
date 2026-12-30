@@ -69,3 +69,14 @@ bogjagten_v5:
     - core/drupal
     - core/drupalSettings
     - core/once
+
+work_discover:
+  css:
+    theme:
+      css/work-discover.css: {}
+  js:
+    js/work-discover.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

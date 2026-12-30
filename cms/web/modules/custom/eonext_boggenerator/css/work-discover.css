@@ -1,0 +1,64 @@
+.eonext-work-discover {
+  margin: 48px auto 64px;
+  padding: 0 24px;
+  max-width: 1280px;
+}
+.eonext-work-discover[hidden] {
+  display: none;
+}
+.eonext-work-discover__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+}
+.eonext-work-discover__title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.eonext-work-discover__filters,
+.eonext-work-discover__places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.eonext-work-discover__filter,
+.eonext-work-discover__place {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 4px 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.eonext-work-discover__filter[aria-selected="true"],
+.eonext-work-discover__place[aria-pressed="true"] {
+  border-bottom-color: currentColor;
+}
+.eonext-work-discover__note,
+.eonext-work-discover__status {
+  margin: 0 0 16px;
+  color: #4d4d4d;
+}
+.eonext-work-discover.is-loading .material-grid {
+  opacity: 0.45;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .eonext-work-discover {
+    margin-top: 32px;
+    padding: 0 16px;
+  }
+  .eonext-work-discover__title {
+    font-size: 22px;
+  }
+}

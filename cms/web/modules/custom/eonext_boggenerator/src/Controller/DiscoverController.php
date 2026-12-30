@@ -106,6 +106,8 @@ final class DiscoverController extends ControllerBase {
         (string) ($work['seriesId'] ?? ''),
         (string) ($work['series'] ?? ''),
       );
+      $series['works'] = $this->withoutWork($series['works'] ?? [], $id);
+      $series['hitcount'] = count($series['works']);
     }
 
     $universe = NULL;
@@ -114,13 +116,15 @@ final class DiscoverController extends ControllerBase {
         (string) ($work['universeKey'] ?? ''),
         (string) ($work['universeId'] ?? ''),
       );
+      $universe['works'] = $this->withoutWork($universe['works'] ?? [], $id);
+      $universe['hitcount'] = count($universe['works']);
     }
 
     return new JsonResponse([
       'work' => $work,
       'candidates' => $candidates,
-      'similarMood' => $this->searchClient->moodWorkRecommend([$id], [], 12),
-      'similarReaders' => $this->searchClient->recommend($id, 12),
+      'similarMood' => $this->withoutWork($this->searchClient->moodWorkRecommend([$id], [], 12), $id),
+      'similarReaders' => $this->withoutWork($this->searchClient->recommend($id, 12), $id),
       'series' => $series,
       'universe' => $universe,
     ]);
@@ -135,17 +139,39 @@ final class DiscoverController extends ControllerBase {
 
     if ($kind === 'series') {
       $shelf = $this->searchClient->seriesShelf($id, $value, $limit);
+      $shelf['works'] = $this->withoutWork($shelf['works'] ?? [], $id);
+      $shelf['hitcount'] = count($shelf['works']);
       return new JsonResponse($shelf);
     }
     if ($kind === 'universe') {
       $shelf = $this->searchClient->universeShelf($value, $id, $limit);
+      $shelf['works'] = $this->withoutWork($shelf['works'] ?? [], $id);
+      $shelf['hitcount'] = count($shelf['works']);
       return new JsonResponse($shelf);
     }
     if (in_array($kind, ['setting', 'location'], TRUE)) {
-      return new JsonResponse($this->searchClient->browsePlace($kind, $value, $limit));
+      $shelf = $this->searchClient->browsePlace($kind, $value, $limit);
+      $shelf['works'] = $this->withoutWork($shelf['works'] ?? [], $id);
+      $shelf['hitcount'] = count($shelf['works']);
+      return new JsonResponse($shelf);
     }
 
     return new JsonResponse(['hitcount' => 0, 'works' => []], 400);
+  }
+
+  /**
+   * @param array<int, array<string, mixed>> $works
+   *
+   * @return array<int, array<string, mixed>>
+   */
+  private function withoutWork(array $works, string $id): array {
+    if ($id === '') {
+      return $works;
+    }
+    return array_values(array_filter(
+      $works,
+      static fn(array $work): bool => (string) ($work['id'] ?? '') !== $id,
+    ));
   }
 
   /**

@@ -654,10 +654,28 @@ final class FbiSearchClient {
       ];
     }
 
+    // Podcasts, films and other non-book series members should still appear.
+    if ($works !== []) {
+      return [
+        'title' => $title,
+        'hitcount' => count($works),
+        'works' => $works,
+      ];
+    }
+
     if ($series_title !== '') {
       $safe = str_replace('"', '', $series_title);
       $cql = 'term.series="' . $safe . '" AND dk5="sk"';
       $search = $this->search($cql, $limit);
+      if ($search['works'] !== []) {
+        return [
+          'title' => $title !== '' ? $title : $series_title,
+          'hitcount' => $search['hitcount'],
+          'works' => $search['works'],
+        ];
+      }
+
+      $search = $this->search('term.series="' . $safe . '"', $limit);
       return [
         'title' => $title !== '' ? $title : $series_title,
         'hitcount' => $search['hitcount'],
